@@ -1,5 +1,7 @@
 # Reproducing the measurements
 
+See the [indexed setup study](../docs/indexed.md) for the newer profiles and reproduction commands. The results below concern the earlier full-column format.
+
 Run these commands from the repository root with Python 3.10 or newer. The analysis uses only the standard library.
 
 ```sh
