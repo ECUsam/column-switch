@@ -1,0 +1,621 @@
+\section{Extraction from an accepted opening}\label{sec:soundness}
+
+The reduction works backwards. The last 64 entries determine a message
+without recourse to any decoding algorithm. At a switch we must recover
+all eight rows of the preceding table on \emph{the same columns}. At the
+head we must also show that the resulting matrix is independent of the
+opening point. We first specify which columns an extractor may use.
+
+\subsection{Experiment and statement}
+
+Fix the profile, public seed, domain constants and configuration identifier
+before any oracle access. Setup runs once. A classical adversary may interleave
+commitments and openings and query both directions of a public ideal
+1600-bit permutation. The tree and work functions use disjoint input sets of
+an independent random oracle with 256-bit outputs. On every execution let
+\[
+ M+D+P+U\le t,\qquad K_*=2^{128},\quad C=2^{256},\quad H=2^{64}.
+\]
+Here $M,D$ count distinct tree and work inputs, $P$ counts distinct
+permutation entries in either direction, and $U$ counts external
+registrations. Include setup, preprocessing, verification and all oracle
+calls needed to finish checking an opening. Stop at the budget and count
+only completed verifications. The extractor reads the ordered log, including
+the registration times.
+
+A \emph{key} is the complete framed absorption prefix giving a challenge
+stream. Before the first block for a key is returned, register every
+table root in it, even if this is a descendant queried out of order.
+Register externally presented material on arrival if earlier. A key or
+external registration unit provides at most one root of each tree
+specification. Split batches accordingly. On first registration of a
+specification and root $R$, trace the paths known in the tree log from
+the wrapped root. Freeze the resulting partial table $F_R$, marking
+incomplete paths and noncanonical leaves missing. Never fill them in.
+Write $\operatorname{ag}$ for the number of matching nonmissing columns.
+For a commitment $(R,v)$ define
+\[
+ \mathcal W(R,v)=
+ \{X\in\mathbb F_q^{32\times 32768}:
+    \operatorname{ag}(XD_0^\top,F_R)\ge T_0,\quad
+    \gamma^\top Xh=v\}.
+\]
+Let $\mathsf{Bad}$ denote acceptance of any opening for which this set
+is not a singleton, the extractor fails to output its unique member, or
+the accepted value differs from that member's multilinear evaluation.
+There is no extraction requirement before acceptance. Re-encoding the
+extracted matrix can give a different root.
+
+\begin{theorem}[Fixed-profile work bound]\label{thm:work}
+For any one of \texttt{p79}, \texttt{low512} and \texttt{p78}, fixed in advance,
+there is a deterministic straight-line extractor such that
+\[
+ \Pr[\mathsf{Bad}] < 0.875020\,t/K_* \qquad (1\le t\le K_*).
+\]
+The probability includes the choice of the public code.
+\end{theorem}
+
+We first work with independent uniform streams indexed by keys and a
+setup satisfying Theorem~\ref{thm:code}. Repeated reads of a key use
+the same stream. At the end we account for adaptive queries, the trees,
+and implementation of the streams by a public permutation.
+
+\subsection{Exact supports at the head}
+
+Write $(n,k,T)=(n_0,k_0,T_0)$, use $L=220000$ for either head, and let
+$d_i^\top$ denote row $i$ of $D_0$. Let $Y$ be a fixed partial head table
+with known columns indexed by $I_0$. For $p\in\mathbb K^{32}$ and
+$x\in\mathbb K^k$ put
+\[
+ S(p,x)=\{i\in I_0:d_i^\top x=p^\top Y_i\},\qquad
+ \mathcal S=\{S(p,x):|S(p,x)|\ge T\}.
+\]
+Each set occurs once, including supports realized with $p=0$.
+For $S\in\mathcal S$ let $D_S$ denote the corresponding submatrix of
+$D_0$. It has full column rank since $T>Z_0$. Choose a row basis
+$I\subseteq S$ and define
+\[
+ X_S=Y_I(D_I^\top)^{-1},\quad
+ W_S=Y_S\ker D_S^\top,\quad d(S)=\dim_{\mathbb F_q} W_S,\qquad
+ \sigma=1-(n-T)/q.
+\]
+The residuals $r_i=Y_i-X_Sd_i$ on $S$ span $W_S$. Indeed each relation
+among rows gives a sum of residuals, and expressing $d_i$ in the basis
+gives $r_i$ itself. Thus changing the basis changes each column of $X_S$
+by a vector in $W_S$. Matching all of $S$ forces $x=X_S^\top p$ and
+is then equivalent to $p^\top W_S=0$. For each $i\in I_0\setminus S$
+we have $r_i\notin W_S$, since otherwise every projection matching $S$
+would also match $i$.
+
+\begin{lemma}[Weighted supports]\label{lem:weighted}
+For every partial table and every integer $e\ge1$,
+\[
+ \sum_{S\in\mathcal S}q^{-d(S)}\le L/\sigma,\qquad
+ \Pr_p[\exists x:\ |S(p,x)|\ge T,\ d(S(p,x))\ge e]
+ \le (L/\sigma)q^{-2e}.
+\]
+\end{lemma}
+\begin{proof}
+Project first by an auxiliary uniform vector in $\mathbb F_q^{32}$.
+It annihilates $W_S$ with probability $q^{-d(S)}$. Conditional on this,
+each outside residual vanishes with probability $1/q$, so the exact
+support survives with probability at least $\sigma q^{-d(S)}$.
+At a fixed projection distinct surviving supports give distinct messages
+near the same scalar word, completing its missing symbols arbitrarily.
+Take expectations and apply the scalar list bound. For the actual cubic
+projection the annihilation probability is $Q^{-d(S)}$. Summing this
+quantity over $d(S)\ge e$ proves the second assertion.
+\end{proof}
+
+Call a matrix matching at least $T$ head columns a parent. Every parent
+has an exact support realized by some auxiliary projection, since
+$\sigma>0$. These supports are precisely those of dimension zero,
+with a unique parent each. Their count is at most
+$J=\lfloor L/\sigma\rfloor=L$ for our parameters.
+There are at most $A=Lq/\sigma$ supports of dimension one. Index their
+representatives by $X_i$ and write their directions as
+$\mathbb F_q u_i$. Consider the affine sets
+\[
+ \mathcal B_i=X_i+u_i(\mathbb F_q^k)^\top,\qquad
+ \mathcal L_i(h)=X_ih+\mathbb K u_i.
+\]
+Two $\mathcal B_i$ of distinct directions meet in at most one matrix.
+For a matrix in $\mathcal B_i$ at least one residual on that support is
+nonzero and every such residual has direction $u_i$. Consequently at
+most $n$ different directions occur through any one matrix.
+
+\begin{lemma}[One anchor]\label{lem:one-anchor}
+Let $m>n$ be an integer. Except with probability at most
+\[
+ \varepsilon_{\rm anc}=
+ \frac{20\binom J2}{Q}+
+ \frac{15 A^3}{Qm(m-1)(m-n)},
+\]
+the anchor separates all parents and every $b\in\mathbb K^{32}$ lies
+on image lines of fewer than $m$ distinct directions.
+\end{lemma}
+\begin{proof}
+For two different parents the tag difference is a polynomial of total
+degree at most 20, nonzero on some Boolean point. This gives the first term.
+For an ordered triple of distinct directions choose a linear map over
+$\mathbb F_q$ whose kernel is
+\[
+ \{(b+c_1u_i,b+c_2u_j,b+c_3u_\ell):
+      b\in\mathbb F_q^{32},\ c_1,c_2,c_3\in\mathbb F_q\}.
+\]
+Apply it to $(X_i h,X_j h,X_\ell h)$. Its vanishing is exactly
+concurrence of the three image lines, by extension of scalars.
+It vanishes identically precisely when the three original affine sets
+meet. For the reverse implication evaluate at each Boolean point, where
+$h$ is a standard basis vector, and assemble the common columns.
+When the original sets do not meet, a nonzero component has degree at
+most 15 in the column coordinates of the anchor. The expected number
+of such triples that become concurrent is at most $15 A^3/Q$.
+Among $m$ concurrent image lines of different directions, each ordered
+pair has at most $n-2$ other directions giving original concurrence.
+There are therefore at least $m(m-1)(m-n)$ counted triples. Markov's
+inequality gives a bound uniform in the subsequently chosen $b$.
+\end{proof}
+
+Fix a good anchor and the opening prefix through the two row claims
+$a,b$. In particular $\lambda^\top a=y$ and $\gamma^\top b=v$.
+Except with probability at most
+\[
+ \varepsilon_{\rm proj}=
+ \frac{2J}{Q}+\frac{L}{\sigma q^4}+\frac mQ+\frac{2A}{Q^2},
+\]
+every $x$ with $|S(p,x)|\ge T$ and
+$(f+\beta_0 h)^\top x=p^\top(a+\beta_0 b)$ lifts to a unique parent
+$X$ with the same support, $X^\top p=x$, $Xf=a$ and $Xh=b$.
+Indeed, for each dimension-zero parent with an incorrect row claim,
+$(Xf-a)+\beta_0(Xh-b)$ vanishes for at most one $\beta_0$. Otherwise
+$p$ must annihilate a nonzero vector. Lemma~\ref{lem:weighted} covers
+dimension at least two. In dimension one, if $b\in\mathcal L_i(h)$,
+charge $p^\top u_i=0$ just once per direction. For each remaining record,
+conditional only on $p^\top u_i=0$, the value $p^\top(X_i h-b)$ is
+uniform. If nonzero, at most one $\beta_0$ works. This gives the last
+term. Any second parent projecting to $x$ agrees on at least $T$
+columns inside this support, so full rank gives uniqueness. With
+$m=(q-1)/3$ we obtain
+$K_*\varepsilon_{\rm anc}<0.233777868$ and
+$K_*\varepsilon_{\rm proj}<0.333333334$.
+
+\section{Why three replies of degrees 4, 2 and 2 suffice}\label{sec:fold-proof}
+
+Work within one tail table with row dimension $k$, entry length $m=8k$
+and parameters $n,T,Z,L$. We use the list bound for simultaneous
+agreement on whole leaves. It applies to every row count used here.
+Theorem~\ref{thm:code} applies after every linear fold because it covers
+all centers, including partial tables that depend on earlier challenges.
+
+\subsection{How many challenges can fail to lift?}
+
+Fix the two halves $F_0,F_1$ of a partial table, with a common missing
+mask. Let $D_i$ here denote the map applying generator row $i$ to all
+remaining message rows. For $r\notin\{0,1\}$ call $(r,y)$ exceptional if
+\[
+ S(r,y)=\{i\text{ present}:D_i y=(1-r)F_{0,i}+rF_{1,i}\}
+\]
+has size at least $T$, but no parent $(x_0,x_1)$ explains both halves
+on all of $S(r,y)$ and satisfies $P_r x=y$. If such a parent exists,
+its support is exactly $S(r,y)$ by linearity, and it is unique by
+$T>Z$.
+
+\begin{lemma}[Two ranks]\label{lem:two-ranks}
+Choose $B'\ge2$ exceptional points with distinct first coordinates.
+Let $d$ be the rank of $v=(1,r,y)$ on the chosen points and $j$ the
+rank of $\widehat v=(v,rv)$. For $c=(n-Z)/(T-Z)$ and
+$u_+=\max(u,0)$,
+\[
+ B'\le n c^{d-2},\qquad B'\le(n+1)d\,c^{(j-d-1)_+}.
+\]
+\end{lemma}
+\begin{proof}
+If $y$ is affine in $r$ on the chosen points, each exceptional point
+matches some leaf whose equation is not an identity on this affine
+graph. Otherwise its values at zero and one give a lift. Each such leaf
+accounts for at most one point. Affineness holds for $d=2$, or if more
+than $Z$ leaves are common to all points, by a left inverse. In the
+remaining case, with $a\le Z$ common leaves, one other leaf retains at
+least $(T-a)/(n-a)\ge1/c$ of the points and reduces their rank.
+Iterating until affineness or a singleton gives the first bound.
+
+For the second bound, use coordinates in the original $d$-dimensional
+span. There are $e=2d-j$ independent relations $(A+rB)v=0$. The rows
+of $B$ are independent, since a dependence would give a nonzero constant
+relation on the entire span. Hence $A+XB$ has rank $e$ over
+$\mathbb K(X)$ and nullity $\kappa=j-d$. If $\kappa=0$, its determinant
+has at most $d$ roots.
+
+If $\kappa>1$, the kernel has a nonzero vector with first coordinate
+zero. The second coordinate is $X$ times the first by one of the
+relations, so the message component is nonzero. At most $Z$ leaves can
+vanish identically on this kernel, as seen by clearing denominators and
+taking a nonzero message coefficient. Among the remaining leaves choose
+one retaining at least $1/c$ of the surviving points. Append one of its
+scalar equations nonzero on the kernel, a constant row reducing nullity
+by one. Continue in the original coordinates.
+
+At nullity one a nonzero maximal minor and the signed cofactors give
+a polynomial kernel vector, all degrees at most $e\le d$. Outside at
+most $d$ roots of the minor each surviving point is proportional to this
+vector evaluated at $r$. Some matching leaf must be nonidentical on
+the vector. Otherwise divide by its first coordinate and apply the
+left inverse on all matching leaves. The resulting message is affine in
+$X$ and specializes to a lift. Each nonidentical leaf contributes at
+most $d$ roots. Restoring the factors lost by filtering proves the claim.
+\end{proof}
+
+\subsection{Locking a candidate before sampling the old table}
+
+The 27 seeds are shared between the direction $H(z)$ and the batch
+coefficients. The following estimate allows precisely the resulting
+affine dependence.
+
+\begin{lemma}[Direction constraints]\label{lem:direction}
+Let $A\in\mathbb K^{r\times m}$ have full row rank, $1\le r\le27$.
+For fixed $B,b$ of compatible sizes and uniform $z\in\mathbb K^{27}$,
+\[
+ \Pr[AH(z)+Bz=b]\le F_r:=Q^{-r}\prod_{i=1}^r(m+i),
+ \qquad F_0=1 .
+\]
+\end{lemma}
+\begin{proof}
+Fix $z_r,\ldots,z_{26}$. Eliminate from the highest column of $A$
+downward so the highest nonzero indices $\ell$ are distinct, numbered
+from zero. For pivot $\ell$ the degree is at most $\ell+r+1$.
+Suppose the common zero set over an algebraic closure contains a
+positive-dimensional component. Intersect with general hyperplanes
+if necessary to obtain an irreducible curve. On its nonsingular
+projective model choose a pole of a nonconstant coordinate, possible
+since global regular functions on a complete integral curve are constant.
+Write $w_i$ for each pole order, taking zero at coordinates regular there.
+In the equation with pivot $\ell$ the greatest pole order is
+\[
+ \max_{0\le i<r}(\ell+i+2)w_i .
+\]
+Lower columns and affine terms have strictly smaller order. Cancellation
+requires a tie. But among the lines $(X+i+2)w_i$ with positive slope,
+parallel lines have different intercepts and the upper envelope changes
+slope at most $r-1$ times. A tie at each of $r$ distinct pivots is
+impossible. Thus the common zeros are isolated. In increasing pivot
+order the $i$th pivot is at most $m-r+i-1$ for $1\le i\le r$.
+The affine B\'ezout inequality bounds the number of solutions by
+$\prod_{i=1}^r(m+i)$. Divide by $Q^r$ and average over the fixed seeds.
+\end{proof}
+
+The table at entry is frozen before $z$. Its list, formed without an
+inner-product constraint, contains at most $L$ candidates. The coefficient
+\[
+ [r^3]g_x=\langle h'_0,x_0-x_1\rangle+
+           \langle h'_1,x_1-2x_0\rangle
+\]
+is independent of the weight $w$, and the transformation of the halves
+has determinant $-1$. By Lemma~\ref{lem:direction}, except with probability
+$\sigma_{\rm in}=\binom L2(m+1)/Q$ the cubic coefficients distinguish
+all entry candidates. Thus sending this coefficient before the old
+queries fixes at most one candidate. If none exists, the backward
+reconstruction below cannot succeed without a local failure.
+
+For the selected candidate the batch error is
+\[
+ \langle w,x\rangle-\nu+\eta^\top(D_I x-v_I).
+\]
+If the candidate matches fewer than $T_{\rm old}$ old leaves, all
+samples match with probability at most
+$e_{\rm old}=((T_{\rm old}-1)/n_{\rm old})^{s_{\rm old}}$.
+Separately, whenever the old claim error and sampled residuals are not
+all zero, the batch error vanishes with probability at most $28/Q$.
+Indeed a nonzero residual on an independent coefficient costs $1/Q$,
+and the remaining 28 positions multiply distinct powers
+$\omega,\ldots,\omega^{28}$, in a permuted order. This argument keeps
+each occurrence of a repeated query. A missing sampled leaf cannot
+authenticate outside the tree failure event.
+
+\subsection{Fitting exceptional points with a single reply}
+
+At table entry, consider independent draws of $z$, the old sample and
+remaining batch randomness, and the first two fold challenges. In this
+product distribution fix all but $z$. Allow \emph{every} possible reply
+at the fold being analyzed. At the first fold, explaining $(r,y)$
+requires $g(r)=\langle W(r),y\rangle$ with $g(0)+g(1)=\nu$ for the
+updated claim. Subtract $r\nu$ and divide by $r(1-r)$. The free reply
+columns are spanned by
+\[
+  1,\quad r,\quad r^2,\quad (1-2r)/(r(1-r)).
+\]
+On $j$ points with independent augmented vectors the columns
+$(1,r,r^2,y,ry)$ have rank $j$. Modulo the free columns the direction
+coefficients $(y,ry)$ have rank at least $j-4$. All other dependence
+on $z$ is affine through the batch.
+
+For folds two and three allow arbitrary quadratic replies, dropping the
+endpoint constraint. Modulo $1,r,r^2$ the columns $((1-r)y,ry)$ have
+rank at least $j-3$. For a first challenge $r_1\notin\{0,1\}$ the
+linear map from $H$ to $r_1(1-r_1)(h'_0+r_1h'_1)$ is onto and remains
+so after a further fold. Earlier endpoints are charged when they occur,
+so take all subsequent exceptional fitting events empty in that case.
+With $a=4,3,3$ respectively, eliminate the free columns and retain
+$(j-a)_+$ independent equations. Lemma~\ref{lem:direction} bounds the
+probability that any one reply explains the chosen points by
+$F_{(j-a)_+}$ for $j\le27+a$. The exceptional points under consideration
+are defined by the table and earlier fold challenges alone.
+
+For fold $i$ put $J=27+a$, $S_0=0$, and use the following thresholds.
+\[
+ \begin{array}{c|cc}
+  i & S_v\ (0<v<J)& S_J\\ \hline
+  1 & 2^{52}v &2^{60}\\
+  2 & 2^{51}v &2^{60}\\
+  3 & 2^{44}v^3 &3\cdot2^{61}
+ \end{array}
+\]
+Let $E_i$ be existence of a reply explaining exceptional points on at
+least $S_J$ distinct challenges. Select one point per challenge.
+Choose the smallest positive $j<J$ for which a $j$-dimensional augmented
+subspace contains at least $S_j$ selected points, or $j=J$ if none
+exists. Necessarily $j\ge2$. Greedily choosing independent points gives
+at least $\prod_{0\le v<j}(S_j-S_v)$ ordered witnesses, since a span of
+$v<j$ chosen points contains at most $S_v$ selected points.
+For $j<J$ the witness spans the selected subspace. Its ordinary rank $d$
+must satisfy the second bound of Lemma~\ref{lem:two-ranks} for $S_j$
+points. Choose positions for an ordinary basis and enumerate it. In its
+ordinary span the first bound limits the number of distinct possible
+challenges, each with at most $L$ near messages. For $j=J$ enumerate
+directly. Taking expectations of the witness counts gives
+\[
+ \begin{aligned}
+ N_j&=\sum_{\substack{2\le d\le j\\
+          S_j\le(n+1)d\,c^{(j-d-1)_+}}}
+       \binom jd (QL)^d (Ln c^{d-2})^{j-d}\quad (j<J),\\
+ N_J&=(QL)^J,\qquad
+ \Pr(E_i)\le p_i=\sum_{j=2}^J
+   \frac{N_j F_{(j-a)_+}}{\prod_{0\le v<j}(S_j-S_v)} .
+ \end{aligned}
+\]
+Outside $E_i$, once the reply is fixed the new fold challenge hits an
+explained exceptional point, an endpoint, or an accidental equality to a
+distinct true parent polynomial with probability at most
+\[
+ b'_i=(S_J+2+L d_i)/Q,\qquad (d_1,d_2,d_3)=(4,2,2).
+\]
+The last term counts every possible parent matching the pre-fold table.
+Polynomial identity restores the parent inner product by the endpoint
+sum, and at the first fold also restores the locked cubic coefficient.
+
+\subsection{Adaptive choices of prefixes}
+
+The $p_i$ bounds hold at entry. To use them after adaptive choices,
+reveal in order $z$, then $(I,\omega,\text{remaining coefficients})$,
+then $r_1$, then $r_2$. Write $\mathcal F_u$ for the first $u$ draws
+of these four groups, extending the formulas on rejecting branches
+by substituting zero at missing leaves without counting them as matches.
+Since the definition allows every reply, $E_i$ is measurable by
+$\mathcal F_{i+1}$. Put $\mu=2^{-129}$ and
+\[
+ (\delta_1,\delta_2,\delta_3,\delta_4)=
+ \mu(11/16,32,9/16,9/16),\qquad
+ V_u=\sum_{\substack{1\le i\le3\\ i+1\ge u}}
+ \frac{\Pr(E_i\mid\mathcal F_u)}
+      {\prod_{\ell=u+1}^{i+1}\delta_\ell}.
+\]
+The empty product is one. Substituting the finite sums gives
+\[
+ V_0\le\sum_{i=1}^3\frac{p_i}{\prod_{\ell=1}^{i+1}\delta_\ell}
+ < \begin{cases}
+  2.320\cdot10^{-14} & (k=4096),\\
+  0.002109 & (k=512),\\
+  0.430185 & (k=64).
+ \end{cases}
+\]
+The tower property gives
+$\mathbb E[V_{u+1}\mid\mathcal F_u]\le\delta_{u+1}V_u$.
+From $V_u<1$ the chance of crossing one at the next draw is at most
+$\delta_{u+1}$. Each $E_i$ forces $V_{i+1}\ge1$. We can therefore charge
+the entry key, the key after the work gate and the three fold keys,
+in order, by
+\begin{equation}\label{eq:switch-charges}
+ \sigma_{\rm in}+\delta_1,\quad
+ e_{\rm old}+28/Q+\delta_2,\quad
+ b'_1+\delta_3,\quad b'_2+\delta_4,\quad b'_3 .
+\end{equation}
+In particular each bound applies to a fresh draw after every fixed
+history that has not already crossed the threshold.
+
+\section{Composition and total work}\label{sec:composition}
+
+\subsection{The straight-line algorithm}
+
+Fix an accepted transcript. Start with the explicit length-64 vector.
+Its six successive folds are known. At each quadratic step the probability
+of a distinct reply agreeing with the true polynomial at the new challenge
+is at most $2/Q$. In reverse order, identity restores the preceding
+inner product. Undo the final batch. The 64 entries were fixed before
+the last gate, so the sampling cost is $e_3=((T_3-1)/n_3)^{s_3}$.
+The independent batch after authentication costs $1/Q$ for an erroneous
+claim or nonzero sampled residuals.
+
+For each tail, in reverse order, scan every present leaf of the folded
+snapshot to obtain the entire agreement set $S$, including unsampled
+positions. Check $|S|\ge T$. Solve the system on $S$ with the original
+eight leaf components as right-hand sides. Each of the three lifts
+preserves $S$, so outside the preceding failure events one elimination
+recovers all eight rows. Verify the folds, polynomial identities and
+locked coefficient. The old batch then restores both the previous claim
+and enough agreement to continue. Finally solve for the 32 head rows
+over $\mathbb F_q$ and check both row claims, the anchor and the
+evaluation. Return failure on any failed check or inconsistent system.
+For $b$ right-hand sides the linear solve costs $O(|S|k(k+b))$ field
+operations, besides row generation and scanning. The extractor neither
+rewinds the prover nor enumerates a list. Lemma~\ref{lem:one-anchor}
+makes the result common to all successful openings of this commitment.
+
+\subsection{Freezing and arbitrary query order}
+
+Each tree input has a 30-byte address binding type, height, leaf count,
+width and position. The four specifications are distinct. The wrapper,
+internal nodes, head leaves and tail leaves have respective input lengths
+62, 94, 286 and 222 bytes. To change or supply a missing authenticated
+leaf after registration requires a same-address collision, a later child
+digest matching an earlier parent slot, or a later wrapper output hitting
+a registered root. This follows by tracing the first break in the path
+from the wrapper. Each earlier distinct tree input presents at most one
+target to a new input, as equal and parent addresses are exclusive and
+the child address determines its slot. Write $N$ for the number of fresh
+relevant streams. Each wrapper sees at most $N+U$ registration targets
+of its specification. Count only targets already present at each draw
+and then take expectations. The failure probability is at most
+\begin{equation}\label{eq:tree-charge}
+ \mathbb E\!\left[\frac{\binom M2+M(N+U)}{C}\right].
+\end{equation}
+
+On a path with local failures, consider its first failure in protocol
+order and charge the corresponding key on its first use in actual log
+order. At that time fix the public history. For the analysis, sample any
+unread strict ancestor streams, the separate anchor stream and necessary
+gate outputs from the same independent tables, without revealing the
+samples. They are independent of the fresh key. The prefix already fixes
+the relevant roots and earlier prover messages. Although authentication
+bytes for the first three batches are omitted from subsequent keys, on
+paths without tree failure their leaf values are determined by the
+indices and frozen tables. Thus a key needs only one preceding state.
+Extend rejecting paths arbitrarily and use the local bounds when all
+syntactically earlier conditions hold. This argument takes no conditional
+probability given eventual acceptance, future use of a key, or absence of
+later failures. It also covers repeated openings sharing earlier keys.
+
+\subsection{Work gates}
+
+Set $e_i=((T_i-1)/n_i)^{s_i}$. By~\eqref{eq:switch-charges} the key
+immediately following gate $i$ has local failure bound
+\[
+ \eta_i^*=
+ \begin{cases}
+    e_i+28/Q+32\mu & i=0,1,2,\\
+    e_3 & i=3 .
+ \end{cases}
+ \qquad
+ h_i=\left\lfloor\frac{0.874\,H}{K_* \eta_i^*}\right\rfloor .
+\]
+Let $\xi=\max_i\eta_i^*$ and $\alpha=\max_i h_i\eta_i^*/H$.
+For all other keys take the maximum $\beta$ over the two head bounds,
+the four nongated terms of~\eqref{eq:switch-charges} for each tail,
+and $1/Q,2/Q$ at the end. In particular $K_*\alpha\le0.874$ and
+$K_*\beta<0.375000001$. Taking a maximum is justified only after
+adding the terms that share a key.
+
+For a gate prefix $A$ write $c_A$ for its first 32 output bytes.
+For a nonce $u<H$, the 32-byte digest
+$d=\mathcal G(c_A\Vert\mathrm{LE64}(u)\Vert0^{192})$
+passes when its first eight bytes interpreted little-endian are below
+$h_i$. The next key appends to $A$ one frame with tag 9 and payload
+$c_A\Vert\mathrm{LE64}(u)\Vert d$. We claim the total local cost is
+bounded by
+\begin{equation}\label{eq:gate-charge}
+ \mathbb E[\alpha D+(\beta+b_t)N],\qquad
+ b_t=\xi(1+Ht)/C .
+\end{equation}
+
+When a post-gate key is read before its challenge is known, its frame
+must guess all 256 challenge bits. If the challenge is known but the
+work input has not been queried, it must guess the full digest.
+These disjoint cases together cost at most $\xi/C$ per such key,
+including the fresh local test.
+
+Otherwise both values are known. Call $A$ regular if its challenge,
+on first draw, differs from earlier gate challenges and from the first
+32 bytes of every earlier work input. A new work input can match at
+most one existing regular prefix. Assign it
+$\eta_i^*\mathbf 1_{\rm pass}$ when matched, of conditional mean at most
+$\alpha$. Each passing input authorizes only one such post-gate key.
+Summing the fresh-key bounds and then taking expectations over work
+inputs gives at most $\alpha\mathbb E D$. Finally each fresh challenge
+faces at most $t$ earlier targets, so the expected number of irregular
+prefixes is at most $t\mathbb E N/C$. Each allows at most $H$ post-gate
+keys. This contributes $\xi Ht\mathbb E N/C$ and proves
+\eqref{eq:gate-charge}.
+
+\subsection{Implementing streams by a public ideal permutation}
+
+The rate is 168 bytes and the capacity 256 bits. Setup, commitment
+and opening begin with distinct fixed 32-byte constants padded with
+136 zero bytes. The model treats these constants and the profile
+identifier as public parameters. Each absorption frame contains a
+one-byte tag, an eight-byte little-endian length and its payload.
+Squeezing finalizes a copy of the absorption state. Successive reads
+continue that stream, and further absorption resumes the original
+state. The delimiter is \texttt{1f} with \texttt{80} XORed into the
+last byte of the block. Thus the last padded block is nonzero and
+the padding is reversible. Field elements and indices use rejection
+sampling. The challenge streams have final frame tags
+\[
+ 1,\ 21,\quad
+ (5,24,9,25,11,11)\ \text{per switch},\quad
+ 8,9,10,\quad 11\ \text{six times}.
+\]
+There are 29 challenge prefixes per complete opening including the
+commitment stream, in addition to setup.
+
+Let $V=2^{1344}$ be the rate alphabet size. Initially the zero capacity
+is reachable by the empty path with rate zero. Before fresh permutation
+entry $i$, let $F_i$ be the union of reachable capacities and previous
+input capacities. On a new forward query from a reachable capacity,
+XOR the input rate with that path's arrival rate to identify the
+appended block. Strip trailing zero blocks. If what remains is a valid
+padded prefix followed in the original path by $j$ zero blocks, take
+block $j+1$ of its independent stream as output rate. Otherwise take
+a fresh uniform rate. Draw the output capacity uniformly avoiding
+$F_i$ and used outputs for this rate. On an unreachable forward query
+sample the true unused-output distribution. On a new inverse query
+draw the input uniformly with capacity outside $F_i$. Reuse all
+existing entries in either direction.
+
+Each new entry adds at most one element to the union, so
+$1\le |F_i|\le i$. Unreachable inputs can never be attached later,
+and each reachable capacity has a unique path. Consequently every
+stream block is fresh on first assignment, later squeezes require the
+earlier blocks, and the simulator can freeze roots before returning
+the first block. In particular $N\le P$.
+If $d_r$ further outputs are excluded for a chosen rate $r$, the mass
+of each supported output is
+\[
+ \frac{1}{V(C-|F_i|-d_r)}\ \ge\ \frac{1}{VC-i+1}
+\]
+since $i-1<V$. A corresponding statement holds for inverse queries.
+At most $iV$ otherwise available points were excluded, so the statistical
+distance per entry is at most $iV/(VC-i+1)$. Couple online up to the
+first difference and sum these bounds in expectation along simulated
+executions. Until divergence the real extractor reconstructs the same
+paths from its ordered log. Ambiguous paths may be rejected.
+
+\begin{proof}[Proof of Theorem~\ref{thm:work}]
+Put $R=t-D$, $x=R-M\ge P+U$ and $\zeta_t=(t-1)/(VC)$.
+Using $N+U\le x$ and $P\le x$, the combined cost of
+\eqref{eq:tree-charge} and the permutation coupling is bounded by the
+expectation of the left-hand side of
+\[
+ \frac{\binom R2-\binom x2}{C}
+ +\frac{P(P+1)}{2C(1-\zeta_t)}
+ \le R\,a_t,\qquad a_t=\frac{t+1}{2C(1-\zeta_t)}.
+\]
+Here enlarging $P$ to $x$ leaves a numerator at most $R(R-1)+2x$
+over the common denominator. Combine with~\eqref{eq:gate-charge},
+use $N\le R$ and $D+R=t$, and include setup once. The result is
+\begin{equation}\label{eq:total-work}
+ \Pr[\mathsf{Bad}]
+ \le p_{\rm set}+t\max\{\alpha,\beta+a_t+b_t\},
+ \qquad p_{\rm set}=10\cdot2^{-147}+24\cdot2^{-160}.
+\end{equation}
+Both $a_t$ and $b_t$ increase with $t$. With the two query schedules
+the rational expressions above satisfy
+\[
+ K_*\bigl(p_{\rm set}+\max\{\alpha,\beta+a_{K_*}+b_{K_*}\}\bigr)
+ <0.875020.
+\]
+This yields the claimed coefficient since $t\ge1$.\qedhere
+\end{proof}
+
+The work bound concerns one fixed profile. It gives no joint guarantee
+for selection among seeds or profiles after oracle access. It also
+does not establish hiding, quantum security, or a bound for concrete
+SHA-256 and TurboSHAKE128.

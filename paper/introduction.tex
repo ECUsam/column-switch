@@ -1,0 +1,68 @@
+\section{Introduction}
+A multilinear polynomial on 20 variables is determined by a table of
+$2^{20}$ values. One way to commit is to arrange the values in rows,
+encode each row, and hash entire columns. A single opening of a column
+then certifies every linear combination of the rows at that coordinate.
+The hard part is the converse. A malicious table can have missing
+columns, and two nearby explanations of its projection can agree on
+different sets. Recovering each row somewhere is insufficient to recover
+a matrix on one common set.
+
+\paragraph{The reduction.}
+We separate two uses of linearity. A short claim about each row can be
+combined after it is sent. A long vector produced by that combination
+can be reshaped and committed under a new code. The link between the
+two tables is a set of sampled linear equations about the long vector.
+Adding their random linear combination to an existing inner product
+keeps the number of claims fixed. The verifier only needs the
+sampled generator rows at its final multilinear point. In particular it
+never decodes a list. We call this change of representation a
+\emph{column switch}.
+
+\paragraph{Where the proof needs more than distance.}
+A random projection can cancel a column residual. We group potential
+solutions by their exact agreement supports before taking the projection.
+A second, hypothetical base-field projection bounds the total weight of
+these supports by an ordinary scalar list size. For residuals of rank
+one, the relevant objects are affine lines of possible row values.
+Their intersections with the anchor equation control the projection
+loss. At the shorter tables, a degree-four polynomial permits an
+additional constraint while preserving both endpoints of a sumcheck.
+An early cubic coefficient makes this constraint available before the
+sampled columns are known. The next two rounds use only quadratics.
+The name \simple{} counts transmitted extension elements per round,
+including the early coefficient.
+
+\paragraph{Scope of the result.}
+The construction has a fixed input length and public setup.
+Theorem~\ref{thm:code} gives simultaneous all-center list and rank
+bounds. The extraction argument in Section~\ref{sec:soundness} works
+from a transcript and an ordered oracle log. Its conclusion concerns a
+unique nearby message consistent with the anchor. A malformed root need
+not equal the honest commitment to that message. The analysis fixes the
+profile and seed before oracle access. It gives neither hiding nor a
+quantum-query guarantee. The concrete hash functions are instantiations
+of the ideal objects. Timing measurements do not validate those
+idealizations.
+
+\paragraph{Related work.}
+The column layout and linear-combination test follow the line of Ligero
+and Brakedown~\cite{ligero,brakedown}. BaseFold~\cite{basefold} builds
+a multilinear commitment from recursively foldable codes. In our
+construction a paired encoder is one implementation of a table. The
+switch checks equations between messages, so adjacent generators need
+no common folding identity. WHIR~\cite{whir} combines constrained
+Reed--Solomon testing with sumcheck and rate changes. We share the
+idea of adding sampled constraints to a running claim, and use a
+different argument for tables with a scalar list bound.
+TensorSwitch~\cite{tensorswitch} assumes list decoding and correlated
+agreement for the component code of a tensor construction. Here we
+prove the lifting property for the particular projection and three-fold
+schedule used in the implementation. Our bounds concern that schedule
+and do not imply general correlated agreement for these codes.
+The lower block of our second encoder uses the
+expand--accumulate--accumulate architecture studied by Huang and
+Zhang~\cite{eaa}. We analyze a particular nonzero-weight distribution
+and a finite block length. No asymptotic linear-time claim follows for
+the complete construction. The polynomial identity used throughout is
+the sumcheck principle of Lund et al.~\cite{sumcheck}.
