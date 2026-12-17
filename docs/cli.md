@@ -1,10 +1,10 @@
 # File and Rust interfaces
 
-The CLI operates on a single commitment to a table of exactly 1,048,576 base-field evaluations. Its verifier reads the public statement and proof in a separate process. Keep the table on the prover side. Commitments and proofs are deterministic and do not provide zero knowledge.
+Each commitment covers exactly 1,048,576 base-field evaluations. The verifier reads only the public statement and proof. Keep the table on the prover side. Commitments and proofs are deterministic and do not provide zero knowledge.
 
 ## Run the sample
 
-Use a fresh output directory. All output paths must be new, including both files written by `sample` or `open`. These commands run from the repository root with Rust's default target directory.
+Use a fresh output directory. All output paths must be new. These commands run from the repository root with Rust's default target directory.
 
 ```sh
 cargo build --release --locked --bin column-switch
@@ -18,10 +18,23 @@ mkdir trial
 
 The first two numeric inputs are the same as in the benchmark. Entry `i` of the table is `i` and every coordinate of the point is 7. Its multilinear extension is the weighted sum of the bits, so the value is `[7340025, 0, 0]`. With default options the proof has 98,192 bytes. SHA-256 of the concatenation `cm || proof` is `3610fe732cfedaf62735fca3538e8ecbab72653dfb4fe0bd5afde11aa1c30cea`. This length applies to this example only. Merkle paths are shared.
 
+## Reuse setup
+
+When the point is already available, `prove TABLE CM POINT VALUE PROOF` builds the public parameters and first Merkle tree once. It creates CM, VALUE and PROOF. The bytes match separate `commit` and `open` commands for the same inputs. Keep the two steps separate if the verifier must see the commitment before selecting the point.
+
+```sh
+./target/release/column-switch prove trial/table trial/cm2 trial/point trial/value2 trial/proof2
+./target/release/column-switch verify-many trial/cm trial/point trial/value trial/proof trial/cm2 trial/point trial/value2 trial/proof2
+```
+
+`verify-many` takes one or more groups of four paths in CM, POINT, VALUE, PROOF order. It checks each proof independently with a shared profile and seed. It stops at the first error, identifies a rejected proof by its one-based index, and prints a single `ACCEPT` only if every check passes.
+
+Set `COL_TIMING=1` to print `setup_ms` to stderr when parameters are built. Verification also reports `verify_ms` for the first call to the verifier, excluding setup and file I/O. Commands that skip setup, such as `sample`, have no timing output.
+
 ## Public setup
 
 ```text
-column-switch [--profile low512|p79|p78|base] [--seed U64] COMMAND
+column-switch [--profile low512|p79|p78|base|indexed|delta|delta56|delta78] [--seed U64] COMMAND
 ```
 
 The CLI defaults to `--profile low512 --seed 2600`. Supply options before the command. Match the seed, profile and tree hash on both sides. The verifier should derive its configuration from the agreed public setup. Use `info` to compare configuration IDs out of band. The 64-bit seed supports reproducible research and does not imply a theorem about ideal independent setup randomness.
@@ -32,8 +45,12 @@ The CLI defaults to `--profile low512 --seed 2600`. Supply options before the co
 | `p79` | `Profile::Main79` | 79 | Dimension-32 product base and paired layers |
 | `p78` | `Profile::Short78` | 78 | Same construction as p79 with its own first gate |
 | `base` | `Profile::Original82` | 82 | Original paired construction and original gates |
+| `indexed` | `Profile::Indexed` | 79 | Indexed EAA with the full final leaf |
+| `delta` | `Profile::Delta` | 79 | Same setup as indexed, seven final differences |
+| `delta56` | `Profile::Delta56` | 79 | Indexed EAA with 56 draws at the first tail, seven differences |
+| `delta78` | `Profile::Delta78` | 78 | Indexed EAA with 78 head draws, seven differences |
 
-All profiles use the same 55, 28 and 19 tail sample counts. The default CLI uses SHA-256 and rejects other `COL_HASH` settings. Set `COL_THREADS` between 1 and 64 before starting a process to control parallel construction. The default is one. The profile and seed are explicit options independent of benchmark overrides such as `CS_BASE` and `COL_PROFILE`.
+The tail counts are 55, 28 and 19 except for `delta56`. The four indexed profiles use `Verifier::new(seed, profile)` automatically for both verification commands. The `info` command reports fully expanded prover arrays. The indexed verifier retains 748,288 bytes of code arrays. The full and short encodings in `indexed` and `delta` have the same identifier and commitment. The outer profile selects exactly one parser. Never infer the codec from an identifier or retry after rejection. `CS_MERKLE=fast` enables tiled tree construction, and `CS_MERKLE=base` restores the default level order. The default CLI uses SHA-256 and rejects other `COL_HASH` settings. Set `COL_THREADS` between 1 and 64 before starting a process to control parallel construction. The default is one. The profile and seed are explicit options independent of benchmark overrides such as `CS_BASE` and `COL_PROFILE`.
 
 ## Input and output formats
 
