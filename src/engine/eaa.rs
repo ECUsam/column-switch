@@ -4,11 +4,11 @@ use std::time::Instant;
 
 pub(super) struct Eaa {
     pub(super) k: usize,
-    degree: usize,
-    src: Vec<u16>,
-    weight: Vec<F>,
-    perm: Vec<u32>,
-    diagonal: Vec<F>,
+    pub(super) degree: usize,
+    pub(super) src: super::Table<u16>,
+    pub(super) weight: super::Table<F>,
+    pub(super) perm: super::Table<u32>,
+    pub(super) diagonal: super::Table<F>,
 }
 fn nonzero(gen: &mut Tape) -> F {
     loop {
@@ -36,9 +36,9 @@ impl Eaa {
         Self {
             k,
             degree,
-            src,
+            src: src.into(),
             weight,
-            perm,
+            perm: perm.into(),
             diagonal,
         }
     }
@@ -92,7 +92,7 @@ impl Eaa {
             }
         }
         let mut acc = T::default();
-        for ((&j, &w), s) in self.perm.iter().zip(&self.diagonal).zip(out) {
+        for ((&j, &w), s) in self.perm.iter().zip(self.diagonal.iter()).zip(out) {
             acc = acc.madd(prefix[j as usize], w);
             *s = acc;
         }
@@ -129,7 +129,7 @@ impl Eaa {
                         for s in &code.slopes {
                             for p in r.chunks_exact_mut(2 * s.len()) {
                                 let (a, b) = p.split_at_mut(s.len());
-                                for ((x, y), &w) in a.iter_mut().zip(b).zip(s) {
+                                for ((x, y), &w) in a.iter_mut().zip(b).zip(s.iter()) {
                                     *x = x.madd(*y, w);
                                     *y = *x + *y;
                                 }
@@ -157,7 +157,7 @@ impl Eaa {
     }
     pub(super) fn adjoint(
         &self,
-        slopes: &[Vec<F>],
+        slopes: &[super::Table<F>],
         idx: &[usize],
         eta: &[E],
         dst: &mut [E],
@@ -198,7 +198,12 @@ impl Eaa {
                     chunk[j] += v[start + block];
                 }
                 let mut acc = E::ZERO;
-                for ((&v, &idx), &a) in chunk.iter().zip(&self.perm).zip(&self.diagonal).rev() {
+                for ((&v, &idx), &a) in chunk
+                    .iter()
+                    .zip(self.perm.iter())
+                    .zip(self.diagonal.iter())
+                    .rev()
+                {
                     acc += v;
                     tmp[idx as usize] = acc * a;
                 }
@@ -220,9 +225,10 @@ impl Eaa {
             }
         });
     }
-    pub(super) fn terminal(&self, slopes: &[Vec<F>], done: &[E], terms: &[(usize, E)]) -> E {
+    pub(super) fn terminal(&self, code: &Code, done: &[E], terms: &[(usize, E)]) -> E {
         // The same local EAA code is used in every low block.
-        let (upper, low) = done.split_at(slopes.len());
+        let levels = (code.d / self.k).ilog2() as usize;
+        let (upper, low) = done.split_at(levels);
         assert_eq!(1usize << low.len(), self.k);
         let mut eq = vec![E::ZERO; self.k];
         eq[0] = E::ONE;
@@ -238,12 +244,17 @@ impl Eaa {
         self.forward(&eq, &mut tmp, &mut out);
         let mut total = E::ZERO;
         for &(mut j, mut z) in terms {
-            for (s, &r) in slopes.iter().rev().zip(upper) {
-                let hi = j >= s.len();
+            for (l, &r) in (0..levels).rev().zip(upper) {
+                let len = (code.b * self.k) << l;
+                let hi = j >= len;
                 if hi {
-                    j -= s.len();
+                    j -= len;
                 }
-                let delta = if hi { s[j] } else { s[j] - F::ONE };
+                let slope = match &code.access {
+                    Some(a) => a.head_slope(len, j),
+                    None => code.slopes[l][j],
+                };
+                let delta = if hi { slope } else { slope - F::ONE };
                 z = z * E::ONE.madd(r, delta);
             }
             total += z * out[j];
@@ -294,12 +305,12 @@ mod tests {
             for base in [4usize, 16, 32] {
                 let a = Eaa::new(&mut gen, base, degree);
                 let mut counts = vec![0; base];
-                for &j in &a.src {
+                for &j in a.src.iter() {
                     counts[j as usize] += 1;
                 }
                 assert!(counts.iter().all(|&c| c == 8 * degree));
-                assert!(a.weight.iter().chain(&a.diagonal).all(|&w| w != F(0)));
-                let mut sorted = a.perm.clone();
+                assert!(a.weight.iter().chain(a.diagonal.iter()).all(|&w| w != F(0)));
+                let mut sorted = a.perm.to_vec();
                 sorted.sort_unstable();
                 assert!(sorted.iter().copied().eq(0..8 * base as u32));
                 let d = 32;
@@ -311,6 +322,7 @@ mod tests {
                     l *= 2;
                 }
                 let code = Code {
+                    access: None,
                     c: 2,
                     d,
                     b: 8,

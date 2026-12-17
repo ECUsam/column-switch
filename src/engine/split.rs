@@ -104,7 +104,7 @@ impl Code {
                     break;
                 }
                 let (low, high) = cache.split_at_mut(len);
-                for ((x, y), &slope) in low.iter_mut().zip(high).zip(slopes) {
+                for ((x, y), &slope) in low.iter_mut().zip(high).zip(slopes.iter()) {
                     let d = x[0] * done[levels - 1 - l];
                     x[0] = x[0].madd(d, slope - F::ONE);
                     y[0] = x[0] + d;
@@ -114,9 +114,8 @@ impl Code {
             let mut coeff = [[F(0); 4]; WIDTH];
             let mut ans = E::ZERO;
             for &(j, g) in terms {
-                let off = j * m.width;
-                let keys = &m.indices[off..off + m.width];
-                let weights = &m.coeff[off..off + m.width];
+                let mut tmp = ([0u32; 36], [F(0); 36]);
+                let (keys, weights) = self.row_data(m, j, &mut tmp);
                 for (i, (&key, &w)) in keys.iter().zip(weights).enumerate() {
                     let key = key as usize;
                     let mut len = stop;
