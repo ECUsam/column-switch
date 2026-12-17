@@ -2,6 +2,8 @@
 
 [Read the paper](paper/Column_Switch.pdf) · [Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
 
+[Indexed setup and final-column compression](docs/indexed.md) compares verifier latency, tree construction, communication and expected work. The [security note](docs/indexed-security.md) and Appendix A cover on-demand setup and seven-difference decoding. The [earlier full-column study](docs/frontier.md) uses sequential parameters. Use `--features embed-params` to compile the public Low512 tables for seed 2600 into the verifier. The default build still expands the supplied seed at run time.
+
 A private research implementation of multilinear commitments for a table of 1,048,576 Goldilocks elements. The verifier checks a 20-coordinate evaluation in a cubic extension without reading the input table. The commitment is 56 bytes.
 
 The prover hashes complete columns of a 32-row encoding. A single anchor and 62 differences reduce the opening to one inner product. Each switch commits eight shorter rows before querying the old table. One early cubic coefficient plus three more coefficients complete the first round. The next two rounds send two coefficients each. After three switches the prover discloses 64 entries and performs six final quadratic rounds.
@@ -30,8 +32,14 @@ The example returns `[7340025, 0, 0]` and `ACCEPT`. The CLI uses SHA-256 and def
 | `p79` | Main79 | 32, ten paired layers | 79/55/28/19 | 95.857 KiB |
 | `p78` | Short78 | 32, ten paired layers | 78/55/28/19 | 95.314 KiB |
 | `low512` | Low512 | 512, degree-six EAA and six paired layers | 79/55/28/19 | 95.857 KiB |
+| `indexed` | Indexed | Indexed EAA, full leaf | 79/55/28/19 | 95.857 KiB |
+| `delta` | Delta | Indexed EAA, seven differences | 79/55/28/19 | 95.412 KiB |
+| `delta56` | Delta56 | Indexed EAA, seven differences | 79/56/28/19 | 95.815 KiB |
+| `delta78` | Delta78 | Indexed EAA, seven differences | 78/55/28/19 | 94.870 KiB |
 
-The reference profile in the paper is Main79. Low512 uses the optimized first encoder. The current implementation delays modular reduction in the tails for all four profiles. For compatibility, `Pcs::new(seed)` keeps Original82. Use `Pcs::with_profile(seed, Profile::Low512)` to match the CLI. Set `COL_THREADS=8` before starting a process to use the measured worker count. The runtime default is one.
+For fresh verifiers use `Verifier::new(seed, Profile::Indexed)`. Use `Profile::Delta56` when minimizing expected work under a 96 KiB mean budget, or `Profile::Delta78` for the lowest expected work under a 5% overflow constraint. For all three, set `CS_MERKLE=fast` on the prover to use aligned subtrees. Indexed profiles use SHA-256. Keep the outer profile and seed fixed before oracle access. A changed setup requires a new commitment.
+
+The reference profile in the paper is Main79. Low512 uses the optimized first encoder. The current implementation delays modular reduction in the tails for all profiles. For compatibility, `Pcs::new(seed)` keeps Original82. Use `Pcs::with_profile(seed, Profile::Low512)` to match the CLI. Set `COL_THREADS=8` before starting a process to use the measured worker count. The runtime default is one.
 
 ## Reproduce the paper
 
@@ -48,6 +56,6 @@ Build the [LaTeX source](paper/Column_Switch.tex) with two runs of `pdflatex -ha
 
 ## Scope
 
-The fixed-profile extraction theorem is for Main79, Short78 or Low512 chosen before oracle access, in a classical ideal-permutation and random-oracle model. Its extractor uses an ordered oracle log after an accepted opening. The Rust API implements honest commitment, opening and public verification. The numerical scripts check inequalities assuming the proof lemmas. The benchmark seed is public. This implementation has no hiding, production audit, guarantee for adaptively selected configurations or concrete-hash security proof.
+The fixed-profile extraction theorem is for Main79, Short78 or Low512 chosen before oracle access, in a classical ideal-permutation and random-oracle model. Appendix A treats the indexed profiles separately. Its extractor uses an ordered oracle log after an accepted opening. The Rust API implements honest commitment, opening and public verification. The numerical scripts check inequalities assuming the proof lemmas. The benchmark seed is public. This implementation has no hiding, production audit, guarantee for adaptively selected configurations or concrete-hash security proof.
 
-The benchmark binary retains older experimental modes for comparisons. Only the four profiles in the table are exposed by the file interface. Publication to crates.io is disabled.
+The benchmark binary retains older experimental modes for comparisons. Only the eight profiles in the table are exposed by the file interface. Publication to crates.io is disabled.
