@@ -1,5 +1,7 @@
 # Numerical certificates
 
+See the [indexed setup study](../docs/indexed.md) for the newer profiles and reproduction commands. The results below concern the earlier full-column format.
+
 Run from the repository root with Python 3.10 or later and assertions enabled.
 The checker uses only the standard library and does not read a benchmark log.
 
