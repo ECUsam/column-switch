@@ -4,10 +4,16 @@ use crate::merkle::Hash;
 use sha3::{Digest, Sha3_256};
 use spongefish::{DefaultHash, DuplexSpongeInit, DuplexSpongeInterface};
 mod eaa;
+mod image;
+mod indexed;
+use image::Source;
+use indexed::Access;
+type Table<T> = std::borrow::Cow<'static, [T]>;
 mod split;
 use eaa::Eaa;
 pub(crate) mod workers;
 
+#[derive(Clone)]
 pub struct Tape(DefaultHash);
 impl Tape {
     pub fn new(label: &[u8]) -> Self {
@@ -24,6 +30,9 @@ impl Tape {
     }
     fn word(&mut self) -> u64 {
         u64::from_le_bytes(self.0.squeeze_array())
+    }
+    fn squeeze_into(&mut self, out: &mut [u8]) {
+        self.0.squeeze(out);
     }
     pub fn base(&mut self) -> F {
         loop {
@@ -80,9 +89,10 @@ pub struct Code {
     pub count: usize,
     kind: Kind,
     seeds: Vec<F>,
-    slopes: Vec<Vec<F>>,
+    slopes: Vec<Table<F>>,
     mix: Option<Mix>,
     eaa: Option<Eaa>,
+    access: Option<Access>,
 }
 
 // A mixed output row is a combination of independent mother-row draws.
@@ -90,8 +100,8 @@ pub struct Code {
 struct Mix {
     width: usize,
     base: usize,
-    indices: Vec<u32>,
-    coeff: Vec<F>,
+    indices: Table<u32>,
+    coeff: Table<F>,
 }
 impl Mix {
     fn head(gen: &mut Tape, n: usize, width: usize) -> Self {
@@ -128,6 +138,7 @@ fn bench_tail_spec(lg: usize, b: usize, d: usize) -> Option<(usize, usize)> {
 }
 pub struct Public {
     pub wire: u8,
+    pub short_last: bool,
     pub two: bool,
     pub one_gate: u64,
     pub mle_anchor: bool,
@@ -261,6 +272,7 @@ impl Public {
             settings.push_str(&format!("/EAA-FqStar-v1/{k}/{degree}"));
             gen.absorb(2, settings.as_bytes());
         }
+        let mut source = Source::new(gen, crate::compiled_parameters(&settings));
         let mut size: usize = 1 << lg;
         let mut stages = vec![];
         for &(c, b, count) in plan {
@@ -273,12 +285,13 @@ impl Public {
                 let mut slopes = vec![];
                 let mut len = b * base;
                 while len < n {
-                    slopes.push((0..len).map(|_| gen.base()).collect());
+                    slopes.push(source.bases(len));
                     len *= 2;
                 }
-                let indices = (0..n * width).map(|_| gen.index(n) as u32).collect();
-                let coeff = (0..n * width).map(|_| gen.base()).collect();
+                let indices = source.indices(n, n * width);
+                let coeff = source.bases(n * width);
                 stages.push(Code {
+                    access: None,
                     c,
                     eaa: None,
                     d,
@@ -299,13 +312,13 @@ impl Public {
             }
             let eaa = eaa_spec
                 .filter(|_| stages.is_empty())
-                .map(|(k, deg)| Eaa::new(&mut gen, k, deg));
+                .map(|(k, deg)| source.eaa(k, deg));
             let k = eaa.as_ref().map_or_else(|| kind.dim(), |m| m.k);
             let random =
                 eaa.is_none() && matches!(kind, Kind::R32 | Kind::R16 | Kind::R32p | Kind::R16p);
             let seeds = if random {
                 (0..k * b * k.ilog2() as usize)
-                    .map(|_| gen.base())
+                    .map(|_| source.live().base())
                     .collect()
             } else {
                 vec![]
@@ -316,18 +329,19 @@ impl Public {
             let mut len = b * if eaa.is_some() { k } else { k.max(16) };
             while len < b * d {
                 let terms = if kind.paired() { len } else { len * 2 };
-                slopes.push((0..terms).map(|_| gen.base()).collect());
+                slopes.push(source.bases(terms));
                 len *= 2;
             }
             // Generate the full unmodified mother before drawing head terms.
             // Sampling is with replacement. A zero coefficient or duplicate
             // index must neither be rejected nor change the stream position.
             let mix = if stages.is_empty() && width != 0 {
-                Some(Mix::head(&mut gen, b * d, width))
+                Some(Mix::head(source.live(), b * d, width))
             } else {
                 None
             };
             stages.push(Code {
+                access: None,
                 c,
                 eaa,
                 d,
@@ -340,11 +354,13 @@ impl Public {
             });
             size = if two && stages.len() == 1 { 2 * d } else { d }
         }
+        source.finish();
         assert!(matches!(size, 32 | 64 | 128) || (lg == 22 && size == 256));
         let id = Sha3_256::digest(settings.as_bytes()).into();
         Self {
             stages,
             wire: 0,
+            short_last: false,
             two,
             one_gate: 0,
             mle_anchor: false,
@@ -477,7 +493,7 @@ pub(crate) fn full_probe() -> bool {
 impl Code {
     pub fn terminal_columns(&self, done: &[E], terms: &[(usize, E)]) -> Option<E> {
         if let Some(a) = &self.eaa {
-            return Some(a.terminal(&self.slopes, done, terms));
+            return Some(a.terminal(self, done, terms));
         }
         // The split kernels below are specialized to a four-dimensional MDS seed.
         if self.mix.as_ref().is_some_and(|m| m.base == 32) {
@@ -516,6 +532,9 @@ impl Code {
             }
             return Some(total);
         }
+        if self.access.is_some() {
+            return self.split_four(done, terms);
+        }
         static MODE: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
         match *MODE.get_or_init(|| {
             std::env::var("COL_SPLIT")
@@ -541,6 +560,9 @@ impl Code {
         done: &[E],
         terms: &[(usize, E)],
     ) -> Option<E> {
+        if self.access.is_some() {
+            return None;
+        }
         let m = self.mix.as_ref()?;
         const MAX_WIDTH: usize = 36;
         if AGG && m.width > MAX_WIDTH {
@@ -673,7 +695,7 @@ impl Code {
         for s in self.slopes.iter().rev() {
             for chunk in w.chunks_exact_mut(2 * s.len()) {
                 let (a, b) = chunk.split_at_mut(s.len());
-                for ((x, y), &t) in a.iter_mut().zip(b).zip(s) {
+                for ((x, y), &t) in a.iter_mut().zip(b).zip(s.iter()) {
                     *x += *y;
                     *y = y.madd(*x, t);
                 }
@@ -709,7 +731,7 @@ impl Code {
         true
     }
     pub fn pp_bytes(&self) -> usize {
-        8 * (self.seeds.len() + self.slopes.iter().map(Vec::len).sum::<usize>())
+        8 * (self.seeds.len() + self.slopes.iter().map(|s| s.len()).sum::<usize>())
             + self.eaa.as_ref().map_or(0, Eaa::pp_bytes)
             + self
                 .mix
@@ -722,8 +744,9 @@ impl Code {
     pub fn terms(&self, j: usize, mut push: impl FnMut(usize, F)) {
         assert!(self.eaa.is_none(), "EAA needs its dedicated contraction");
         if let Some(a) = &self.mix {
-            let range = j * a.width..(j + 1) * a.width;
-            for (&idx, &w) in a.indices[range.clone()].iter().zip(&a.coeff[range]) {
+            let mut tmp = ([0u32; 36], [F(0); 36]);
+            let (keys, weights) = self.row_data(a, j, &mut tmp);
+            for (&idx, &w) in keys.iter().zip(weights) {
                 push(idx as usize, w);
             }
         } else {
@@ -893,11 +916,11 @@ impl Code {
         let parts = workers::count().min((n / 2048).max(1)).next_power_of_two();
         let span = n / parts;
         let cut = self.slopes.partition_point(|s| 2 * s.len() <= span);
-        let butterflies = |part: &mut [[T; R]], steps: &[Vec<F>]| {
+        let butterflies = |part: &mut [[T; R]], steps: &[Table<F>]| {
             for s in steps {
                 for block in part.chunks_exact_mut(2 * s.len()) {
                     let (lo, hi) = block.split_at_mut(s.len());
-                    for ((l, h), &z) in lo.iter_mut().zip(hi).zip(s) {
+                    for ((l, h), &z) in lo.iter_mut().zip(hi).zip(s.iter()) {
                         for r in 0..R {
                             l[r] = l[r].madd(h[r], z);
                             h[r] = l[r] + h[r];
@@ -991,7 +1014,7 @@ impl Code {
                     if self.kind.paired() {
                         for pair in buf.chunks_exact_mut(2 * s.len()) {
                             let (lo, hi) = pair.split_at_mut(s.len());
-                            for ((u, v), &a) in lo.iter_mut().zip(hi).zip(s) {
+                            for ((u, v), &a) in lo.iter_mut().zip(hi).zip(s.iter()) {
                                 *u = u.madd(*v, a);
                                 *v = *u + *v;
                             }
@@ -1041,10 +1064,11 @@ mod tests {
             let n = b * d;
             let mut mix = Mix::head(&mut gen, n, width);
             // Repeated draws, cancellation, zero coefficient and repeated queries.
-            mix.indices[1] = mix.indices[0];
-            mix.coeff[1] = F(0) - mix.coeff[0];
-            mix.coeff[2] = F(0);
+            mix.indices.to_mut()[1] = mix.indices[0];
+            mix.coeff.to_mut()[1] = F(0) - mix.coeff[0];
+            mix.coeff.to_mut()[2] = F(0);
             let code = Code {
+                access: None,
                 eaa: None,
                 c: 5,
                 b,
@@ -1119,6 +1143,7 @@ mod tests {
                 len *= 2;
             }
             let code = Code {
+                access: None,
                 eaa: None,
                 c: 3,
                 b,
@@ -1181,6 +1206,7 @@ mod tests {
             let indices = (0..n * width).map(|_| gen.index(n) as u32).collect();
             let coeff = (0..n * width).map(|_| gen.base()).collect();
             let code = Code {
+                access: None,
                 eaa: None,
                 c,
                 b,

@@ -6,6 +6,7 @@ use crate::{
 };
 use std::time::Instant;
 mod curve;
+mod last_leaf;
 mod rank_two;
 mod single;
 #[derive(Default)]
@@ -21,6 +22,7 @@ pub struct Stats {
     pub switch: f64,
     pub auth: f64,
     pub merkle_bytes: usize,
+    pub last_distinct: usize,
     pub gates: Vec<crate::pow::Receipt>,
     // Compressed-proof byte offsets for reinserting the legacy linear terms.
     pub recovered: Vec<(usize, E)>,
@@ -423,6 +425,7 @@ pub fn prove(
     value: E,
     stats: &mut Stats,
 ) -> (E, Vec<u8>) {
+    assert!(!pp.short_last || last_leaf::supported(pp));
     stats.recovered.clear();
     let mut tape = open_tape(pp, cm, point, value);
     let mut proof = Vec::new();
@@ -618,11 +621,21 @@ pub fn prove(
             let indices = queries(&mut tape, st);
             let t = Instant::now();
             let auth = old.open(&indices);
-            stats.merkle_bytes += auth.len();
             if pp.late {
                 tape.absorb(10, &auth);
             }
-            proof.extend(auth);
+            let mut unique = indices.clone();
+            unique.sort_unstable();
+            unique.dedup();
+            stats.last_distinct = unique.len();
+            let auth_start = proof.len();
+            if pp.short_last {
+                last_leaf::write(&mut proof, st, &indices, &auth)
+                    .expect("canonical final Merkle opening");
+            } else {
+                proof.extend(auth);
+            }
+            stats.merkle_bytes += proof.len() - auth_start;
             stats.auth += elapsed(t);
             if pp.late {
                 let start = Instant::now();
@@ -876,7 +889,7 @@ fn check<const PROFILE: bool, const OLD: bool>(
             *t = now;
         }
     };
-    if point.len() != pp.lg || pp.wire > 4 {
+    if point.len() != pp.lg || pp.wire > 4 || (pp.short_last && !last_leaf::supported(pp)) {
         return None;
     }
     let mut c = cm;
@@ -1055,22 +1068,35 @@ fn check<const PROFILE: bool, const OLD: bool>(
         }
         crate::pow::read(&mut fs, pp.gates[i], &mut proof)?;
         let idx = queries(&mut fs, st);
-        let before = proof;
         tick(0);
+        // Keep the original leaf width, Merkle address domain and FS input.
+        // Only the physical proof cursor skips the recovered field elements.
+        let expanded = if last && pp.short_last {
+            Some(last_leaf::expand(st, &idx, &alphas[start..], &end, proof)?)
+        } else {
+            None
+        };
+        let (before, saved) = match &expanded {
+            Some((frame, saved)) => (frame.as_slice(), *saved),
+            None => (proof, 0),
+        };
+        let mut cursor = before;
         let leaves = merkle::verify(
             rt,
             st.n(),
             st.rows() * (if i == 0 { 8 } else { 24 }),
             &idx,
-            &mut proof,
+            &mut cursor,
         )?;
+        let used = before.len() - cursor.len();
+        proof = proof.get(used.checked_sub(saved)?..)?;
         tick(1);
         if last && pp.late {
-            fs.absorb(10, &before[..before.len() - proof.len()]);
+            fs.absorb(10, &before[..used]);
         }
         if !last {
             if !pp.compact {
-                fs.absorb(7, &before[..before.len() - proof.len()]);
+                fs.absorb(7, &before[..used]);
             }
             for (z, v) in switch_zs.iter().zip(switch_values) {
                 let b = fs.ext();

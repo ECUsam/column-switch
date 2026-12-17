@@ -1,3 +1,7 @@
+// The benchmark always measures fresh, seed-only parameter generation.
+fn compiled_parameters(_: &str) -> Option<&'static [u8]> {
+    None
+}
 mod engine;
 mod field;
 mod merkle;
@@ -269,38 +273,87 @@ fn main() {
         }
         _ => panic!("set both CS_BASE and CS_DEG or neither"),
     };
-    let mut pp = Public::configured(
-        lg, &plan, ood, tags, seed, kind, compact, switch_ood, head, eaa,
-    );
-    let gen_ms = elapsed(gen_start);
-    if let Some(hs) = override_gates {
-        pp = pp.gated(&hs);
-    } else if let Some((_, mut hs)) = gate_plan {
-        if anchored {
-            hs[0] = if name == "tailone" {
-                44541799380097
-            } else {
-                29917520907893
-            };
-        }
-        pp = pp.gated(&hs[..plan.len()]);
-    }
     let sc = match flag(10, "direct").as_str() {
         "direct" => false,
         "sc" => true,
         _ => panic!("direct|sc"),
     };
-    if sc {
-        pp = pp.terminal_sc();
-    }
-    if anchored {
-        pp = pp.anchored().wire(wire);
-    } else if name == "tailone" {
-        pp = pp.single(140600049336384);
-    }
-    if !anchored && name == "tailone4" {
-        pp = pp.single(42432006637206);
-    }
+    let mode = std::env::var("CS_SETUP").unwrap_or_else(|_| "legacy".into());
+    let short_last = match std::env::var("CS_CODEC").as_deref().unwrap_or("full") {
+        "full" => false,
+        "delta" => true,
+        _ => panic!("unknown codec"),
+    };
+    let schedule = match mode.as_str() {
+        "legacy" => 0,
+        "indexed" => 55,
+        "indexed56" => 56,
+        "indexed78" => 78,
+        _ => panic!("invalid setup"),
+    };
+    let gen_ms;
+    let pp = if schedule == 0 {
+        assert!(!short_last);
+        let mut pp = Public::configured(
+            lg, &plan, ood, tags, seed, kind, compact, switch_ood, head, eaa,
+        );
+        gen_ms = elapsed(gen_start);
+        if let Some(hs) = override_gates {
+            pp = pp.gated(&hs);
+        } else if let Some((_, mut hs)) = gate_plan {
+            if anchored {
+                hs[0] = if name == "tailone" {
+                    44541799380097
+                } else {
+                    29917520907893
+                };
+            }
+            pp = pp.gated(&hs[..plan.len()]);
+        }
+        if sc {
+            pp = pp.terminal_sc();
+        }
+        if anchored {
+            pp = pp.anchored().wire(wire);
+        } else if name == "tailone" {
+            pp = pp.single(140600049336384);
+        }
+        if !anchored && name == "tailone4" {
+            pp = pp.single(42432006637206);
+        }
+        pp
+    } else {
+        assert_eq!(
+            (
+                profile.as_str(),
+                eaa,
+                ood,
+                tags,
+                kind,
+                compact,
+                switch_ood,
+                head,
+                wire
+            ),
+            (
+                "p79",
+                Some((512, 6)),
+                4,
+                1,
+                engine::Kind::R32p,
+                true,
+                1,
+                0,
+                4
+            )
+        );
+        let pp = Public::indexed(seed, schedule, short_last, false);
+        for (x, st) in plan.iter_mut().zip(&pp.stages) {
+            x.2 = st.count;
+        }
+        gen_ms = elapsed(gen_start);
+        pp
+    };
     let setup = elapsed(t);
     if let Some((k, d)) = eaa {
         println!(
@@ -453,6 +506,31 @@ fn main() {
     let mut bad = pr.clone();
     *bad.last_mut().unwrap() ^= 1;
     assert!(!verify(&pp, &cm, &point, ans, &bad));
+    println!(
+        "setup_mode={mode} short_last={short_last} last_distinct={}",
+        s.last_distinct
+    );
+    if schedule != 0 {
+        let t = Instant::now();
+        let lean = Public::indexed(seed, schedule, short_last, true);
+        let setup_ms = elapsed(t);
+        assert_eq!(pp.id, lean.id);
+        let lean_params = lean.stages.iter().map(|s| s.pp_bytes()).sum::<usize>();
+        let t = Instant::now();
+        assert!(verify(&lean, &cm, &point, ans, &pr));
+        let lean_first = elapsed(t);
+        let mut times = Vec::new();
+        for _ in 0..tests {
+            let t = Instant::now();
+            assert!(std::hint::black_box(verify(&lean, &cm, &point, ans, &pr)));
+            times.push(elapsed(t));
+        }
+        times.sort_by(f64::total_cmp);
+        assert!(!verify(&lean, &cm, &point, ans, &bad));
+        println!("lean_setup_ms={setup_ms:.6} lean_params_bytes={lean_params} lean_first_ms={lean_first:.6} lean_verify_ms={:.6}",times[tests/2]);
+    } else {
+        println!("lean_setup_ms=0 lean_params_bytes=0 lean_first_ms=0 lean_verify_ms=0");
+    }
     let directions = if wire >= 3 {
         0
     } else if wire == 2 {

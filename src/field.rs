@@ -3,6 +3,7 @@ use std::ops::{Add, AddAssign, Mul, Sub};
 pub const P: u64 = 0xffff_ffff_0000_0001;
 const EPS: u64 = 0xffff_ffff;
 #[derive(Copy, Clone, Default, Debug, PartialEq, Eq)]
+#[repr(transparent)]
 pub struct F(pub u64);
 impl F {
     pub const ONE: F = F(1);

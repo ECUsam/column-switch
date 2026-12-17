@@ -5,6 +5,15 @@
 use crate::engine::workers;
 use sha2::{Digest, Sha256};
 
+fn fast() -> bool {
+    static FAST: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *FAST.get_or_init(|| match std::env::var("CS_MERKLE").as_deref() {
+        Ok("base") | Err(_) => false,
+        Ok("fast") => true,
+        _ => panic!("CS_MERKLE=base|fast"),
+    })
+}
+
 pub fn b3() -> bool {
     static V: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *V.get_or_init(|| match std::env::var("COL_HASH").as_deref() {
@@ -131,15 +140,91 @@ pub struct Tree {
     root: Hash,
 }
 
+// A worker owns adjacent complete subtrees at every height. Compute a tile
+// while its lower levels are still hot. The height and index in every hash
+// are global, so the partition is invisible in the root and multiproof.
+fn build_tiles<const MESSAGE: usize>(
+    spec: Spec,
+    data: &[u8],
+    first: usize,
+    tile: usize,
+    layers: &mut [&mut [Hash]],
+) {
+    let width = MESSAGE - 30;
+    debug_assert_eq!(width, spec.width);
+    let mut message = [0u8; MESSAGE];
+    message[..30].copy_from_slice(&spec.address(0, 0, 0));
+    for offset in (0..layers[0].len()).step_by(tile) {
+        let start = first + offset;
+        let rows = &data[start * width..(start + tile) * width];
+        for (j, (leaf, row)) in layers[0][offset..offset + tile]
+            .iter_mut()
+            .zip(rows.chunks_exact(width))
+            .enumerate()
+        {
+            message[22..30].copy_from_slice(&((start + j) as u64).to_le_bytes());
+            message[30..].copy_from_slice(row);
+            *leaf = Sha256::digest(message).into();
+        }
+        for h in 1..layers.len() {
+            let (lower, upper) = layers.split_at_mut(h);
+            let range = (offset >> h)..((offset + tile) >> h);
+            let src = &lower[h - 1][2 * range.start..2 * range.end];
+            for (j, (parent, pair)) in upper[0][range]
+                .iter_mut()
+                .zip(src.chunks_exact(2))
+                .enumerate()
+            {
+                *parent = spec.node(h as u8, (start >> h) + j, &pair[0], &pair[1]);
+            }
+        }
+    }
+}
+
+fn tiled_levels<const MESSAGE: usize>(spec: Spec, data: &[u8]) -> Vec<Vec<Hash>> {
+    let tile = spec.n.min(1024);
+    let depth = tile.ilog2() as usize;
+    let tiles = spec.n / tile;
+    let span = tiles.div_ceil(workers::count()) * tile;
+    let mut levels: Vec<Vec<Hash>> = (0..=depth).map(|h| vec![[0; 32]; spec.n >> h]).collect();
+    // Split each level into disjoint aligned regions before spawning. This
+    // works for arbitrary worker counts and needs no locks or unsafe access.
+    let mut jobs: Vec<Vec<&mut [Hash]>> = (0..spec.n.div_ceil(span))
+        .map(|_| Vec::with_capacity(depth + 1))
+        .collect();
+    for (h, level) in levels.iter_mut().enumerate() {
+        for (job, part) in jobs.iter_mut().zip(level.chunks_mut(span >> h)) {
+            job.push(part);
+        }
+    }
+    std::thread::scope(|scope| {
+        let mut jobs = jobs.into_iter().enumerate();
+        let (last, mut local) = jobs.next_back().unwrap();
+        for (i, mut job) in jobs {
+            scope.spawn(move || build_tiles::<MESSAGE>(spec, data, i * span, tile, &mut job));
+        }
+        build_tiles::<MESSAGE>(spec, data, last * span, tile, &mut local);
+    });
+    levels
+}
+
 impl Tree {
     pub fn new(data: Vec<u8>, width: usize) -> Self {
+        Self::build(data, width, fast())
+    }
+
+    fn build(data: Vec<u8>, width: usize, tiled: bool) -> Self {
         assert!(width > 0 && !data.is_empty() && data.len() % width == 0);
         let n = data.len() / width;
         let spec = Spec { n, width };
-        let mut levels = vec![workers::hashes(n, |i| {
-            spec.leaf(i, &data[i * width..(i + 1) * width])
-        })];
-        let mut height = 0u8;
+        let mut levels = match width {
+            256 if tiled && n.is_power_of_two() && !b3() => tiled_levels::<286>(spec, &data),
+            192 if tiled && n.is_power_of_two() && !b3() => tiled_levels::<222>(spec, &data),
+            _ => vec![workers::hashes(n, |i| {
+                spec.leaf(i, &data[i * width..(i + 1) * width])
+            })],
+        };
+        let mut height = (levels.len() - 1) as u8;
         while levels.last().unwrap().len() > 1 {
             let lower = levels.last().unwrap();
             let upper = workers::hashes(lower.len().div_ceil(2), |i| {
@@ -300,6 +385,45 @@ mod tests {
             assert_eq!(spec.node(1, i.into(), &x, &y), expect);
         }
     }
+
+    #[test]
+    fn tiled_tree_matches_all_levels_and_opening_bytes() {
+        for (n, width) in [
+            (1, 192),
+            (16, 256),
+            (1024, 192),
+            (8192, 256),
+            (8192, 192),
+            (1025, 256), // missing right child
+            (512, 34),   // special padding
+        ] {
+            let data: Vec<_> = (0..n * width)
+                .map(|i| (i ^ (i >> 8) ^ (i >> 17)) as u8)
+                .collect();
+            let base = Tree::build(data.clone(), width, false);
+            let fast = Tree::build(data, width, true);
+            assert_eq!(base.root(), fast.root());
+            assert_eq!(base.levels, fast.levels);
+            let q = [n - 1, 0, n / 2, (n - 1) / 2, 0, 1023.min(n - 1)];
+            let mut proof = fast.open(&q);
+            assert_eq!(proof, base.open(&q));
+            let mut input = proof.as_slice();
+            assert!(verify(base.root(), n, width, &q, &mut input).is_some());
+            assert!(input.is_empty());
+            let last = proof.len() - 1;
+            for i in [0, last] {
+                proof[i] ^= 1;
+                let mut input = proof.as_slice();
+                assert!(verify(base.root(), n, width, &q, &mut input).is_none());
+                assert_eq!(input.len(), proof.len());
+                proof[i] ^= 1;
+            }
+            let mut short = &proof[..last];
+            assert!(verify(fast.root(), n, width, &q, &mut short).is_none());
+            assert_eq!(short.len(), last);
+        }
+    }
+
     #[test]
     fn reference_root() {
         // Independent recursive Python hashlib implementation in address/check_root.py.
