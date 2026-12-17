@@ -1,0 +1,259 @@
+\clearpage
+\appendix
+\section{Indexed parameters and compressed final columns}\label{app:indexed}
+
+This appendix studies a second setup for Low512. Our goal is to verify
+once from a seed without expanding all three tail mixing matrices.
+The same opening can be checked using either fully expanded arrays or
+a verifier that regenerates selected entries. We also study two encodings
+of the final columns. Table~\ref{tab:idxperf} separates the cost of
+regenerating rows from the cost of restoring omitted field elements.
+
+\subsection{One public code, two access strategies}
+Fix the seed, schedule, domains and identifier before any oracle access.
+The identifier binds the indexed setup version, the code parameters and
+the four gate thresholds. Use a separate setup label and three framed
+fields for the 64-bit seed, identifier and key. The last field contains
+a kind byte, a stage byte and a little-endian 32-bit index. All three
+fields together take 73 bytes including framing, after the common
+initialization block. The following keys define a virtual public code.
+\begin{itemize}
+\item $(0,0,0)$ generates the two EAA shuffles, nonzero weights and
+diagonal in algorithm order, followed by every tail slope.
+\item $(1,0,j)$ generates page $j$ of the concatenated head slopes.
+Each page contains 21 accepted base elements. The offset of entry $a$
+in the layer of length $\ell$ is $\ell-4096+a$.
+\item $(2,i,j)$ generates mixed row $j$ at stage $i\in\{1,2,3\}$.
+Read $w_i$ little-endian 16-bit integers and mask each with $n_i-1$.
+Then sample $w_i$ base coefficients, allowing zeros and repeated indices.
+Here $(w_1,w_2,w_3)=(36,30,26)$.
+\end{itemize}
+Each $n_i$ for $i>0$ divides $2^{16}$. Hence the masks are unbiased.
+A rejected 64-bit word is replaced using the continuation of its own
+stream. In the independent-stream experiment the unused suffix after
+a stopping time is fresh. Thus each page has independent uniform slopes
+and, conditional on all mothers, the tail rows have the required joint
+law. A read of the same key always returns the same sequence. The code
+bounds apply to the entire virtual setup before adaptive access.
+
+For the head there are $258048/21=12288$ pages. The tails have 57344
+mixed rows. Generating just the common stream leaves 748288 bytes of
+resident code arrays, against 25422592 for the full code. The former
+includes the EAA base and 56672 slope entries. It excludes process
+metadata and verification scratch. A verifier visits at most six pages
+per head draw and one row per distinct tail draw. Counting the common
+initialization, the distinct setup permutation entries without word
+rejections are bounded by
+\[
+ 1+5430+6s_0+3s_1+2s_2+2s_3.
+\]
+For $(79,56,28,19)$ this is 6167. A complete expansion uses at most
+$1+5430+12288+3\cdot32768+2\cdot16384+2\cdot8192=165175$ entries
+before rejections.
+
+\clearpage
+\subsection{Authentication from seven differences}
+Let $x_*\in\KK^{64}$ be the disclosed message, $c=\chi(r_7,r_8,r_9)$
+the weights of the three folds of the final table and $v\in\KK^8$ its
+column at index $j$. The honest encoding satisfies
+$c^\top v=\iprod{D_3[j]}{x_*}$. For every distinct queried index in
+increasing order transmit $d_i=v_i-v_0$ for $1\le i\le7$. Reconstruct
+\[
+ v_0=\iprod{D_3[j]}{x_*}-\sum_{i=1}^7 c_i d_i,\qquad v_i=v_0+d_i .
+\]
+The coefficients sum to one, so the formula works even for Boolean
+challenges. Authenticate all 192 bytes of the restored leaf. Absorb
+the restored opening, including exactly the consumed sibling digests,
+under tag 10. All 19 original draws with their multiplicities enter the
+batch. The saving per distinct index is 24 bytes. Its expectation per
+opening under independent uniform sampling is
+$24\cdot8192(1-(8191/8192)^{19})\simeq455.50$ bytes.
+
+\begin{lemma}
+For a fixed indexed setup, acceptance of the short encoding implies
+acceptance of a full-column transcript with the same statement, roots,
+challenges and registration times.
+\end{lemma}
+\begin{proof}
+In the same execution substitute the reconstructed authentication frame
+at the final authentication step. Use the full leaf addresses and
+verification predicate on this frame. The short parser rejects
+noncanonical differences and advances the physical cursor by the number
+of consumed full bytes less $24$ per distinct leaf. The next challenge
+therefore has precisely the full-column prefix. The subsequent six
+rounds use the same replies. This substitution introduces no registration
+or new tree query. Charge any setup reads for reconstruction where they
+occur. The reverse implication is needed only for honest encodings,
+where it follows by linearity.
+\end{proof}
+
+\subsection{Private completion of the setup}
+\begin{corollary}\label{cor:indexed}
+In the classical experiment of Theorem~\ref{thm:work}, for any one of
+the indexed schedules in Table~\ref{tab:idxsize} and a fixed outer
+encoding selected in advance, charging actual setup reads, the bound is
+$\Pr[\mathsf{Bad}]<0.875002\,t/2^{128}$ for $1\le t\le 2^{128}$.
+\end{corollary}
+\begin{proof}
+Privately read the complete setup in both experiments, stopping at
+$S=165198$ entries. Keep the public log and registration times unchanged.
+A first public access to a private entry is still charged. The extractor
+can replay the setup. In the real experiment private reads of an already
+sampled permutation change no public answers. In the simulation the
+three forms of setup key are disjoint from all challenge paths. They
+contain no roots and produce no work or challenge keys. Thus $N\le P$
+still holds for the public counts.
+
+There are $A=2256222$ accepted 64-bit words in a full expansion, including
+the shuffles. Each conditional rejection probability is at most $2^{-32}$.
+Each extra word adds at most one block. Having at least 24 rejections
+costs at most $\binom{A+23}{24}2^{-768}<2^{-240}$. Charge this event
+without conditioning the code bounds on its complement.
+
+The Low512 and tail estimates give
+$p_{\rm set}=2^{-168}+2^{-147}+24\cdot2^{-160}$.
+The ordinary-key bound is unchanged. All first three sample counts are
+at least 28, so only the independent suffix of the batch changes. Set
+$h_i=\lfloor 0.874 H/(K_*\eta_i^*)\rfloor$ as before. Compared with the
+79/55 gates, the 79/56 schedule changes $h_1$ to $247635824470756$.
+The 78/55 schedule instead sets $h_0=30694920175042$.
+For $\zeta=(t+S-1)/(VC)$, put
+\[
+ a'_t=\frac{t+1}{2C(1-\zeta)},\qquad
+ \Delta_t=\frac{2tS+S(S+1)}{2C(1-\zeta)} .
+\]
+The permutation coupling now uses at most $P+S$ entries. Replacing
+$P(P+1)$ by $(P+S)(P+S+1)$ increases the numerator by at most
+$2tS+S(S+1)$. The tree log is unchanged. The bound becomes
+\[
+ p_{\rm set}+2^{-240}+t\max\{\alpha,\beta+b_t+a'_t\}+\Delta_t .
+\]
+Use $t\ge1$ on the constant terms after division by $t$, and the upper
+endpoint on $\zeta,a'_t,b_t$. The scaled result is less than
+$0.875002$ for all three schedules by the rational check in
+\texttt{certificates/indexed.py}. The preceding lemma gives the same
+bound for the short encoding.
+\end{proof}
+
+\subsection{What changing the tree can save}
+\begin{proposition}
+For $n=2^h$ ordinary leaves and $s\ge1$ independent uniform queries
+with replacement, a perfect binary tree minimizes the expected number
+of sibling digests among fixed rooted trees of arbitrary arity. Assume
+one digest per unopened child and no cached information.
+\end{proposition}
+\begin{proof}
+A vertex is active if at least one requested leaf descends from it.
+Let $D$ count distinct requests. Subtract active edges from child slots
+at active internal vertices. The number of digests equals
+$1-D+\sum_{v\ \mathrm{active\ internal}}(d_v-1)$, with $d_v$ the arity.
+Binary refinement never increases this count. In a binary tree a
+subtree with $w$ leaves contributes $f(w)=1-(1-w/n)^s$ in expectation.
+
+Sort the internal weights increasingly. The first $k$ vertices and all
+leaves form a forest of $r=n-k$ trees. Its leaf depths $\ell_i$ sum to
+the first $k$ weights. Put $a=\lfloor\log_2(n/r)\rfloor$. Since
+$\ell\ge a+2-2^{a+1-\ell}$ at every integer depth and
+$\sum_i 2^{-\ell_i}=r$, the sum is at least $n(a+2)-r2^{a+1}$.
+The perfect tree attains this bound for every $k$, with depths $a,a+1$.
+It therefore minimizes the sum of $\min(w,u)$ for each $u$, by taking
+the minimum over $k$ of the partial sum plus $(n-1-k)u$. The nonnegative
+decreasing increments of $f$ express it as a nonnegative combination
+of these truncations.
+\end{proof}
+
+\paragraph{A hard limit.}
+A new query either repeats a leaf or replaces a digest by at least a
+leaf, possibly with more digests. Thus total size is monotone along
+every fixed query stream. When $s$ leaves of a height-$h$ tree are
+sampled, the maximum number of active vertices at depth $j$ is
+$\min(2^j,s)$. These maxima can occur together by spacing the leaves
+across distinct prefixes at depth $\lceil\log_2 s\rceil$ and covering
+every shorter prefix. It follows that the maximum number of sibling
+digests is
+\[
+ 1-s+\sum_{j=0}^{h-1}\min(2^j,s).
+\]
+The gate floor in the next section forces at least $(78,55,28,18)$
+draws. Even this minimum has a worst case of 101432 bytes on the
+short wire, above 98304 bytes. The 79/55/28/19 short wire reaches
+102400 bytes in its worst case. A protocol with an absolute 96 KiB
+budget needs a further change.
+
+\paragraph{Warm reuse.}
+For $m$ checks, estimate total time for each reader as its measured
+setup and first check plus $m-1$ times its warm median. Across paired
+seeds the median of the difference first favors full expansion at
+$m=150$ for the full indexed wire and at $m=95$ for the 79/56 short
+wire. These are extrapolations from repeated verification of the same
+statement. They exclude process overhead, memory pressure and variation
+in request locality.
+
+\clearpage
+\subsection{Size constraints and timings}
+The preceding result leaves the cost of leaf data open. The short
+encoding uses the additional equation furnished by $x_*$. For the
+distribution of proof sizes, let $G_{h,k}(x)$ count $k$-subsets of
+$2^h$ leaves by their number of sibling digests. Starting at $G_{0,1}=1$,
+contract the bottom level to $r$ occupied parents. Exactly $k-r$ have
+both children occupied. Thus
+\[
+ G_{h,k}(x)=\sum_{r=\lceil k/2\rceil}^{\min(k,2^{h-1})}
+ \binom{r}{k-r}(2x)^{2r-k}G_{h-1,r}(x).
+\]
+Weight each $k$-subset by $k!\,\mathrm{S}(s,k)/2^{hs}$, with the Stirling
+number of the second kind. Add the distinct payloads, convolve the four
+trees and shift by 4072 bytes. We fix the gate allocation at 0.874,
+require $h_i\ge2^{44}$ and at least 28 draws at the first three gates.
+There are 37 short schedules with mean size at most 96 KiB. Nine are
+nondominated in expected bytes and expected search trials. Table~\ref{tab:idxsize}
+gives the implemented choices. A limit on the mean permits 79/56.
+For overflow probability at most 5\%, 78/55 has the least expected
+work in this family. Neither condition gives a hard cap.
+
+\begin{table}[h]
+\centering\small
+\caption{Independent draws, including the commitment. The last two sample
+counts are 28 and 19. The work column counts expected serial trials.}
+\label{tab:idxsize}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Encoding & First draws & Mean KiB & Above 96 KiB & Work\\
+\midrule
+Full & 79/55 & 95.8573 & 41.393\% & 615223\\
+Seven differences & 79/55 & 95.4125 & 13.010\% & 615223\\
+Seven differences & 79/56 & 95.8146 & 36.639\% & 391768\\
+Seven differences & 78/55 & 94.8696 & 1.181\% & 988047\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Medians in ms over seeds 2600--2619. $P$ counts commitment and
+opening including search. $V$ is warm verification. The last two columns
+measure verifier setup plus first check and the whole verifier process.}
+\label{tab:idxperf}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Profile & Prover setup & Trees & $P$ & $V$ & First & Process\\
+\midrule
+Low512, original trees & 78.23 & 40.86 & 252.72 & 1.55 & \multicolumn{2}{c}{---}\\
+Low512, tiled & 80.10 & 29.24 & 246.82 & 1.56 & 75.80 & 111.58\\
+Indexed, full & 27.86 & 27.82 & 242.59 & 1.76 & 5.58 & 38.78\\
+Delta, 79/55 & 27.36 & 28.71 & 240.34 & 2.21 & 5.89 & 38.74\\
+Delta, 79/56 & 27.20 & 28.20 & 235.72 & 2.22 & 5.89 & 39.13\\
+Delta, 78/55 & 27.72 & 29.64 & 240.30 & 2.20 & 5.68 & 38.40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We used eight workers on Windows x64, Rust 1.99 with thin LTO and
+runtime SHA extensions. Only the first row uses level-by-level trees.
+Aligned 1024-leaf subtrees preserve every address and digest. They
+reduced tree time in all 20 pairs. Indexed verification uses the lean
+reader. Each warm result uses 21 checks after the first. Each process
+measurement includes launch, file access and exit without flushing OS
+caches. The statement is the same as in Section~\ref{sec:measurements}.
+Timings exclude external evaluation from $P$. Seed changes alter work
+receipts, so the differences in $P$ mix search variability and computation.

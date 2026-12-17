@@ -46,7 +46,10 @@ experiment. Extraction starts at the first accepted opening. For $2^{20}$
 Goldilocks elements the 79-query schedule has a 56-byte commitment and
 an expected combined size of 95.857 KiB. In a 24-run eight-thread
 experiment, the two-accumulator implementation took a median 411 ms to
-commit and open and 2.74 ms to verify.
+commit and open and 2.74 ms to verify. A separate experiment with
+indexed public parameters reduced median setup plus first verification
+from 75.80 to 5.58 ms. Sending seven differences per final column
+permits a 79/56/28/19 schedule at 95.815 KiB in expectation.
 \end{abstract}
 \input{introduction}
 \input{protocol}
@@ -54,4 +57,5 @@ commit and open and 2.74 ms to verify.
 \input{soundness}
 \input{evaluation}
 \input{references}
+\input{indexed}
 \end{document}
