@@ -1,0 +1,14 @@
+/target/
+/trial/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdb
+*.exe
+.env
+.DS_Store
