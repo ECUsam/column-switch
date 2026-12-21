@@ -1,0 +1,45 @@
+trial,field,key,label,runs,median_KiB,median_prove_ms,pareto
+main,BabyBear,dkt8,Dkt8,28,85.3671875,28.725272,1
+main,BabyBear,fast,Fast (1),28,87.34375,32.8389765,0
+main,BabyBear,original,"Fast (1, old)",28,87.34375,43.947524,0
+main,BabyBear,blend,Blend (1),28,87.59375,31.849712,0
+main,BabyBear,old-blend,"Blend (1, old)",28,87.59375,44.991189,0
+main,BabyBear,blend3,Blend (2),28,87.8671875,27.596360,1
+main,BabyBear,fast3,Fast (2),28,88.0390625,28.659907,0
+main,BabyBear,J8,WHIR-J8,28,95.7978515625,85.023087,0
+main,BabyBear,hybrid,Hybrid,28,96.6015625,14.2567915,1
+main,BabyBear,J16,WHIR-J16,28,96.701171875,173.7220155,0
+main,BabyBear,dkt4,Dkt4,28,96.8828125,24.004921,0
+main,BabyBear,old-wide,WideRS (1),28,110.828125,12.8198865,1
+main,BabyBear,new-wide,WideRS (2),28,111.4921875,11.6074205,1
+main,BabyBear,J4,WHIR-J4,28,115.01171875,45.689508,0
+main,KoalaBear,dkt8,Dkt8,28,85.3671875,28.490759,1
+main,KoalaBear,blend,Blend (1),28,87.515625,31.672429,0
+main,KoalaBear,old-blend,"Blend (1, old)",28,87.515625,43.539803,0
+main,KoalaBear,fast,Fast (1),28,87.546875,32.688103,0
+main,KoalaBear,original,"Fast (1, old)",28,87.546875,43.243048,0
+main,KoalaBear,fast3,Fast (2),28,87.8046875,28.5887595,0
+main,KoalaBear,blend3,Blend (2),28,87.9296875,27.4888335,1
+main,KoalaBear,J8,WHIR-J8,28,96.0791015625,85.379321,0
+main,KoalaBear,hybrid,Hybrid,28,96.4609375,14.1509895,1
+main,KoalaBear,J16,WHIR-J16,28,96.482421875,172.2507785,0
+main,KoalaBear,dkt4,Dkt4,28,96.9453125,24.002502,0
+main,KoalaBear,old-wide,WideRS (1),28,110.578125,12.7901365,1
+main,KoalaBear,new-wide,WideRS (2),28,111.4140625,11.585291,1
+main,KoalaBear,J4,WHIR-J4,28,114.85546875,45.803090,0
+direct,BabyBear,sha-C2,WHIR-C2,28,86.72265625,27.2732495,1
+direct,BabyBear,sha-J8,WHIR-J8,28,95.7978515625,85.590240,0
+direct,BabyBear,poseidon-J8,WHIR-J8 (Poseidon2),28,96.1103515625,306.73505,0
+direct,BabyBear,native-hybrid,Hybrid,28,96.6015625,14.466855,1
+direct,BabyBear,native-dkt4,Dkt4,28,96.8828125,24.0318765,0
+direct,BabyBear,sha-J4,WHIR-J4,28,115.01171875,45.878769,0
+direct,BabyBear,poseidon-J4,WHIR-J4 (Poseidon2),28,115.08984375,156.671273,0
+direct,BabyBear,sha-J2,WHIR-J2,28,161.888671875,28.560648,0
+direct,KoalaBear,sha-C2,WHIR-C2,28,86.51953125,27.207470,1
+direct,KoalaBear,poseidon-J8,WHIR-J8 (Poseidon2),28,96.0009765625,278.6559615,0
+direct,KoalaBear,sha-J8,WHIR-J8,28,96.0791015625,84.945448,0
+direct,KoalaBear,native-hybrid,Hybrid,28,96.4609375,14.2664865,1
+direct,KoalaBear,native-dkt4,Dkt4,28,96.9453125,23.878168,0
+direct,KoalaBear,sha-J4,WHIR-J4,28,114.85546875,45.6328735,0
+direct,KoalaBear,poseidon-J4,WHIR-J4 (Poseidon2),28,114.91796875,140.9496415,0
+direct,KoalaBear,sha-J2,WHIR-J2,28,161.701171875,28.1894255,0
