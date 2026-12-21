@@ -1,5 +1,7 @@
 # Column Switch · One opening by hand
 
+**Predominantly AI-generated work.**
+
 How can a prover answer part of a question before the verifier has chosen which columns to read?
 
 [Read the illustrated guide](Column_Switch_Illustrated.pdf) alongside one worked example over the field of 23 elements. The first table has twenty columns. The next has five, with a different encoder. We follow the message across that change and recover the original matrix from two partial snapshots.

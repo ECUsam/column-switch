@@ -2,6 +2,8 @@
 
 **Multilinear Commitments from Exact Agreement Supports**
 
+**Predominantly AI-generated work.** See the [AI disclosure](paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21) on page 21.
+
 **Hybrid Rev3** · [Main paper · 22 pages](paper/Column_Switch_Hybrid_Rev3_Main.pdf) · [Full paper · 96 pages](paper/Column_Switch_Hybrid_Rev3.pdf) · [Reproduction package](paper/Column_Switch_Hybrid_Rev3.zip)
 
 A prover encodes an entire table, yet opens only a few columns. A high-rate code saves work on the first operation but can make the second expensive. **Can the prover change codes as the message shrinks?**
