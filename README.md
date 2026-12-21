@@ -10,6 +10,7 @@ Column Switch lets successive tables use different linear codes. Our three-table
 
 | Read or reproduce | Entry point |
 |---|---|
+| Work through one opening | [Illustrated guide · 8 pages](tutorial/Column_Switch_Illustrated.pdf) · [Python walkthrough](tutorial/) · [Tutorial ZIP](tutorial/Column_Switch_Tutorial.zip) |
 | Paper and sources | [LaTeX and build instructions](paper/) · [Appendices](paper/Column_Switch_Hybrid_Rev3_Appendices.pdf) |
 | Theorem 5.2 | [Lean review](formal/REVIEW.md) · [中文审阅指南](formal/REVIEW.zh-CN.md) · [Appendix D.3](paper/Column_Switch_Hybrid_Rev3_D3.pdf) |
 | Hybrid on BabyBear and KoalaBear | [Rust implementation and tests](hybrid/) |
@@ -20,6 +21,8 @@ Column Switch lets successive tables use different linear codes. Our three-table
 **Which columns agree?** A random projection can hide inconsistencies. We weight each exact agreement set by the probability of hiding its residual space. This lifts scalar list bounds to matrix claims on the same columns. Two independently sampled anchors let the Hybrid extractor use this bound without enumerating the list (§4.1).
 
 **When is a candidate fixed?** The prover sends the cubic coefficient of a quartic before the verifier samples columns. Sampling changes the equation but leaves that coefficient intact. Theorem 4.4 proves that degree four is minimal for a separating invariant linear readout in the affine-fold model of §4.2.
+
+Run `python -B tutorial/run.py --compare` to change one sampled column in a small example over $\mathbb{F}_{23}$. The first three coefficients change while $g_3$ and $g_4$ stay fixed. The [walkthrough](tutorial/) uses only the Python standard library.
 
 [**Theorem 5.2**](formal/REVIEW.md) gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751 t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
 

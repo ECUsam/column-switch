@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=54bp,top=76bp,bottom=81bp]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\setcounter{MaxMatrixCols}{20}
+\usepackage[scaled=.96]{zi4}
+\usepackage{microtype,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{ink}{HTML}{19222B}
+\definecolor{quiet}{HTML}{4A5765}
+\definecolor{edge}{HTML}{AAB4BE}
+\definecolor{fog}{HTML}{F1F4F6}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.21}
+\newcommand{\F}{\mathbb F_{23}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\hi}[1]{{\color{navy}\bfseries #1}}
+\newcommand{\pagehead}[1]{{\sffamily\bfseries\color{navy}\fontsize{24}{27}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\lead}[1]{{\fontsize{14}{18}\selectfont #1\par}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{navy}\fontsize{13}{16}\selectfont #1\par}\nobreak}
+\newcommand{\captionline}[1]{\par{\sffamily\fontsize{10}{13}\selectfont\color{quiet}#1\par}}
+\newcommand{\take}[2]{\par\vfill\noindent\begin{minipage}{\linewidth}
+\textcolor{edge}{\rule{\linewidth}{.6pt}}\par\vspace{5pt}
+{\sffamily\bfseries\color{navy}#1}\enspace #2
+\end{minipage}\par}
+\newenvironment{pic}{\par\vspace{3pt}\begingroup\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small,inner sep=1.5pt,thick]}{\end{tikzpicture}\par\endgroup\vspace{2pt}}
+\newcommand{\startpage}{\clearpage\noindent}
+\newcommand{\cmd}[1]{{\ttfamily\color{navy}#1}}
+\newcommand{\rowtag}[1]{{\sffamily\bfseries\small\color{navy}#1}}
+\begin{document}
+\color{ink}\fontsize{11.8}{15.4}\selectfont
+\abovedisplayskip=6pt \belowdisplayskip=6pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=4pt
+
+% 1
+{\sffamily\bfseries\color{navy}\fontsize{33}{36}\selectfont Column Switch\par}
+{\sffamily\fontsize{15}{18}\selectfont One opening by hand\par}
+\vspace{8pt}
+\lead{A prover pays to encode every column. A verifier pays to open a few.
+Why should they use the same code when the message gets eight times shorter?}
+
+A multilinear commitment lets a prover commit to a table of values and later
+prove an evaluation at a point chosen by the verifier. An opening is the proof
+of that evaluation. To make a few spot checks informative, the prover encodes
+the table with extra columns and commits to the result.
+
+A short encoding keeps the first table cheap. More redundancy can make a later
+table cheaper to check. Column Switch lets the prover change codes at that
+point. The two tables can have completely different coordinates. They still
+have to describe the \emph{same message}.
+
+\topic{The cost of letting the prover wait}
+Suppose the new table admits two candidate messages. On the old table, each
+candidate explains four of eight columns. The verifier will pick one column at
+random. When should the prover have to choose?
+
+\begin{pic}
+\foreach \i in {0,...,7}{
+  \node[text=quiet] at (4.3+1.15*\i,2.7) {\i};
+  \foreach \y in {0,0.94,1.88}{
+    \draw[edge,thin] (3.83+1.15*\i,\y-.29) rectangle ++(.94,.58);}}
+\foreach \y/\lo/\up in {1.88/0/3,.94/2/5,0/0/5}{
+  \foreach \i in {\lo,...,\up}{
+    \fill[navy] (3.83+1.15*\i,\y-.29) rectangle ++(.94,.58);}}
+\foreach \y/\lab/\val in {1.88/{Fix $x$}/{$4/8$},.94/{Fix $x'$}/{$4/8$},0/{Wait for the draw}/{$6/8$}}{
+   \node[anchor=west] at (0,\y) {\lab};
+   \node[anchor=west,text=navy] at (13.78,\y) {\large\val};}
+\node[anchor=west,text=quiet] at (0,2.7) {Old position};
+\node[anchor=west,text=quiet] at (13.78,2.7) {Pass};
+\end{pic}
+\captionline{A filled square marks a match. Waiting lets the prover use the union of the two sets for one draw.}
+
+\topic{A choice that survives a changing equation}
+The verifier wants to add the sampled columns to an equation about the message.
+That creates a timing problem. How can the prover send a meaningful part of
+the reply before learning which equation it will answer?
+
+The key is to send \emph{one coefficient} early. The draw can change the lower
+coefficients, while the cubic coefficient stays fixed. To see what that buys
+us, we first need to understand exactly which columns a message explains.
+
+\topic{Try two draws}
+If the verifier draws twice with replacement, the same candidate must cover
+both draws. Committing to one candidate first gives $4^2/8^2=1/4$.
+Waiting gives $(4^2+4^2-2^2)/8^2=7/16$. The subtraction removes the four
+ordered pairs accepted by both. Choosing separately for each draw would
+give a different experiment.
+
+\take{Follow the numbers.}{Run \cmd{python run.py} in the tutorial directory.
+The five lessons use only the Python standard library. After this eight-position
+warm-up, all arithmetic is modulo 23. The example exposes the tables and fixes the
+challenges so you can check every step. It provides no cryptographic security.}
+
+% 2
+\startpage
+\pagehead{From a matrix to a scalar word}
+\lead{One column of a table can answer a question about an entire encoded row.
+The reason is linearity.}
+
+Here are the 32 values of a multilinear polynomial on the five-bit Boolean
+cube. The first bit chooses a row of $X$. The last four bits select an entry
+in that row. Positions start at zero.
+\[
+ X=\begin{pmatrix}
+ 3&1&4&1&5&9&2&6&5&3&5&8&9&7&9&3\\
+ 2&7&1&8&2&8&1&8&2&8&4&5&9&0&4&5
+ \end{pmatrix}.
+\]
+The head code $D_0$ interpolates each row at positions $0,\ldots,15$
+and evaluates the polynomial of degree below 16 at $0,\ldots,19$. Write $d_j^\top$
+for row $j$ of $D_0$. The prover stores the two-entry column $Y_j=Xd_j$.
+
+\begin{pic}
+\foreach \x/\y/\upper/\lowtext in {0/2.5/{Message $X$}/{$2\times16$},10.2/2.5/{Stored columns $Y$}/{$2\times20$},0/0/{Projected $x^\top$}/{$1\times16$},10.2/0/{Scalar word $(D_0x)^\top$}/{$1\times20$}}{
+ \draw[edge] (\x,\y) rectangle ++(5.6,1.32);
+ \node at (\x+2.8,\y+.88) {\upper};
+ \node[text=quiet] at (\x+2.8,\y+.37) {\lowtext};}
+\foreach \y in {.66,3.16}{
+ \draw[->] (5.85,\y)--node[above=2pt] {encode rows} node[below=2pt,text=quiet] {$\times\, D_0^\top$}(9.95,\y);}
+\foreach \x in {2.8,13}{
+ \draw[navy,->] (\x,2.4)--(\x,1.43);
+ \node[anchor=west,text=navy] at (\x+.12,1.9) {$\pi^\top$};}
+\end{pic}
+\captionline{Take either path to the bottom right. Both give $\pi^\top Y_j=d_j^\top x$ at every position $j$.}
+
+\topic{What one read tells the verifier}
+Use $\pi=(1,2)^\top$. The projected message $x=X^\top\pi$ begins with
+$3+2\cdot2=7$ and $1+2\cdot7=15$. The full result is
+\[
+ x^\top=(7,15,6,17,9,2,4,22,\;9,19,13,18,4,7,17,13).
+\]
+Reading $Y_2=(4,1)^\top$ gives $\pi^\top Y_2=6$. Position 16 is a parity
+position, yet the same operation on $Y_{16}=(18,15)^\top$ gives
+$18+2\cdot15=48=2$ in $\F$.
+The verifier can obtain either value without constructing $x$.
+
+\topic{Where the switch will happen}
+The prover will reshape $x$ into eight pairs. The next code sends $(a,b)$
+to $(a+b,a+2b,2a+b,a-b,2a+3b)$. There is no need to align these five
+positions with the old twenty.
+
+For example, the first pair $(7,15)$ becomes $(22,14,6,15,13)$. Keep the
+first two values in mind. On page 7 they let us recover the pair even after
+the verifier has reduced its entire claim to a single field element.
+
+\take{Order matters.}{We used a known $\pi$ to show the arithmetic. In an opening,
+the prover supplies the evaluation and anchor replies \emph{before} the
+verifier draws $\pi$. Page 4 builds the resulting scalar equation.}
+
+% 3
+\startpage
+\pagehead{Which errors did the projection erase?}
+\lead{A matching scalar can hide a mismatching column. Keeping the full set of
+matches tells us how many independent errors the projection had to hide.}
+
+For this page only, change two parity columns. Add $u=(2,-1)^\top$ at
+position 16 and $v=(0,1)^\top$ at position 17. Leave the other 18 columns
+alone. For $\pi=(1,2)^\top$ the first change vanishes, since $\pi^\top u=0$.
+The second survives, since $\pi^\top v=2$.
+
+\begin{pic}
+\foreach \i in {0,...,19}{
+ \pgfmathsetmacro{\xx}{3.15+.63*\i}
+ \foreach \y in {.05,.82}{
+  \draw[edge,thin] (\xx,\y) rectangle ++(.51,.51);}
+ \ifnum\i=17\relax\else
+  \fill[navy] (\xx,.05) rectangle ++(.51,.51);
+  \ifnum\i=16\relax\else \fill[quiet] (\xx,.82) rectangle ++(.51,.51);\fi
+ \fi}
+\foreach \i in {0,1,2,15,16,17,18,19}
+ \node[text=quiet,font=\sffamily\footnotesize] at (3.405+.63*\i,1.69) {\i};
+\node[anchor=west] at (0,1.075) {Full column};
+\node[anchor=west,text=navy] at (0,.305) {Projection};
+\draw[navy,thin,<-] (13.485,-.06)--++(0,-.42)--++(-.55,0)
+ node[anchor=east] {16 now matches};
+\end{pic}
+
+\topic{Count each exact support once}
+For a candidate $x$, keep \emph{all} matching positions
+$S=\{j:\pi^\top Y_j=d_j^\top x\}$. Require at least 19 matches.
+Here $X^\top\pi$ already matches at least 18. Any second candidate
+with 19 matches would agree with it in at least $18+19-20=17$ places.
+Sixteen values determine the polynomial, so the two candidates coincide.
+
+The first 16 positions determine $X$ on every qualifying support here.
+Let $d(S)$ be the dimension of the span of the residuals $Y_j-Xd_j$
+on $S$. The program enumerates all $23^2$ projections, including zero.
+
+\medskip
+\begingroup\centering
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lclrr@{}}
+\toprule
+\rowtag{Outside $S$} &\rowtag{Residuals in $S$}&\rowtag{$d(S)$}&\rowtag{Weight $23^{-d(S)}$}&\rowtag{Exact count}\\
+\midrule
+17 only &$u$ &1& $1/23$ &22\\
+16 only &$v$ &1& $1/23$ &22\\
+None &$u,v$ &2& $1/529$ &1\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+\topic{Why the two totals differ}
+Killing $u$ costs $1/23$. Exactly 23 projections do it, but one of them also
+kills $v$ and therefore gives a larger set. The weights sum to
+$47/529$. The fraction attaining the threshold is $45/529$.
+
+\topic{How the list bound enters}
+Project again with fresh uniform weights in the code field. Killing a
+$d$-dimensional space requires $d$ independent linear equations, giving weight
+$q^{-d}$. No outside residual lies in that space, or it would always match too.
+Conditional on killing the space, each outside position therefore joins with
+probability $1/q$. A union bound leaves at least a fraction $\sigma=1-(n-T)/q$
+of the weight for the exact set.
+
+Every surviving exact set needs a different scalar message. If a projected
+word allows at most $L$ messages, the expected number of surviving sets is
+at most $L$. This gives the weighted inequality below.
+
+\take{The general counting step.}{If each scalar word has at most $L$ explanations
+at threshold $T$, Section 4.1 proves $\sum_S q^{-d(S)}\le L/\sigma$ for
+$\sigma=1-(n-T)/q>0$. Here $q=23$. The factor $\sigma$ accounts for
+outside positions joining the support.}
+
+% 4
+\startpage
+\pagehead{What two evaluations fix}
+\lead{An anchor puts a scalar in the commitment. During the opening, the prover
+has to supply a vector that explains that scalar before the row projection is known.}
+
+Two independent points, drawn after the head table is fixed, help separate
+possible parent matrices across openings.
+For a point $r$, the interpolation weights $\chi(r)$ are the tensor product of
+the pairs $(1-r_i,r_i)$ in high-bit-first order. For instance,
+$\chi(s,t)=((1-s)(1-t),(1-s)t,s(1-t),st)$.
+For one query and two anchors let $U_j$ be column weights, and let
+$\gamma_j$ mix the two rows. Each row below checks
+$\gamma_j^\top B'_j$ for the reply $B'_j=XU_j$.
+
+\medskip
+\begingroup\centering
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llccr@{}}
+\toprule
+\rowtag{Role} &\rowtag{Column weights $U_j$} &\rowtag{$\gamma_j$} &\rowtag{Reply $B'_j$} &\rowtag{Scalar}\\
+\midrule
+Evaluation &$f=\chi(2,3,5,7)$ &$\chi(4)$ &$(9,22)^\top$ & $y=15$\\
+Anchor 1 &$h_1=\chi(3,3,4,2)$ &$\chi(6)$ &$(14,3)^\top$ & $v_1=17$\\
+Anchor 2 &$h_2=\chi(3,5,4,2)$ &$\chi(9)$ &$(19,4)^\top$ & $v_2=22$\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+On the clean table again, take $\pi=(1,2)^\top$ and $\beta=(1,4,8)$ after
+these checks. The verifier combines the three claims into one.
+\[
+ w=\sum_j\beta_j U_j,\qquad
+ \nu=\pi^\top\sum_j\beta_j B'_j=4,\qquad
+ {\color{navy}\ip{w}{x}=4}.
+\]
+
+\topic{Why rank one leads to lines}
+When the residuals span one direction $u$, possible representatives differ
+by matrices $u a^\top$. At a fixed $h$ their responses lie on the line
+$Xh+\F u$. A response shared by many directions is precisely the case
+the anchor argument must control.
+
+\begin{pic}
+\foreach \x/\t/\c in {3.8/{First point}/0,12.1/{Second point}/-.75}{
+ \begin{scope}[shift={(\x,1.52)}]
+ \draw[quiet] (-2.32,0)--(2.32,0);
+ \draw[quiet] (0,-1.28)--(0,1.28);
+ \draw[navy,line width=1.25pt] (-1.85,.925+\c)--(1.40,-.70+\c);
+ \fill[ink] (0,0) circle(2.25pt);
+ \node[anchor=south west] at (.14,.09) {$Xh$};
+ \node[anchor=south,text=navy] at (0,1.4) {\bfseries \t};
+ \end{scope}}
+\node at (3.8,-.32) {All three meet \quad $r-s=0$};
+\node at (12.1,-.32) {One line misses \quad $r-s=21$};
+\end{pic}
+\captionline{Incidence sketch for a separate fixed triple. The axes meet at $Xh$. Relative to that point,
+the third line is $(0,r-s)+\lambda(2,-1)$ for $h=\chi(r,s,c,d)$.}
+
+\take{What gets squared?}{For this fixed triple, concurrency requires $r=s$.
+It has probability $1/23$ at one fresh point and $1/529$ at two independent
+points. Lemma 4.2 counts triples to control all possible replies. The example
+alone gives no bound for an adaptively chosen triple.}
+
+% 5
+\startpage
+\pagehead{Why the cubic coefficient survives}
+\lead{The prover can send $g_3$ before the draw because the draw can only
+change a quadratic. Why does the reply itself need degree four?}
+
+Split $x=(x_0,x_1)$ into equal halves and write
+$P_t x=x_0+t(x_1-x_0)$. Apply the same fold to $w$.
+After the new table is fixed, a seed supplies two vectors $H_0,H_1$.
+The prover forms
+\[
+ J(t)=t(1-t)(H_0+tH_1),\qquad
+ g(t)=\ip{P_t w+J(t)}{P_t x}.
+\]
+Since $J$ vanishes at both endpoints, $g(0)+g(1)=\ip{w}{x}$.
+After sampling, the verifier will add a vector $\Delta$ to $w$.
+For every fixed $x,H_0,H_1$ the entire change in the polynomial is
+\[
+ g_{\rm after}(t)-g_{\rm before}(t)
+   =\ip{\Delta_0+t(\Delta_1-\Delta_0)}{x_0+t(x_1-x_0)}.
+\]
+Each factor is affine in $t$, so the difference has degree at most two.
+The prover can already send $[t^3]g$.
+The verifier will reuse it in the updated equation.
+
+\begin{pic}
+\foreach \j in {0,...,4}{
+ \pgfmathsetmacro{\a}{4+2.25*\j}
+ \node at (\a,2.05) {\large $g_{\j}$};
+ \ifnum\j<3
+   \draw[edge,dashed] (\a-.97,.02) rectangle ++(1.94,1.62);
+ \else
+   \draw[navy,line width=.85pt] (\a-.97,.02) rectangle ++(1.94,1.62);
+ \fi}
+\foreach \j/\a/\b in {0/18/6,1/17/21,2/11/2,3/12/12,4/20/20}{
+ \node at (4+2.25*\j,1.19) {\large $\a$};
+ \node at (4+2.25*\j,.49) {\large $\b$};}
+\node[anchor=west] at (0,1.19) {Before};
+\node[anchor=west] at (0,.49) {After};
+\draw[navy,->] (10.75,-.56)--(10.75,-.06);
+\node[anchor=east,text=navy] at (10.62,-.47) {\bfseries Send 12 early};
+\node[anchor=west,text=quiet] at (12.03,-.47) {Send 20 later};
+\end{pic}
+\captionline{Coefficients in increasing order. With seed $z=5$ the program splits
+$(z^2,\ldots,z^{17})$ into $H_0,H_1$. These vectors have a different role from the anchor weights.}
+
+\topic{The test that rules out degree three}
+Any invariant linear readout must ignore the quadratic part, since possible
+updates span all quadratics. At degree three the correction can only be
+$t(1-t)H_0$. Its cubic coefficient is
+$\ip{H_0}{x_0-x_1}$, which vanishes on every pair of equal halves.
+
+The quartic construction adds a term that sees those halves.
+Writing $\delta x=x_1-x_0$ gives
+\[
+ g_3=\ip{H_1-H_0}{\delta x}-\ip{H_1}{x_0}.
+\]
+For $x=(e_0,e_0)$, where $e_0$ is the first unit vector, this gives
+$-9=14$ in $\F$. The cubic construction gave zero.
+Why send $g_3$ instead of the equally stable $g_4$?
+Since $g_4=-\ip{H_1}{\delta x}$, it too vanishes whenever the halves agree.
+
+\topic{How this resolves the choice on page 1}
+The new table is fixed before the seed. If its candidate messages have
+different $g_3$ values, sending one value singles out at most one candidate
+before sampling. The old draw then tests that candidate's own agreement
+set. An extractor can check the coefficient later without listing the candidates.
+
+\take{Scope of the result.}{Theorem 4.4 proves minimality for invariant
+linear readouts in this affine-fold model. Distinct fixed candidates can
+still collide for a particular seed. The paper bounds that probability.
+The number 12 alone does not identify every message.}
+
+% 6
+\startpage
+\pagehead{One switch, line by line}
+\lead{The number 12 now has a job. It must fit the equation obtained from
+the actual draw, even though the prover sent it before learning the draw.}
+
+\begin{pic}
+\draw[edge] (0,1.22)--(15.8,1.22);
+\foreach \x/\a/\b in {1.38/{Fix new table}/{eight rows},4.58/{Draw seed}/{$z=5$},7.78/{Send $g_3$}/{$12$},10.98/{Draw columns}/{$16,2,16$},14.18/{Send $g_0,g_2,g_4$}/{$6,2,20$}}{
+ \fill[ink] (\x,1.22) circle(2.35pt);
+ \node at (\x,1.83) {\a};
+ \node at (\x,.54) {\b};}
+\fill[navy] (7.78,1.22) circle(4pt);
+\draw[edge,densely dashed] (9.38,.14)--(9.38,2.19);
+\draw[ink,->] (15.41,1.22)--(16,1.22);
+\end{pic}
+\captionline{The dashed line marks the work gate in the paper. The walkthrough supplies the draws directly.}
+
+\topic{Read twice, count three times}
+At indices $I=(16,2,16)$ the projected values are $(2,6,2)$.
+The verifier reads each distinct column once. With weights $\eta=(3,4,5)$
+both occurrences of column 16 contribute to the equation.
+\[
+ \begin{aligned}
+ w'&=w+D_{0,I}^{\top}\eta=w+8d_{16}+4d_2,\\
+ \nu'&=4+3\cdot 2+4\cdot 6+5\cdot 2=21\pmod{23}.
+ \end{aligned}
+\]
+Both sides increase by 17. The endpoint identity gives the one coefficient
+the prover never needs to send.
+\[
+ g_1=\nu'-2g_0-g_2-g_3-g_4
+     =21-2\cdot6-2-12-20=21\pmod{23}.
+\]
+
+\topic{Fold three times, then finish}
+At challenge $t$, replace the message by $P_t x$, the weight by $P_t w'+J(t)$,
+and the claimed value by $g(t)$. The next two folds set $J=0$.
+The degree limits $4,2,2$ give the switch its name.
+
+\medskip
+\begingroup\centering
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llcrr@{}}
+\toprule
+\rowtag{Step}&\rowtag{Coefficients, low first}&\rowtag{Draw $t$}&\rowtag{Length after}&\rowtag{$g(t)$}\\
+\midrule
+Quartic & $(6,21,2,12,20)$ & 2 & 8 & 12\\
+Quadratic & $(15,17,11)$ & 3 & 4 & 4\\
+Quadratic & $(6,0,15)$ & 5 & 2 & 13\\
+\midrule
+Terminal check & $(17,19,11)$ & 4 & 1 & 16\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+The prover discloses $x_*=(5,2)$ before the terminal draws. The verifier
+contracts each requested eight-entry column with $\chi(2,3,5)$. The result
+should match the corresponding entry of the new encoding of $(5,2)$,
+namely $(7,9,12,3,16)$. Positions 1 and 4 yield 9 and 16.
+
+With weights 6 and 7 the claim becomes
+$13+6\cdot9+7\cdot16=18\bmod 23$. The last fold gives weight 1
+and $P_4 x_*=16$, matching the final reply.
+
+\take{One boundary to remember.}{The switch ends after the first three
+rows. The terminal quadratic checks the disclosed pair after the last
+batch. It belongs to the finish, outside the $4/2/2$ switch.}
+
+% 7
+\startpage
+\pagehead{How the extractor gets back}
+\lead{Folding sixteen entries down to two loses information. The frozen
+columns still contain the rows that the scalar checks combined.}
+
+A frozen snapshot records the columns available when a root was registered.
+In the example we keep those columns directly. In the paper the extractor
+obtains them from the oracle log.
+
+The verifier read two distinct columns from each table. The extractor can
+scan every present column in each frozen snapshot. For this demonstration,
+remove head position 0 and tail position 3. Neither was requested.
+Start with the disclosed pair $x_*=(5,2)$ and the three challenges.
+
+\topic{Find the entire agreement set}
+For a tail column $Y'_j$, check whether
+$\chi(2,3,5)^\top Y'_j=d_j^\top x_*$, where $d_j^\top$ now denotes a row of
+$D_1$. The contraction uses all eight entries of that column.
+
+\begin{pic}
+\foreach \j/\v/\a/\b in {0/7/7/{used},1/9/9/{used},2/12/12/{checked},3/3/{--}/{absent},4/16/16/{checked}}{
+ \pgfmathsetmacro{\xx}{5.35+2.26*\j}
+ \node[font=\sffamily\bfseries\small,text=navy] at (\xx,2.4) {\j};
+ \node at (\xx,1.64) {$\v$}; \node at (\xx,.93) {\a};
+ \node[font=\sffamily\footnotesize,text=quiet] at (\xx,.19) {\b};}
+\draw[edge,thin] (0,2.02)--(15.6,2.02);
+\draw[edge,thin] (0,.57)--(15.6,.57);
+\node[anchor=west] at (0,2.4) {Tail position};
+\node[anchor=west] at (0,1.64) {Encoded $x_*$};
+\node[anchor=west] at (0,.93) {Frozen contraction};
+\node[anchor=west] at (0,.19) {Role in the solve};
+\end{pic}
+\captionline{The exact support is $\{0,1,2,4\}$. Two columns determine a solution. All four must agree with it.}
+
+\topic{Solve on full columns}
+Each row $(a,b)$ contributes $a+b$ to column 0 and $a+2b$ to
+column 1. Look up both full columns, including their unsummed entries.
+\[
+ \begin{aligned}
+ (Y'_0)^\top&=(22,0,11,3,5,8,11,7),\\
+ (Y'_1)^\top&=(14,17,13,2,1,3,18,20).
+ \end{aligned}
+\]
+For the first row we have $a+b=22$ and $a+2b=14$. Subtract to recover the pair.
+\[
+ b=14-22=15,\qquad a=22-15=7\pmod{23}.
+\]
+That is the first pair $(7,15)$ of $x$ on page 2. The same two equations
+recover all eight pairs. Check every full column on the support, then
+flatten the pairs and replay $g_3$, the batched equation and all fold replies.
+
+\topic{Return to the head}
+Scan again with $\pi$ and the recovered $x$. Nineteen head columns match.
+Any sixteen determine the two rows by interpolation, including their missing
+first entries. Check the remaining matches and the original three vector replies.
+The result is the entire matrix on page 2.
+
+\take{What the demonstration checks.}{The code checks that a parent exists
+on the observed support and stops if the equations fail. Section 5.3 and
+Appendix A address the harder question of why a lift should exist in
+the paper's experiment. Recovery never inverts a scalar fold in isolation.}
+
+% 8
+\startpage
+\pagehead{What changes at full scale}
+\lead{Hybrid uses the freedom to change codes twice. Most encoded bytes
+belong to the head, where a high rate has the biggest payoff.}
+
+For $2^{20}$ BabyBear or KoalaBear inputs, Hybrid starts with a rate-$1/4$
+Reed--Solomon code. Each switch shrinks the message eightfold. The two
+smaller tables use sparse mixtures of Reed--Solomon rows. Their extra
+redundancy reduces the number of columns the verifier needs to open.
+
+\begin{pic}
+\foreach \y/\k/\d/\draws/\len/\labeltext in {2.02/Head/{65,536 $\times$ 256 B}/108/7.2/{16},1.05/{Tail 1}/{32,768 $\times$ 192 B}/41/2.7/{6},.08/{Tail 2}/{8,192 $\times$ 192 B}/32/.675/{1.5}}{
+ \node[anchor=west] at (0,\y) {\k};
+ \node[anchor=west,text=quiet] at (1.65,\y) {\d};
+ \fill[navy] (5.65,\y-.195) rectangle ++(\len,.39);
+ \node[anchor=west] at (5.82+\len,\y) {\labeltext};
+ \node at (15.28,\y) {\draws};}
+\node[anchor=west,text=navy,font=\sffamily\small\bfseries] at (0,2.9) {Table};
+\node[anchor=west,text=navy,font=\sffamily\small\bfseries] at (1.65,2.9) {Stored leaves};
+\node[anchor=west,text=navy,font=\sffamily\small\bfseries] at (5.65,2.9) {Encoded volume (MiB)};
+\node[text=navy,font=\sffamily\small\bfseries] at (15.28,2.9) {Draws};
+\end{pic}
+\captionline{The 23.5 MiB total measures encoded leaves. Peak process memory includes other buffers.
+Proof size counts the bytes sent, including the commitment.}
+
+\topic{What the measurements show}
+The Rust benchmark used eight Linux workers and SHA-256 for both systems.
+Each row gives medians from 28 runs. Proving includes commitment, opening and
+work search. Setup is measured separately.
+
+\medskip
+\begingroup\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\rowtag{Field}&\rowtag{Scheme}&\rowtag{Prove (ms)}&\rowtag{Verify (ms)}&\rowtag{Size (KiB)}&\rowtag{Peak (MiB)}\\
+\midrule
+BabyBear &\hi{Hybrid} &\hi{14.26}&0.675&96.60&49.9\\
+          &WHIR-J8&85.02&0.461&95.80&250.5\\
+\addlinespace[3pt]
+KoalaBear &\hi{Hybrid}&\hi{14.15}&0.659&96.46&49.9\\
+          &WHIR-J8&85.38&0.450&96.08&250.5\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+Hybrid proved about six times as fast in this comparison, with roughly
+one fifth of the peak memory. It sent slightly more bytes and took about
+0.21 ms longer to verify. Charging setup once per opening reduces the
+paired speedups to $4.25\times$ and $4.32\times$, respectively.
+
+\topic{Where to continue}
+The Python lessons use an unpacked matrix, a single small field, fixed
+challenges, one switch and direct column reads. Hybrid uses packed rows,
+extension fields, authenticated tables, a transcript and work gates.
+Theorem 5.2 states the result for the classical ideal-compression and
+ideal-permutation experiment. Appendix D.3 explains its execution model.
+
+\take{A useful experiment.}{Run \cmd{python run.py --compare}. Only the last
+old draw changes, from position 16 to position 3. Predict which coefficients
+can change. The two runs keep $g_3=12$ and $g_4=20$, reach the same
+terminal pair and recover the same matrix.}
+\end{document}
