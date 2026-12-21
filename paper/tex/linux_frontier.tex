@@ -212,10 +212,10 @@
 \node[hd] at (173.0000,-22.0000) {Proof size including commitment (KiB)};
 \end{tikzpicture}%
 }
-\caption{Linux measurements on eight workers for $2^{20}$ elements.
-Each point gives median size and median proving time over 28 runs,
-excluding setup. Labels give times in ms. Subscripts count anchors.
-Lighter circles show additional controls. P2 marks Poseidon2, all other
-points use SHA-256. Time is logarithmic. The size scale differs by trial.}
+\caption{Linux, eight workers, $2^{20}$ elements. Each point gives
+median size and proving time (ms) in 28 runs without setup. Time is
+logarithmic. Size scales differ. P2 denotes Poseidon2, otherwise SHA-256.
+Light circles mark controls. Subscripts count anchors. Of the two-anchor
+profiles only Hybrid has the bound of Theorem~\ref{thm:hybrid}.}
 \label{fig:linux-frontier}
 \end{figure}

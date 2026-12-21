@@ -1,6 +1,6 @@
 # Reproducing the measurements
 
-Run these commands from the repository root with Python 3.10 or newer. The analysis uses only the standard library.
+Run these commands from `archive/goldilocks` with Python 3.10 or newer. The analysis uses only the standard library.
 
 ```sh
 python -B experiments/check.py

@@ -10,7 +10,7 @@ from statistics import median
 from zipfile import ZipFile
 
 
-DATA = Path(__file__).resolve().parents[1] / "hybrid"
+DATA = Path(__file__).resolve().parent
 TOKYO_SHA256 = "e9973d6dfedd2810345df057cd44dd3fc882e8411aa395ad137706dbb1cec174"
 SEEDS = range(51400, 51428)
 FIELDS = {"baby": "BabyBear", "koala": "KoalaBear"}
@@ -61,7 +61,7 @@ def read_run(archive, row):
 
 def main():
     blob = (DATA / "Tokyo.zip").read_bytes()
-    check(hashlib.sha256(blob).hexdigest() == TOKYO_SHA256, "Tokyo.zip differs from Rev2")
+    check(hashlib.sha256(blob).hexdigest() == TOKYO_SHA256, "Unexpected digest for the archived Linux runs")
     runs, fixtures = {}, {}
     with ZipFile(io.BytesIO(blob)) as archive:
         text = archive.read("Tokyo/tables/raw_8t.csv").decode("utf-8")

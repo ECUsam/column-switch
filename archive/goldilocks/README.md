@@ -1,8 +1,8 @@
 # Simple 4/2/2 on Goldilocks
 
-This guide covers the original single-anchor implementation at the repository root. For the current paper, use the [Hybrid implementation](../hybrid/wide/) and [reproduction guide](../README.md#reproduction). The profiles, timings and security model below belong to the earlier experiment.
+This directory preserves the original single-anchor study. The [current paper](../../paper/) and [Hybrid implementation](../../hybrid/) use a different layout. **Run all commands below from this directory.**
 
-[Original manuscript](../paper/Column_Switch.pdf) · [Command line and Rust API](cli.md) · [Measurements](../experiments/README.md) · [Numerical checks](../certificates/README.md)
+[Original manuscript](paper/Column_Switch.pdf) · [Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
 
 A private research implementation of multilinear commitments for a table of 1,048,576 Goldilocks elements. The verifier checks a 20-coordinate evaluation in a cubic extension without reading the input table. The commitment is 56 bytes.
 
@@ -10,7 +10,7 @@ The prover hashes complete columns of a 32-row encoding. A single anchor and 62 
 
 ## Quick start
 
-Use a recent stable 64-bit Rust toolchain. The tested toolchain was Rust 1.99.0 on Windows x64. Run the commands from the checkout root with a fresh `trial` directory. The verifier can run in another process with only the four public files.
+Use a recent stable 64-bit Rust toolchain. The tested toolchain was Rust 1.99.0 on Windows x64. Run the commands from `archive/goldilocks` with a fresh `trial` directory. The verifier can run in another process with only the four public files.
 
 ```sh
 cargo test --release --locked
@@ -33,7 +33,7 @@ The example returns `[7340025, 0, 0]` and `ACCEPT`. The CLI uses SHA-256 and def
 | `p78` | Short78 | 32, ten paired layers | 78/55/28/19 | 95.314 KiB |
 | `low512` | Low512 | 512, degree-six EAA and six paired layers | 79/55/28/19 | 95.857 KiB |
 
-The original manuscript uses Main79 as its reference profile. Low512 uses the optimized first encoder. The root crate delays modular reduction in the tails for all four profiles. For compatibility, `Pcs::new(seed)` keeps Original82. Use `Pcs::with_profile(seed, Profile::Low512)` to match the CLI. Set `COL_THREADS=8` before starting a process to use the measured worker count. The runtime default is one.
+The original manuscript uses Main79 as its reference profile. Low512 uses the optimized first encoder. This crate delays modular reduction in the tails for all four profiles. For compatibility, `Pcs::new(seed)` keeps Original82. Use `Pcs::with_profile(seed, Profile::Low512)` to match the CLI. Set `COL_THREADS=8` before starting a process to use the measured worker count. The runtime default is one.
 
 ## Replay the Goldilocks baseline
 
@@ -44,9 +44,9 @@ cargo build --release --locked --features sha2/force-soft
 python -B experiments/rerun.py --batch tail --count 24
 ```
 
-Python 3.10 or later suffices. The 24-seed replay in [replay.csv](../experiments/replay.csv) gave a median 379.66 ms for commitment plus opening, 2.672 ms for verification and 95.945 KiB combined. These times exclude setup and external value calculation. Only 14 of 24 proofs with commitments fit in 96 KiB. The [historical dataset](../experiments/observations.csv) includes separate WHIR runs. The replay checks Simple alone.
+Python 3.10 or later suffices. The 24-seed replay in [replay.csv](experiments/replay.csv) gave a median 379.66 ms for commitment plus opening, 2.672 ms for verification and 95.945 KiB combined. These times exclude setup and external value calculation. Only 14 of 24 proofs with commitments fit in 96 KiB. The [historical dataset](experiments/observations.csv) includes separate WHIR runs. The replay checks Simple alone.
 
-Build the [LaTeX source](../paper/Column_Switch.tex) with two runs of `pdflatex -halt-on-error Column_Switch.tex` in `paper/`. The bibliography is included. No external figures or shell escape are required.
+Build the [LaTeX source](paper/Column_Switch.tex) with two runs of `pdflatex -halt-on-error Column_Switch.tex` in `paper/`. The bibliography is included. No external figures or shell escape are required.
 
 ## Scope of the original result
 

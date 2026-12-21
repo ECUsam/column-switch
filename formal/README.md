@@ -9,7 +9,9 @@ Start with the [shared hypotheses](v17/V17Frozen.lean#L22-L36). Both theorems bo
 | Fully charged | [`V17Frozen.paper`](v17/V17Frozen.lean#L38-L47) | [All arguments](v17/audit/signatures17.txt#L1416-L1433) |
 | On demand | [`V17Frozen.indexed`](v17/V17Frozen.lean#L51-L59) | [All arguments](v17/audit/signatures17.txt#L1434-L1449) |
 
-For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks`](v17/DualPacket.lean#L61-L70) and [`correct`](v17/ReverseChain.lean#L45-L47). For the execution assumptions, compare [`Source`](v17/V17Register.lean#L195-L204), [`Nodes`](v17/PermCells.lean#L49-L77) and [`Matches`](v17/OnlineLoss.lean#L53-L54) with the handwritten arguments in [Appendix D.3](../hybrid/Column_Switch_Appendix_D3.pdf).
+For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks`](v17/DualPacket.lean#L61-L70) and [`correct`](v17/ReverseChain.lean#L45-L47). For the execution assumptions, compare [`Source`](v17/V17Register.lean#L195-L204), [`Nodes`](v17/PermCells.lean#L49-L77) and [`Matches`](v17/OnlineLoss.lean#L53-L54) with the handwritten arguments in [Appendix D.3](../paper/Column_Switch_Hybrid_Rev3_D3.pdf).
+
+[Appendix H.1](../paper/tex/Column_Switch_Revised.tex#L3620-L3657) maps the execution assumptions to the handwritten arguments on pages 55–57. The [V17 freeze notes](evidence/CST2_Lean_V17.md) record the scope of the original build.
 
 ## Reading the proof
 
@@ -24,7 +26,7 @@ For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks
 
 ## Reproduction
 
-The [V17 tree](v17/) preserves all files in the [archive](../hybrid/CST2_Lean_V17.zip), including the original line endings and logs.
+The [V17 tree](v17/) preserves all files in the [archive](evidence/CST2_Lean_V17.zip), including the original line endings and logs.
 
 **Check the saved evidence.** Run from the repository root with Python 3.11 or later. The first command checks file digests, indexed declarations and recorded reports. The second lists dependencies. Both run without Lean.
 

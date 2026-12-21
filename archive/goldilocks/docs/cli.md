@@ -4,7 +4,7 @@ The CLI operates on a single commitment to a table of exactly 1,048,576 base-fie
 
 ## Run the sample
 
-Use a fresh output directory. All output paths must be new, including both files written by `sample` or `open`. These commands run from the repository root with Rust's default target directory.
+Use a fresh output directory. All output paths must be new, including both files written by `sample` or `open`. These commands run from `archive/goldilocks` with Rust's default target directory.
 
 ```sh
 cargo build --release --locked --bin column-switch

@@ -1,12 +1,12 @@
 # Reading Theorem 5.2 in Lean
 
-[中文](REVIEW.zh-CN.md) · [Theorem 5.2](../manuscript/Column_Switch_Revised.tex#L838-L852) · [Appendix D.3](../hybrid/Column_Switch_Appendix_D3.pdf) · [Build instructions](README.md#reproduction)
+[中文](REVIEW.zh-CN.md) · [Theorem 5.2](../paper/tex/Column_Switch_Revised.tex#L839-L853) · [Appendix D.3](../paper/Column_Switch_Hybrid_Rev3_D3.pdf) · [Appendix H.1 interface table](../paper/tex/Column_Switch_Revised.tex#L3620-L3657) · [Build instructions](README.md#reproduction)
 
 **If two openings of one commitment pass, must the extractor return the same matrix for both?** Yes, outside the failure event. Look for the uniqueness clause in `correct` and check whether the two openings share its witness predicate.
 
 ## 1. What is the claim?
 
-Fix the Hybrid profile, the Bear field (BabyBear or KoalaBear) and the [public seed](../manuscript/hybrid.tex#L10-L16) before any oracle queries. The classical experiment uses one ideal compression function for authentication and work, and an independent ideal permutation for forward and inverse queries. The [work limit](../manuscript/Column_Switch_Revised.tex#L816-L822) applies on each execution path and includes verification.
+Fix the Hybrid profile, the Bear field (BabyBear or KoalaBear) and the [public seed](../paper/tex/hybrid.tex#L10-L16) before any oracle queries. The classical experiment uses one ideal compression function for authentication and work, and an independent ideal permutation for forward and inverse queries. The [work limit](../paper/tex/Column_Switch_Revised.tex#L817-L823) applies on each execution path and includes verification.
 
 For every integer $1 \le t \le 2^{128}$ and every typed execution satisfying the premises below, Lean proves
 
@@ -25,7 +25,7 @@ Read [lines 22–36](v17/V17Frozen.lean#L22-L36) before the [two proofs](v17/V17
 
 ## 2. What counts as failure?
 
-Compare [the paper's definition](../manuscript/Column_Switch_Revised.tex#L798-L814) with [`Result.bad`](v17/DualDocket.lean#L70-L74). It expands to [one existential test](v17/DualDocket.lean#L50-L53) over the batch.
+Compare [the paper's definition](../paper/tex/Column_Switch_Revised.tex#L799-L815) with [`Result.bad`](v17/DualDocket.lean#L70-L74). It expands to [one existential test](v17/DualDocket.lean#L50-L53) over the batch.
 
 ```lean
 def Batch.bad := ∃ e ∈ b.entries, Checks e.item ∧ ¬ e.item.success
@@ -64,7 +64,7 @@ The table groups the obligations by meaning. Some live inside the types of the i
 
 **Indexed setup.** At each [fresh step](v17/OnlineLoss.lean#L20-L33), the actual expectation of any rational test in $[0,1]$ may exceed its model expectation by at most the increment in the permutation allowance. [`Matches`](v17/OnlineLoss.lean#L53-L54) equates the joint distribution of the model output and fresh count with the tape average. [`alloc`](v17/V17Frozen.lean#L51-L56) bounds that count on each tape by the public count plus [122,881](v17/HybridBudget.lean#L12). The execution tree allows $t+122881$ fresh steps. The final bound still uses $t$.
 
-**Where the paper takes over.** Appendix D.3 constructs the [logs and tape](../manuscript/hybrid.tex#L319-L354), establishes [`Source`](../manuscript/hybrid.tex#L372-L451), relates [accepted submissions to `Result.bad`](../manuscript/hybrid.tex#L453-L476) and proves the [joint execution law](../manuscript/hybrid.tex#L478-L548) by hand. The [tail list bound](v17/V17Cost.lean#L49-L53) is proved in Lean and [used in both proofs](v17/V17Final.lean#L37-L56). Rust parsing, compiled code and concrete hash implementations remain outside this guarantee.
+**Where the paper takes over.** Appendix D.3 constructs the [logs and tape](../paper/tex/hybrid.tex#L304-L367), establishes [`Source`](../paper/tex/hybrid.tex#L369-L441), relates [accepted submissions to `Result.bad`](../paper/tex/hybrid.tex#L443-L462) and proves the [joint execution law](../paper/tex/hybrid.tex#L464-L536) by hand. The [tail list bound](v17/V17Cost.lean#L49-L53) is proved in Lean and [used in both proofs](v17/V17Final.lean#L37-L56). Rust parsing, compiled code and concrete hash implementations remain outside this guarantee.
 
 ## Checking the evidence
 

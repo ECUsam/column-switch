@@ -2,11 +2,18 @@
 
 **Multilinear Commitments from Exact Agreement Supports**
 
-[Main paper · 22 pages](hybrid/Column_Switch_Hybrid_Rev2_Main.pdf) · [Full paper · 95 pages](hybrid/Column_Switch_Hybrid_Rev2.pdf) · [LaTeX](manuscript/) · [Rust](hybrid/wide/) · [Lean 4](formal/) · [Experiments](benchmarks/)
+**Hybrid Rev3** · [Main paper · 22 pages](paper/Column_Switch_Hybrid_Rev3_Main.pdf) · [Full paper · 96 pages](paper/Column_Switch_Hybrid_Rev3.pdf) · [Reproduction package](paper/Column_Switch_Hybrid_Rev3.zip)
 
 A prover encodes an entire table, yet opens only a few columns. A high-rate code saves work on the first operation but can make the second expensive. **Can the prover change codes as the message shrinks?**
 
 Column Switch lets successive tables use different linear codes. Our three-table construction, **Hybrid**, uses a rate-1/4 Reed–Solomon head where encoding dominates. The two smaller tables use sparse mixtures of Reed–Solomon rows. More redundancy there saves queries and leaves more of the proof budget for the first table.
+
+| Read or reproduce | Entry point |
+|---|---|
+| Paper and sources | [LaTeX and build instructions](paper/) · [Appendices](paper/Column_Switch_Hybrid_Rev3_Appendices.pdf) |
+| Theorem 5.2 | [Lean review](formal/REVIEW.md) · [中文审阅指南](formal/REVIEW.zh-CN.md) · [Appendix D.3](paper/Column_Switch_Hybrid_Rev3_D3.pdf) |
+| Hybrid on BabyBear and KoalaBear | [Rust implementation and tests](hybrid/) |
+| Comparison with Plonky3 WHIR | [Recompute Table 4](benchmarks/) · [Figure 6 data](benchmarks/linux_frontier.csv) |
 
 ## How a switch preserves the claim
 
@@ -14,11 +21,13 @@ Column Switch lets successive tables use different linear codes. Our three-table
 
 **When is a candidate fixed?** The prover sends the cubic coefficient of a quartic before the verifier samples columns. Sampling changes the equation but leaves that coefficient intact. Theorem 4.4 proves that degree four is minimal for a separating invariant linear readout in the affine-fold model of §4.2.
 
-[**Theorem 5.2**](formal/REVIEW.md) gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751\,t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
+[**Theorem 5.2**](formal/REVIEW.md) gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751 t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
+
+The [Lean 4 development](formal/) verifies the typed experiment under explicit execution assumptions. [Lemmas D.3 and D.4](paper/Column_Switch_Hybrid_Rev3_D3.pdf) justify those assumptions by hand. [Appendix H.1](paper/tex/Column_Switch_Revised.tex#L3620-L3657) connects the arguments to the Lean statements. The [Rust framing test](hybrid/wide/tests/hybrid_framing.rs) replays an honest proof. The parser and concrete hash primitives remain outside the proof.
 
 ## Hybrid and Plonky3 WHIR
 
-Table 4 compares Hybrid with WHIR-J8, the fastest Johnson schedule we tested below 100 KiB. Both use SHA-256 on eight Linux workers with $2^{20}$ field elements. Each row reports medians over 28 runs. Proving includes commitment, opening and work search, with setup measured separately. Size includes the commitment.
+Table 4 compares Hybrid with WHIR-J8, the fastest Johnson schedule we tested below a median size of 100 KiB. Both use SHA-256 on eight Linux workers with $2^{20}$ field elements. Each row reports medians over 28 runs. Proving includes commitment, opening and work search, with setup measured separately. Size includes the commitment.
 
 | Field | Scheme | Prove (ms) | Verify (ms) | Size (KiB) | Peak RSS (MiB) |
 |---|---|---:|---:|---:|---:|
@@ -29,34 +38,20 @@ Table 4 compares Hybrid with WHIR-J8, the fastest Johnson schedule we tested bel
 
 The median paired proving speedups were **5.96×** on BabyBear and **6.04×** on KoalaBear. Including setup once per opening reduces these ratios to 4.25× and 4.32×. Hybrid used about one fifth of the peak memory. Verification took about 0.21 ms longer.
 
-[![Proving time against proof size for BabyBear and KoalaBear, with separate panels for the main and supplementary trials](hybrid/Column_Switch_Linux_Pareto.png)](hybrid/Column_Switch_Linux_Pareto.png)
+[![Proving time against proof size for BabyBear and KoalaBear, with separate panels for the main and supplementary trials](benchmarks/Column_Switch_Linux_Pareto.png)](benchmarks/Column_Switch_Linux_Pareto.png)
 
 *Figure 6.* Lower points prove faster. Points farther left send fewer bytes. In the separate trial in panel (b), Hybrid proved about 1.9× as fast as WHIR-C2, which assumes a capacity conjecture. C2 sent fewer bytes and verified faster. P2 marks Poseidon2. See the [data guide](benchmarks/) for the controls and trial design.
 
 ## Reproduction
 
-Run from the repository root with Python 3.12 and stable Rust.
+From the repository root, use Python 3.12 with the standard library.
 
 ```sh
-# Recompute Table 4 from the recorded Linux runs
-python -B benchmarks/replay.py
-
-# Test Hybrid on KoalaBear, then BabyBear
-cargo test --release --locked --manifest-path hybrid/wide/Cargo.toml --tests
-cargo test --release --locked --manifest-path hybrid/wide/Cargo.toml --tests --features baby
-
-# Verify the release hashes and replay the archived checks offline
-python -B reproduce.py
+python -B benchmarks/replay.py  # Recompute Table 4 from 112 Linux logs
+python -B reproduce.py --check  # Verify the distributed files
+python -B reproduce.py          # Replay the archived evidence offline
 ```
 
-The offline replay checks saved measurements, numerical certificates and stored Lean evidence. Use [the manuscript guide](manuscript/) to build the PDF and [the formalization guide](formal/) to compile the proofs. The [release index](hybrid/) links the original archives and the two reviews of v6.
+For a fresh run, see the [Rust tests](hybrid/), [Lean build](formal/README.md#reproduction) and [benchmark instructions](benchmarks/). The offline replay checks existing records.
 
-## Proof coverage
-
-[Review Theorem 5.2 in Lean](formal/REVIEW.md) · [中文审阅指南](formal/REVIEW.zh-CN.md) · [Browse the frozen sources](formal/v17/)
-
-The guide traces acceptance, uniqueness and evaluation through the frozen development of 722 modules and 3,285 named results. Table 3 separates the checked results from their execution assumptions. [Appendix D.3](hybrid/Column_Switch_Appendix_D3.pdf) gives the handwritten arguments for `Source` and `Matches`. The [Rust replay test](hybrid/wide/tests/hybrid_framing.rs) checks the bytes of an honest proof. The Rust parser and concrete hash functions remain outside the formal guarantee.
-
-## Earlier implementation
-
-The root Cargo package, `src/`, `experiments/` and `paper/` preserve the earlier Goldilocks study. See the [Simple 4/2/2 guide](docs/goldilocks.md) for its CLI, parameters and historical measurements.
+[Earlier versions](archive/) include the original [Goldilocks crate](archive/goldilocks/) and the [Rev2 manuscripts and reviews](archive/rev2/).

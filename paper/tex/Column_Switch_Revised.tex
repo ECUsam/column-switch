@@ -142,9 +142,9 @@ Corollary~\ref{cor:lift} lift a scalar explanation to a matrix on
 those same columns.
 \item \emph{Selection.} Theorem~\ref{thm:degree} characterizes every
 invariant linear readout for the affine fold at the minimum degree.
-\item \emph{Extraction.} Section~\ref{sec:protocol} accounts for
-adaptive queries in a single work budget. Table~\ref{tab:proofmap}
-records which steps have Lean proofs.
+\item \emph{Extraction.} Theorem~\ref{thm:hybrid} charges adaptive
+queries, setup and verification to one budget. Table~\ref{tab:proofmap}
+identifies the steps checked in Lean.
 \item \emph{Cost.} Theorem~\ref{thm:cost} isolates the saving in
 encoded volume at a fixed cap. With a wider cap, Hybrid proves
 about six times as fast as Plonky3 WHIR-J8 at similar proof size
@@ -443,8 +443,8 @@ probability $q^{-d(S)}$. Conditional on this event each outside
 residual vanishes with probability $1/q$. Thus $S$ survives as an
 \emph{exact} support with probability at least $\sigma q^{-d(S)}$.
 
-Every surviving set gives a different message for the same projected
-center. At most $L$ sets survive. Take expectations. For the actual
+A message has only one exact support at the projected center.
+Hence at most $L$ sets survive. Take expectations. For the actual
 projection replace the annihilation probability by $Q^{-d(S)}$ and
 sum over $d(S)\ge e$.
 \qed\end{proof}
@@ -465,7 +465,8 @@ preserves its exact matches with positive probability, and any $T$
 matches determine the matrix. Hence there are at most
 $J=\lfloor L/\sigma\rfloor$ parents.
 
-There are at most $A=Lq/\sigma$ records of dimension one. Write
+At most $A=Lq/\sigma$ supports have $d(S)=1$. Index them by $i$.
+Write
 $W_i=F u_i$ and use the representative $X_i$ above. Changing the
 basis changes each column of $X_i$ by a vector in $Fu_i$. Hence
 the following affine sets are intrinsic.
@@ -564,7 +565,7 @@ at least two. In dimension one, if $a_\star\in\mathcal L_i(h)$,
 charge $\pi^\top u_i=0$ once per direction, at most $m/Q$ in total.
 Otherwise, conditional on this annihilation, $\pi^\top(X_i h-a_\star)$
 is uniform. If nonzero, it determines $\lambda_\star$ given all other
-coefficients. This costs at most $2/Q^2$ per record. The zero-dimensional
+coefficients. This costs at most $2/Q^2$ per such support. The zero-dimensional
 case has exact support because an outside column matching the parent
 would also match its projection. Apply Lemma~\ref{lem:one-anchor}(i).
 \qed\end{proof}
@@ -852,12 +853,15 @@ Appendix~\ref{app:hybrid}. Both bounds include setup failure.
 \end{theorem}
 
 \paragraph{Scope of the main theorem.}
-The RS head uses the scalar list bound of Dao, Kominers and
-Thaler~\cite[Theorem~5.1]{dkt}. The Lean proof reaches the same
-agreement threshold independently via ArkLib
-(Appendix~\ref{app:reproduce}). The bound concerns extraction for
-a fixed profile and seed. It gives no hiding or quantum guarantee.
-At $t=2^{128}$ it allows a constant failure probability.
+Hybrid uses the scalar list bound of Dao, Kominers and
+Thaler~\cite[Theorem~5.1]{dkt}. Lean independently certifies the
+head threshold via ArkLib and checks the typed model.
+Appendix~\ref{app:hybrid} justifies its execution laws by hand.
+Rust parsing and concrete hashes lie beyond this proof.
+The bound is per fixed profile and seed, allows constant error at
+$t=2^{128}$ and gives no hiding or quantum guarantee.
+Single-anchor Blend needs only the pairwise Johnson bound for its
+RS head (Theorem~\ref{thm:work}).
 
 \begin{table}[!ht]
 \caption{Extraction bounds by profile. Bears denotes BabyBear and
@@ -1060,14 +1064,13 @@ the RS head from the tails.}
 
 \subsection{From four tables to three}\label{sec:hybrid-cost}
 
-Hybrid packs more rows into each head column. The projected message
-is then short enough to send directly after two switches. The
-wider columns make each head query more expensive, so the scalar
-list bound matters most here. At the chosen head rate,
-the bound of Dao, Kominers and Thaler~\cite{dkt} improves on pairwise
-Johnson at the price of a much larger list. Two anchors control this
-list without enumerating it. With the tails and the work gate fixed,
-the reduction in head queries saves more bytes than the extra anchor costs
+Packing more rows per head column lets Hybrid send the message
+after just two switches. Each head query now costs more. At this rate
+the scalar bound of Dao, Kominers and Thaler~\cite{dkt} permits a larger
+list, which two anchors handle without enumeration. With the tails,
+layout and first gate fixed, the head needs 108 draws. Even a relaxed
+pairwise Johnson test needs at least 118. The ten draws saved are
+worth 5,120 bytes in the worst case. The second anchor costs 792 bytes
 (Appendix~\ref{app:detail6}).
 
 In Figure~\ref{fig:layout}, the head and tails contribute almost equally
@@ -1079,18 +1082,17 @@ use different accounting rules. Neither bounds running time.
 \clearpage
 \section{Where the time goes}\label{sec:results}
 
-Of the two-anchor profiles in Figure~\ref{fig:linux-frontier},
-only Hybrid has the extraction bound of Theorem~\ref{thm:hybrid}.
+How much proving time does the smaller encoded volume save?
 
 \input{linux_frontier.tex}
 
-Dkt4 and Dkt8 pair RS heads of rate $1/4$ and $1/8$ with Fast's
-three tails. WideRS uses three RS tables (Appendix~\ref{app:detail7}).
-In panel~(a), moving from two-anchor Blend to Hybrid saves about 13\,ms
-for under 9\,KiB more. Two-anchor WideRS saves another 2.6\,ms
-for 15\,KiB more. Hybrid is fastest below a \emph{median} of 100\,KiB
-and consumes its witness. Single-anchor Blend meets the hard limit
-and retains its witness.
+Dkt4 and Dkt8 use RS heads of rate $1/4$ and $1/8$ with Fast's
+three tails. WideRS uses three RS tables. In panel~(a), Hybrid saves
+13\,ms over two-anchor Blend for under 9\,KiB more. Two-anchor WideRS
+saves another 2.6\,ms for 15\,KiB more. Hybrid is fastest below a
+\emph{median} of 100\,KiB. Single-anchor Blend meets the hard cap
+and retains its witness. Hybrid frees it on success to save memory.
+Theorem~\ref{thm:hybrid} allows repeated openings of one commitment.
 
 \begin{table}[ht]
 \caption{Main trial in Figure~\ref{fig:linux-frontier}(a). Medians in ms, KiB
@@ -1113,20 +1115,18 @@ Field & Scheme & Commit & Open & Prove & Verify & KiB & RSS & Speedup\\
 
 \paragraph{Where the saving occurs.}
 J8 was the fastest Plonky3 WHIR~\cite{p3bench} Johnson schedule
-tested below a median of 100\,KiB. Table~\ref{tab:head} uses the
-faster backend. J8 and J4 took under a third as long to prove
-with SHA-256 as with Poseidon2 on this CPU
-(Figure~\ref{fig:linux-frontier}(b)). Hybrid saves about 68\,ms
-on opening and 3\,ms on commitment at a cost of 0.21\,ms per
-verification. Charging setup once reduces the sixfold gain to
-just over fourfold.
+we tested below a median of 100\,KiB. We use its faster backend.
+On this CPU, J8 and J4 took under a third as long with SHA-256 as
+with Poseidon2 (Figure~\ref{fig:linux-frontier}(b)). Hybrid saves
+68\,ms on opening and 3\,ms on commitment. Charging setup once
+reduces the sixfold gain to just over fourfold.
 
 \paragraph{Higher rates.}
-J2 narrows the gap to $2\times$ for roughly two-thirds more bytes.
-With a capacity conjecture, C2 sends fewer bytes and verifies faster.
-Hybrid proves about $1.9\times$ as fast, or $1.36\times$ with setup
-(Table~\ref{tab:rates}). Extension fields, transcripts, serialization
-and work accounting differ.
+J2 narrows the gap to $2\times$ for two-thirds more bytes.
+Under a capacity conjecture C2 sends fewer bytes and verifies faster.
+Hybrid proves about $1.9\times$ as fast, or $1.35\times$ and $1.37\times$
+with setup on BabyBear and KoalaBear (Table~\ref{tab:rates}).
+Extension fields, transcripts, serialization and work accounting differ.
 
 \paragraph{Controls.}
 Table count, rate and encoding vary together.
@@ -1136,14 +1136,14 @@ Appendix~\ref{app:windows} covers Goldilocks and FFT-free timings.
 
 \section{Conclusion}\label{sec:conclusion}
 
-We can choose a fresh code at each step. Exact supports tell the
-extractor where to recover the message. The early coefficient fixes
-which candidate to recover. Together they let the prover use a high
-rate where encoding dominates and spend redundancy where queries
-are expensive.
+Exact supports tell the extractor where to recover the message.
+The early coefficient fixes which candidate to recover. This lets
+the prover change codes, using a high rate where encoding dominates
+and more redundancy where queries are expensive.
 
-Hybrid cuts peak memory fivefold relative to WHIR-J8, yet verification
-takes longer. Can one fixed-rate code family improve on the pairwise
+At comparable proof sizes, Hybrid proves about six times as fast
+as WHIR-J8 after setup with one fifth of the peak memory.
+Verification costs an extra 0.21\,ms. Can one fixed-rate code family improve on the pairwise
 list bound through triple collisions, encode in $O(n)$ time and evaluate
 $\langle d_j,\chi(t)\rangle$ in sublinear time including parameter reads?
 
@@ -3616,20 +3616,46 @@ $162\,578\,044\,189$ at 30,920 agreements.
 \texttt{V17Cost.sharp} bounds the six tail events by $33/2^{163}$.
 Including timeout and distance failure, \texttt{V17Setup.rounded}
 gives a setup cost below $4.127\cdot2^{-160}$.
-\texttt{V17Register.connections} derives the test for every possible
-answer from the typed first-read records.
 
-\texttt{V17Frozen.paper} and \texttt{V17Frozen.indexed} prove
-the bound of Theorem~\ref{thm:hybrid} under explicit execution
-conditions. These include uniformity of each full setup array,
-log counts, online consistency and the source of the first-read
-records. The first theorem takes a partition for the permutation
-simulation. The second takes a matching execution and call allocation.
-Appendix~\ref{app:hybrid}, Lemmas~\ref{lem:hybrid-source}
-and~\ref{lem:hybrid-matches}, supplies the first-read table and
-the joint execution law by hand for the ideal experiment.
-See \path{audit/signatures17.txt} in the extracted supplement.
-Rust byte parsing and concrete primitives remain outside the model.
+\paragraph{From the ideal experiment to Lean.}
+The following dictionary relates Appendix~\ref{app:hybrid} to the
+hypotheses of \texttt{V17Frozen.paper} (full setup) and
+\texttt{V17Frozen.indexed} (on demand). In both signatures,
+\texttt{counts}, \texttt{f} and \texttt{origin} are explicit premises.
+The mathematical arguments that supply them are handwritten.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.327\linewidth}@{\hspace{.024\linewidth}}>{\raggedright\arraybackslash}p{.649\linewidth}@{}}
+\toprule
+Lean interface & Mathematical object and justification\\
+\midrule
+\texttt{Space}, \texttt{Blocks} & The finite tape in Appendix~\ref{app:hybrid}. Each complete setup array is uniform.\\
+\texttt{Logs}, \texttt{Online}, \texttt{Counts} & All other coins and the compression tape prefix fix the next input. Lemma~\ref{lem:raw-freeze} fixes the parse. The budget holds on each path.\\
+\texttt{Codec}, \texttt{Receipt} & A key and its answer map. A receipt certifies the first read, split, rate and sample in Lemma~\ref{lem:hybrid-source}.\\
+\texttt{Origin}, \texttt{Source} & One table serves every qualifying opening. Lookup omits the current answer.\\
+\texttt{Checks}, \texttt{Result.bad} & The batch retains failed checks. One accepted opening with failed recovery, uniqueness or evaluation suffices for failure.\\
+\texttt{PermCells.Nodes} & With full setup, each leaf of Lemma~\ref{lem:hybrid-matches} fixes the output, graph and count $P$.\\
+\texttt{OnlineLoss.Matches}, \texttt{alloc} & With indexed setup the model matches the joint law of output and count. Each path has $\ell\le P+S$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+A first-read certificate is distinct from the transmitted work receipt.
+The two head reads, five per switch and nine terminal reads give
+21 certificates for 23 local events. Each switch tests sampling and
+cancellation together. The three gates and tag 10 supply the other
+four streams. From \texttt{Source}, \texttt{V17Register.connections}
+identifies the test for every possible answer. The indexed execution
+also requires the one-step comparison in Lemma~\ref{lem:hybrid-matches}
+for every continuation in $[0,1]$. See \path{audit/signatures17.txt}
+in the extracted supplement. Rust byte parsing and concrete primitives
+remain outside the model.
+
 
 \paragraph{RS mother supplement.}
 Run \mbox{\texttt{python -B replay.py}} in \path{rs_mother/} for the rational
@@ -3670,13 +3696,13 @@ and G, the gate inputs, nonces, trial counts and wire sizes agree.
 Both CS profiles reproduce proof digests.
 
 \paragraph{Uncertainty.}
-For 20 paired ratios the endpoints are order statistics 6 and 15.
-For 24 pairs they are 7 and 18. Under independent continuous sampling
-with a common median, coverage for lower index $j$ is
+For 20, 24 and 28 paired ratios, we use order statistics
+$(6,15)$, $(7,18)$ and $(9,20)$, respectively. Under independent
+continuous sampling with a common median, coverage for lower rank $j$ is
 \[
  1-2^{1-n}\sum_{i=0}^{j-1}\binom{n}{i},
 \]
-giving 95.86 and 97.73 percent respectively. The intervals are
+giving 95.86, 97.73 and 96.43 percent, respectively. The intervals are
 descriptive for these scheduled measurements. They do not account
 for clock drift or simultaneous comparisons.
 
@@ -4155,7 +4181,7 @@ takes about $1.5$ times as long. These data favor the RS head when
 verification or communication matters. The three-table RS controls
 are timing baselines outside Theorem~\ref{thm:work}.
 
-\clearpage
+\par
 \section{Parameters and experimental details}\label{app:ledger}
 
 This appendix specifies the layouts of Section~\ref{sec:protocol},
@@ -4672,12 +4698,32 @@ J8 starts at rate $1/8$ and uses Johnson accounting. Both drivers
 use SHA-256, with distinct leaf and node framing. Hybrid uses the
 two-anchor layout and a permutation transcript. Plonky3 uses a byte
 challenger. The base-field point is common to both. Internal
-extension degrees are six and eight respectively. The WHIR driver
-checks an aggregate algebraic estimate of at least 128 bits.
-Theorem~\ref{thm:hybrid} counts work in a separate ideal experiment.
-The comparison therefore includes differences in protocol,
-implementation and work accounting. Appendix~\ref{app:duel}
-gives the WHIR schedules and timer boundaries.
+extension degrees are six and eight respectively. In both Linux trials each WHIR
+term targets 130 bits. The work ceiling and the largest scheduled
+round difficulty are 18 and 17 bits for J16, and 11 and 11 for J8,
+J4, J2 and C2. The J schedules use Johnson and C2 assumes capacity.
+The driver requires at least 128 aggregate algebraic bits, excluding
+hash and transcript security.
+
+For Hybrid, the sampling terms $-\log_2 e_i$ contribute
+$117.05,116.05,117.77$ bits in table order. The gates add
+$\log_2(H/g_i)=11.16,12.15,10.42$ bits, respectively.
+These numbers describe $e_i g_i/H$ alone. Theorem~\ref{thm:hybrid}
+also accounts for the other local events, setup and simulation.
+The timing comparison does not establish equivalent end-to-end
+security. Appendix~\ref{app:duel} gives the timer boundaries.
+
+\paragraph{Verification work.}
+The field equations retain all 108, 41 and 32 draws, including
+repetitions. Each tree hashes a shared node only once. The occupied
+nodes in Appendix~\ref{app:detail6} give at most 1,818 internal
+compressions. With up to 651 leaf blocks, 47 level initializations and
+six wrapper blocks, authentication costs at most 2,522 SHA-256
+compressions. The three work receipts add six separately.
+An RS head row factors over 14 binary coordinates. The two tails
+combine 19 and 15 mother rows using shared products. Recovering the
+omitted symbol needs one length-256 inner product per distinct
+terminal leaf, at most 8,192 products of an $E$-value by an $F$-coefficient.
 
 \paragraph{Where the time goes.}
 Hybrid proves faster than J8 in every pair on both fields

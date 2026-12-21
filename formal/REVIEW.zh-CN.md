@@ -1,12 +1,12 @@
 # 怎样核对 Lean 中的定理 5.2
 
-[English](REVIEW.md) · [论文定理 5.2](../manuscript/Column_Switch_Revised.tex#L838-L852) · [附录 D.3](../hybrid/Column_Switch_Appendix_D3.pdf) · [编译说明](README.md#reproduction)
+[English](REVIEW.md) · [论文定理 5.2](../paper/tex/Column_Switch_Revised.tex#L839-L853) · [附录 D.3](../paper/Column_Switch_Hybrid_Rev3_D3.pdf) · [附录 H.1 接口表](../paper/tex/Column_Switch_Revised.tex#L3620-L3657) · [编译说明](README.md#reproduction)
 
 **同一个承诺在两个不同的点上开封，验证都通过，提取器一定会返回同一张矩阵吗？** 只要没有发生定理中的失败事件，答案就是肯定的。核对时先找 `correct` 的唯一性条件，再看两次开封是否共用同一个见证集合。
 
 ## 1. 定理对哪些执行成立？
 
-在访问预言机前固定 Hybrid 配置、所用的域（BabyBear 或 KoalaBear）及 [公共种子](../manuscript/hybrid.tex#L10-L16)。在经典实验中，认证和工作量检查共用一个理想压缩函数，另有一个独立的理想置换，允许正向和逆向查询。[工作量上限](../manuscript/Column_Switch_Revised.tex#L816-L822) 对每条执行路径分别生效，验证也要计费。
+在访问预言机前固定 Hybrid 配置、所用的域（BabyBear 或 KoalaBear）及 [公共种子](../paper/tex/hybrid.tex#L10-L16)。在经典实验中，认证和工作量检查共用一个理想压缩函数，另有一个独立的理想置换，允许正向和逆向查询。[工作量上限](../paper/tex/Column_Switch_Revised.tex#L817-L823) 对每条执行路径分别生效，验证也要计费。
 
 对每个整数 $1 \le t \le 2^{128}$，只要类型化执行满足第 3 节的前提，Lean 就给出以下严格上界。
 
@@ -25,7 +25,7 @@ $$
 
 ## 2. 什么算提取失败？
 
-把 [论文中的失败事件](../manuscript/Column_Switch_Revised.tex#L798-L814) 与 [`Result.bad`](v17/DualDocket.lean#L70-L74) 对照。展开一层后，[整个批次只用一个存在量词](v17/DualDocket.lean#L50-L53)。
+把 [论文中的失败事件](../paper/tex/Column_Switch_Revised.tex#L799-L815) 与 [`Result.bad`](v17/DualDocket.lean#L70-L74) 对照。展开一层后，[整个批次只用一个存在量词](v17/DualDocket.lean#L50-L53)。
 
 ```lean
 def Batch.bad := ∃ e ∈ b.entries, Checks e.item ∧ ¬ e.item.success
@@ -64,7 +64,7 @@ def Batch.bad := ∃ e ∈ b.entries, Checks e.item ∧ ¬ e.item.success
 
 **按需生成。** 每次 [新增置换条目](v17/OnlineLoss.lean#L20-L33) 时，对任意取值在 $[0,1]$ 内的有理数值测试，实际期望高于模型期望的部分不得超过该步的置换预算增量。[`Matches`](v17/OnlineLoss.lean#L53-L54) 要求模型的输出与新增条目数的联合分布等于均匀随机带下的联合分布。[`alloc`](v17/V17Frozen.lean#L51-L56) 则要求每条随机带上的条目数至多为公开计数加 [122,881](v17/HybridBudget.lean#L12)。执行树允许至多 $t+122881$ 次新增操作，最终概率界仍使用 $t$。
 
-**手写证明与机检的分工。** 附录 D.3 手写构造 [日志和随机带](../manuscript/hybrid.tex#L319-L354)，论证 [`Source`](../manuscript/hybrid.tex#L372-L451)，说明 [通过验证的开封如何对应到失败事件](../manuscript/hybrid.tex#L453-L476)，并证明 [联合执行分布](../manuscript/hybrid.tex#L478-L548)。Lean 已证明 [尾码列表界](v17/V17Cost.lean#L49-L53)，并在 [两条主定理中使用](v17/V17Final.lean#L37-L56)。Rust 字节解析、编译后的程序及具体哈希实现仍在机检范围之外。
+**手写证明与机检的分工。** 附录 D.3 手写构造 [日志和随机带](../paper/tex/hybrid.tex#L304-L367)，论证 [`Source`](../paper/tex/hybrid.tex#L369-L441)，说明 [通过验证的开封如何对应到失败事件](../paper/tex/hybrid.tex#L443-L462)，并证明 [联合执行分布](../paper/tex/hybrid.tex#L464-L536)。Lean 已证明 [尾码列表界](v17/V17Cost.lean#L49-L53)，并在 [两条主定理中使用](v17/V17Final.lean#L37-L56)。Rust 字节解析、编译后的程序及具体哈希实现仍在机检范围之外。
 
 ## 如何复核机检记录
 

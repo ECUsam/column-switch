@@ -1,5 +1,5 @@
-/target/
-/trial/
+target/
+trial/
 __pycache__/
 *.py[cod]
 *.aux
@@ -12,3 +12,7 @@ __pycache__/
 *.exe
 .env
 .DS_Store
+/.lake/
+/paper/tex/Column_Switch_*.pdf
+*.synctex
+*.toc

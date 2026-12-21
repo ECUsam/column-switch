@@ -1,34 +1,26 @@
-# Column Switch · Hybrid Rev2
+# Hybrid on BabyBear and KoalaBear
 
-This directory holds the paper, the [dual-anchor Rust implementation](wide/) and the archived releases. The [repository overview](../README.md) introduces the construction and its comparison with Plonky3 WHIR.
+[Protocol](wide/src/protocol.rs) · [Prover and verifier](wide/src/engine.rs) · [Framing test](wide/tests/hybrid_framing.rs) · [Paper](../paper/) · [Benchmarks](../benchmarks/)
 
-## Paper and reproduction
+The [Rust crate](wide/) implements the packed, three-table Hybrid profile from Theorem 5.2. It uses two anchors, a Reed–Solomon head of rate 1/4 and two mixed tails. The same driver also runs timing controls. Pass `hybrid` explicitly to select the profile in the paper.
 
-[Main paper](Column_Switch_Hybrid_Rev2_Main.pdf) · [Full paper](Column_Switch_Hybrid_Rev2.pdf) · [Appendices](Column_Switch_Appendices.pdf) · [Appendix D.3](Column_Switch_Appendix_D3.pdf)
+## Test both fields
 
-[LaTeX sources and build instructions](../manuscript/) · [Replay Table 4](../benchmarks/) · [Lean theorem guide](../formal/)
+Run from the repository root with stable Rust. The default field is KoalaBear. The `baby` feature selects BabyBear.
 
-[Rev2 v8](Column_Switch_Hybrid_Rev2.zip) contains the LaTeX sources, algorithm implementations, recorded measurements, proof evidence and numerical checks. Extract it to an empty directory and run `python -B verify_release.py` there with Python 3.12. The script checks archived evidence and replays calculations. Compiling Lean and testing Rust are separate steps.
+```sh
+cargo test --release --locked --manifest-path hybrid/wide/Cargo.toml --tests
+cargo test --release --locked --manifest-path hybrid/wide/Cargo.toml --tests --features baby
+```
 
-## Rust
+## Run one example
 
-From this directory, run both fields with the locked dependencies.
+The arguments select the profile, workload seed, number of verification repetitions and input distribution.
 
-    cargo test --release --locked --manifest-path wide/Cargo.toml --tests
-    cargo test --release --locked --manifest-path wide/Cargo.toml --tests --features baby
+```sh
+cargo run --release --locked --manifest-path hybrid/wide/Cargo.toml -- hybrid 51400 21 random
+```
 
-The default is KoalaBear. The baby feature selects BabyBear. The source under wide matches rs_mother/wide in v8 after LF normalization. [Rust workspace](Column_Switch_Rust_Worktree.zip) preserves the development checkout including Indexed, tests and experiments, without Git metadata or build outputs.
+Add `--features baby` before the argument separator to run BabyBear. The measured prover releases its witness after a successful opening. The theorem allows repeated openings of the same commitment. For the paper's eight-worker setup and paired inputs, see the [Linux data guide](../benchmarks/).
 
-## Benchmark data and formal evidence
-
-- [Linux trials](Tokyo.zip) and [Figure 6 data](linux_frontier.csv) accompany the [two-field plot](Column_Switch_Linux_Pareto.png). The main and supplementary trials have separate baselines.
-- [Lean V17](CST2_Lean_V17.zip) is frozen. See the [scope notes](CST2_Lean_V17.md) and Table 3. Lemmas D.3 and D.4 give handwritten arguments for the ideal execution laws.
-
-## Review history
-
-Both reviews used the [v6 archive](Column_Switch_Hybrid_Rev2_v6.zip). Keep it separate from v8. When replaying the reviews, use the original filename Column_Switch_Hybrid_Rev2.zip in a separate directory.
-
-- [Security review](Column_Switch_Security_Review.pdf) and [checks](Column_Switch_Security_Review.zip)
-- [Second proof review](Column_Switch_Proof_Review_II.pdf) and [checks](Column_Switch_Proof_Review_II.zip)
-
-Run `sha256sum -c SHA256SUMS` here to check the 42 released files against the [manifest](SHA256SUMS).
+The [tests](wide/tests/) check arithmetic, openings and an honest transcript. The [execution argument](../paper/Column_Switch_Hybrid_Rev3_D3.pdf) and [Lean proofs](../formal/) state the assumptions behind extraction. The development snapshot is in the [archive](../archive/rev2/).

@@ -1,6 +1,6 @@
 # Numerical certificates
 
-Run from the repository root with Python 3.10 or later and assertions enabled.
+Run from `archive/goldilocks` with Python 3.10 or later and assertions enabled.
 The checker uses only the standard library and does not read a benchmark log.
 
 ```sh
