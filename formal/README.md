@@ -1,6 +1,15 @@
 # Hybrid in Lean 4
 
-Start with [V17Frozen.paper](v17/V17Frozen.lean#L38) for full setup or [V17Frozen.indexed](v17/V17Frozen.lean#L51) for on-demand setup. Both bound the same [extraction failure event](v17/DualDocket.lean#L70) for the typed Hybrid experiment on BabyBear and KoalaBear.
+**[Review Theorem 5.2](REVIEW.md) · [中文审阅指南](REVIEW.zh-CN.md)**
+
+Start with the [shared hypotheses](v17/V17Frozen.lean#L22-L36). Both theorems bound the chance that some accepted opening fails to yield the unique witness with the claimed evaluation. They differ in how the extractor obtains the public setup.
+
+| Setup | Lean proof | Complete statement |
+|---|---|---|
+| Fully charged | [`V17Frozen.paper`](v17/V17Frozen.lean#L38-L47) | [All arguments](v17/audit/signatures17.txt#L1416-L1433) |
+| On demand | [`V17Frozen.indexed`](v17/V17Frozen.lean#L51-L59) | [All arguments](v17/audit/signatures17.txt#L1434-L1449) |
+
+For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks`](v17/DualPacket.lean#L61-L70) and [`correct`](v17/ReverseChain.lean#L45-L47). For the execution assumptions, compare [`Source`](v17/V17Register.lean#L195-L204), [`Nodes`](v17/PermCells.lean#L49-L77) and [`Matches`](v17/OnlineLoss.lean#L53-L54) with the handwritten arguments in [Appendix D.3](../hybrid/Column_Switch_Appendix_D3.pdf).
 
 ## Reading the proof
 
@@ -11,11 +20,13 @@ Start with [V17Frozen.paper](v17/V17Frozen.lean#L38) for full setup or [V17Froze
 | Code certificates | [ArkLib head bound](v17/DualHeadArk.lean#L10), [tail list cost](v17/V17Cost.lean#L49) and [setup bound](v17/V17Setup.lean#L32) |
 | Theorem 5.2 | [First-read correspondence](v17/V17Register.lean#L201) and [composition](v17/V17Final.lean#L37) |
 
-The [theorem signatures](v17/audit/signatures17.txt) expose the execution hypotheses. Both entry points require [Source](v17/V17Register.lean#L195), log counts and online consistency. Full setup requires a permutation simulation law. Indexed setup requires [Matches](v17/OnlineLoss.lean#L53) for the joint output and query count, plus a bound on each execution path. [Appendix D.3](../hybrid/Column_Switch_Appendix_D3.pdf) gives the handwritten arguments for Source and Matches. Verification of Rust parsing, compiled binaries and concrete hash implementations remains outside this model.
+[All 3,285 results](v17/theorems.tsv) · [V17 freeze record](v17/FREEZE.json) · [中文冻结说明](v17/CST2_Lean_Roadmap.md)
 
 ## Reproduction
 
-The [complete V17 tree](v17/) preserves every file in the [frozen archive](../hybrid/CST2_Lean_V17.zip), including its original line endings and build logs. From the repository root, check the stored evidence and inspect the dependency plan with Python 3.11 or later.
+The [V17 tree](v17/) preserves all files in the [archive](../hybrid/CST2_Lean_V17.zip), including the original line endings and logs.
+
+**Check the saved evidence.** Run from the repository root with Python 3.11 or later. The first command checks file digests, indexed declarations and recorded reports. The second lists dependencies. Both run without Lean.
 
 ```sh
 cd formal/v17
@@ -23,10 +34,19 @@ python -B evidence17.py
 python -B verify.py --plan --part v17
 ```
 
-For a fresh build, stay in `formal/v17`, put Lean 4.36.0 and Git on PATH and replace `PKGS` with the prebuilt package directory matching [versions.json](v17/versions.json).
+**Recheck the proofs.** Stay in `formal/v17`. Put Lean 4.36.0 and Git on PATH. Replace `PKGS` with the parent directory of the prebuilt Lake packages pinned in [versions.json](v17/versions.json). For example, `PKGS/mathlib` must be the pinned mathlib checkout.
 
 ```sh
 python -B verify.py --packages PKGS --part v17 --jobs 3 --threads 1
 ```
 
-The [freeze record](v17/FREEZE.json) counts 722 project modules and [3,285 indexed results](v17/theorems.tsv). It distinguishes the 76-module fresh core build from the 59 modules recompiled against earlier interfaces. See the [ArkLib notice](v17/ARKLIB_NOTICE.md) for attribution and the scope of the bundled [license](v17/LICENSE).
+| Value of `--part` | Project modules | ArkLib modules | Scope |
+|---|---:|---:|---|
+| `v17` | 403 | 146 | The 59 V17 modules, including both entry points, and their dependencies |
+| `all` | 722 | 146 | Entire project |
+
+The [verifier](v17/verify.py#L153-L214) compiles in a temporary directory and prints axiom reports. It leaves the archived signatures unchanged. The [original build record](v17/README.md#L49-L53) distinguishes a fresh 76-module core build from 59 modules rechecked against earlier interfaces.
+
+## Scope and attribution
+
+The proof covers the typed experiment. Rust parsing, compiled binaries and concrete hash implementations remain outside its scope. See the [ArkLib notice](v17/ARKLIB_NOTICE.md) for the scope of the bundled [license](v17/LICENSE).

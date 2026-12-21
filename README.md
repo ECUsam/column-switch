@@ -14,7 +14,7 @@ Column Switch lets successive tables use different linear codes. Our three-table
 
 **When is a candidate fixed?** The prover sends the cubic coefficient of a quartic before the verifier samples columns. Sampling changes the equation but leaves that coefficient intact. Theorem 4.4 proves that degree four is minimal for a separating invariant linear readout in the affine-fold model of §4.2.
 
-**Theorem 5.2** gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751\,t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
+[**Theorem 5.2**](formal/REVIEW.md) gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751\,t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
 
 ## Hybrid and Plonky3 WHIR
 
@@ -53,7 +53,9 @@ The offline replay checks saved measurements, numerical certificates and stored 
 
 ## Proof coverage
 
-The frozen Lean 4 development contains 3,285 named results across 722 modules. Table 3 separates the checked results from their execution assumptions. [Appendix D.3](hybrid/Column_Switch_Appendix_D3.pdf) gives the handwritten arguments for `Source` and `Matches`. The [Rust replay test](hybrid/wide/tests/hybrid_framing.rs) checks the bytes of an honest proof. The Rust parser and concrete hash functions remain outside the formal guarantee.
+[Review Theorem 5.2 in Lean](formal/REVIEW.md) · [中文审阅指南](formal/REVIEW.zh-CN.md) · [Browse the frozen sources](formal/v17/)
+
+The guide traces acceptance, uniqueness and evaluation through the frozen development of 722 modules and 3,285 named results. Table 3 separates the checked results from their execution assumptions. [Appendix D.3](hybrid/Column_Switch_Appendix_D3.pdf) gives the handwritten arguments for `Source` and `Matches`. The [Rust replay test](hybrid/wide/tests/hybrid_framing.rs) checks the bytes of an honest proof. The Rust parser and concrete hash functions remain outside the formal guarantee.
 
 ## Earlier implementation
 
