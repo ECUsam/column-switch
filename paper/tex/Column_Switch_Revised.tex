@@ -973,7 +973,7 @@ indexes 3,285 named results across 722 modules.}\label{tab:proofmap}
 \toprule
 Step & Required property & Independent check\\
 \midrule
-Projection & Same agreement support & Lean 4, exact lift for general $J$\\
+Projection & Exact support, general $J$ & Lean 4 with $L<q$\\
 Anchors & Uniform over claims & Lean 4, one and two anchors\\
 Switch & Invariant early coefficient & Lean 4, identities and minimality\\
 Reverse folds & One parent on all of $S$ & Lean 4, three folds and five charges\\
@@ -1518,12 +1518,12 @@ $0.430185$ to $0.219531$ (rounded up). This change affects neither
 the queries nor the charges below.
 
 \begin{table}[htb]
-\caption{Upper bounds on $U$ by tail dimension, rounded up to six
-significant digits. Each cell takes the maximum over the indicated
-profiles. The four-table rows cover p79 and Indexed over Goldilocks
-and Fast, Block, Pure, Parity and Exact over the two Bear fields.
+\caption{Maximum $U$ by family and tail dimension, rounded up to
+six significant digits. Four-table profiles are p79 and Indexed on
+Goldilocks and Fast, Block, Pure, Parity and Exact
+on both Bear fields.
 ShortRS and WideRS are timing controls.}\label{tab:prefix}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{0.96}
 \setlength{\tabcolsep}{4pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrr@{}}
@@ -1537,8 +1537,8 @@ Profile family & $k$ & Goldilocks & BabyBear & KoalaBear\\
 \end{table}
 
 \role{A sufficient integer check.}
-There are 52 field, profile and tail combinations, with 37 distinct
-numerical inputs. For fold $i$, multiply each term of $p_i$ by
+Excluding Hybrid, 52 field, profile and tail combinations give
+37 distinct inputs. For fold $i$, multiply each term of $p_i$ by
 $P_i=2^{129(i+1)}$. Clearing denominators, the Lean kernel checks
 that each admissible $(j,d)$ term for $j<J$ is at most $1/8192$
 after scaling, and that each scaled endpoint is at most $13/8$.
@@ -1550,8 +1550,8 @@ Now $J\le38$, so
  P_i\prod_{\ell=1}^{i+1}\delta_\ell\in\{22,99/8,891/128\}.
 \]
 The latter quantities are at least six. Each contribution to $U$
-is therefore at most $5/16$, giving $U\le15/16<1$ independently
-of the displayed decimals.
+is at most $5/16$, giving $U\le15/16<1$. Lean checks the four
+Hybrid cases separately (Appendix~\ref{app:hybrid}).
 
 \par\penalty-450\relax
 \role{First crossing.}
@@ -3537,11 +3537,11 @@ expressions and transcript order with four Rust paths. This is an
 algebraic identity check. \path{audit/anchor_audit.py} checks both
 field towers and the head charges for eight packed instances.
 \item[Appendix A.]
-From the archive root, \path{audit/appendix_a.py} checks
-Table~\ref{tab:prefix} against the archived \path{direction.csv} and the
-parameter list in \path{CertCheck.lean}, both under
-\path{history/pre-mother/lean/}. The CSV compares both
-rank tests and both direction estimates for all 52 cases.
+The script \path{audit/appendix_a.py} generates Table~\ref{tab:prefix}.
+For the 52 non-Hybrid cases it checks \path{direction.csv} and
+\path{CertCheck.lean} under \path{history/pre-mother/lean/}.
+For Hybrid it compares the general formula with the four exact
+fractions from \path{rs_mother/checks/hybrid_security.py}.
 The scripts under \path{aligned/} retain their original bounds.
 \item[Appendices C--E.]
 \path{gold/check.py} and \path{gold/heads.py} cover p79.
@@ -3586,36 +3586,36 @@ replacing \texttt{PKGS} by the parent of the prebuilt checkouts.
 python -B evidence17.py\\
 python -B verify.py -{}-packages PKGS -{}-part v17
 \end{quote}
-The recorded axiom sets are subsets of
+The \texttt{v17} selection covers 403 CST2 modules (1,838 results) and 146 ArkLib modules. The recorded proofs use only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The archive retains the earlier 537 modules and 2,513 named results
 in \path{lean/} for historical replay.
 
+For Theorem~\ref{lem:weighted}, \texttt{Projection.weighted} and
+\texttt{Projection.extension} assume $L<q$. All heads satisfy this condition, with $q=p^2$ for Hybrid.
+\texttt{Projection.list\_rank} uses this with the list bound to obtain
+full rank on any $T$ rows. The paper uses $Z<T$ directly.\par
 Within \texttt{CST2}, the two cases of Lemma~\ref{lem:one-anchor}
 correspond to \texttt{Head.lemma42} and, for the Hybrid head,
-\texttt{MotherTable.two\_anchors}. The projection bound for
-general $J$ is \texttt{Head.corollary43}. Eight packed parameter
-sets are checked by \texttt{Head.certified\_head}.
-Theorem~\ref{thm:degree} is \texttt{Early.theorem44}.
-In Appendix~\ref{sec:fold-proof},
-\texttt{TwoRanks.sharpened} and \texttt{Direction.sharp} give
-the rank and direction estimates. \texttt{FoldRecovery.recover}
-lifts on the exact support, including the first cubic coefficient.
+\texttt{MotherTable.two\_anchors}. The projection bound for general $J$ is \texttt{Head.corollary43}.
+Eight packed parameter sets are checked by \texttt{Head.certified\_head}. Theorem~\ref{thm:degree} is \texttt{Early.theorem44}.
+In Appendix~\ref{sec:fold-proof} the rank and direction bounds are
+\texttt{TwoRanks.sharpened} and \texttt{Direction.sharp}.
 
-\texttt{VerifiedAppendix.appendixA} combines the three entry
-estimates, prefix argument and five charges in one finite switch.
-It uses \texttt{CertSound.initial} for the listed tuples.
-The 444 exact comparisons of Lean evaluations with Python fractions
-are independent of this kernel proof. Inputs include joint injectivity,
-masked pair lists, split coordinates, affine updates, a frozen list
-of size at most $L$ and the old-query data.
+\texttt{FoldRecovery.recover} lifts the exact support and first cubic
+coefficient. \texttt{VerifiedAppendix.appendixA} combines the three
+entry bounds, prefix argument and five charges using
+\texttt{CertSound.initial}. Its inputs include joint injectivity, masked
+pair lists, split coordinates, affine updates, a frozen list of size at
+most $L$ and old queries. The 444 exact comparisons with Python are separate checks.
 
 \paragraph{Hybrid.}
-\texttt{DualHeadArk.limit} gives a list of size at most
-$162\,578\,044\,189$ at 30,920 agreements.
-\texttt{V17Cost.sharp} bounds the six tail events by $33/2^{163}$.
-Including timeout and distance failure, \texttt{V17Setup.rounded}
-gives a setup cost below $4.127\cdot2^{-160}$.
+At 30,920 agreements \texttt{DualHeadArk.limit} gives $L\le162\,578\,044\,189$.
+\texttt{V17Cost.sharp} bounds the six tail events by $33/2^{163}$,
+and \texttt{V17Setup.rounded} bounds setup by $4.127\cdot2^{-160}$.
+\texttt{HybridLocalSwitch.both} proves $U<1$ for each switch in both fields.
+\texttt{HybridLocal.main\_alpha} proves $K_*\alpha\le0.874$ for Hybrid.
+\texttt{HybridCharge.joint} uses only $K_*\alpha\le1$ from \texttt{HybridLocal.bounds}.
 
 \paragraph{From the ideal experiment to Lean.}
 The following dictionary relates Appendix~\ref{app:hybrid} to the

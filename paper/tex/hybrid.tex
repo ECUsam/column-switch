@@ -263,11 +263,11 @@ the same matrix for every accepted opening. Unpacking gives the
 claimed raw evaluation. This reasoning allows repeated adversarial
 openings even though the honest Rust prover consumes its witness.
 
-For the two applications of~\eqref{eq:switch-charges}, the old
-lengths are $16384,2048$ and all thresholds in the exceptional-point
-count have scale $1/128$. With $R=34$ in that count, the initial
-potentials satisfy $U<2^{-91},2^{-170}$ respectively. At each
-switch take the sum of the charges sharing a key. Put
+In~\eqref{eq:switch-charges} the old lengths are $16384,2048$, the
+threshold scale is $1/128$ and $R=34$. Exact arithmetic in
+\path{hybrid_security.py} gives $U<2^{-91}$ and $U<2^{-170}$,
+respectively (Table~\ref{tab:prefix}). Lean proves $U<1$ for each.
+At each switch sum the charges sharing a key. Put
 \[
  \eta_i^*=e_i+\mathbf1_{i<2}(28/Q+\delta_2),\qquad
  \xi=\max_i\eta_i^*,\qquad

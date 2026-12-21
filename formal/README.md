@@ -24,6 +24,12 @@ For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks
 
 [All 3,285 results](v17/theorems.tsv) · [V17 freeze record](v17/FREEZE.json) · [中文冻结说明](v17/CST2_Lean_Roadmap.md)
 
+### How the numerical bounds enter the proof
+
+- **Theorem 4.1.** [Weighted counting](v17/Projection.lean#L318) and [extension](v17/Projection.lean#L352) assume $L<q$. This lets [`list_rank`](v17/Projection.lean#L198) derive full rank on any $T$ rows from the list bound alone. The paper obtains the same rank condition directly from $Z<T$. Every instantiated head meets the extra Lean hypothesis. For Hybrid, $q=p^2$.
+- **Table 5 and Appendix D.3.** [`HybridLocalSwitch.both`](v17/HybridLocalSwitch.lean#L34) gives $U<1$ for both switches over both fields. The four Hybrid entries are separate from the 52 earlier cases. In the [reproduction archive](../paper/Column_Switch_Hybrid_Rev3.zip), `audit/appendix_a.py` checks the four fractions against `rs_mother/checks/hybrid_security.py` before rounding up for display. The exact fractions give $U<2^{-91}$ and $U<2^{-170}$ in switch order.
+- **Hybrid gate cost.** [`HybridLocal.main_alpha`](v17/HybridLocal.lean#L114-L116) proves $K_*\alpha\le 874/1000$ for both Bear primes. The rational script checks the same bound. [`HybridCharge.joint`](v17/HybridCharge.lean#L36-L40) uses the weaker $K_*\alpha\le 1$ from [`HybridLocal.bounds`](v17/HybridLocal.lean#L126-L130), which applies across profiles.
+
 ## Reproduction
 
 The [V17 tree](v17/) preserves all files in the [archive](evidence/CST2_Lean_V17.zip), including the original line endings and logs.
@@ -42,12 +48,22 @@ python -B verify.py --plan --part v17
 python -B verify.py --packages PKGS --part v17 --jobs 3 --threads 1
 ```
 
-| Value of `--part` | Project modules | ArkLib modules | Scope |
-|---|---:|---:|---|
-| `v17` | 403 | 146 | The 59 V17 modules, including both entry points, and their dependencies |
-| `all` | 722 | 146 | Entire project |
+| Value of `--part` | CST2 modules | CST2 results | ArkLib modules | Scope |
+|---|---:|---:|---:|---|
+| `v17` | 403 | 1,838 | 146 | Both Theorem 5.2 entry points and their dependencies |
+| `all` | 722 | 3,285 | 146 | Entire project |
 
 The [verifier](v17/verify.py#L153-L214) compiles in a temporary directory and prints axiom reports. It leaves the archived signatures unchanged. The [original build record](v17/README.md#L49-L53) distinguishes a fresh 76-module core build from 59 modules rechecked against earlier interfaces.
+
+### Reported clean rebuild
+
+A reviewer reported a clean `--part v17` build on a separate machine using the pinned prebuilt package interfaces. Starting with an empty build directory, the run compiled all 403 CST2 modules and 146 bundled ArkLib modules needed by [both entry points](v17/V17Frozen.lean). It took about 41 minutes and exited with status 0.
+
+```text
+PASS 403 modules, 1838 theorems
+```
+
+The count on this line covers CST2 only. For each entry point the reviewer reported exactly `propext`, `Classical.choice` and `Quot.sound`. The additional 319 CST2 modules selected by `--part all` were outside this run. The reviewer’s raw log is not included here. The archived logs document the original build.
 
 ## Scope and attribution
 
