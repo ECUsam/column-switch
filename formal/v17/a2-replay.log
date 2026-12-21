@@ -1,0 +1,127 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part direction
+Strict verification with 2 jobs of 1 threads each
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+
+Filtration.lean 0a0cdaf04618c9617c26841f8aaa803ada37260ce26175a67830868cfe79a526
+'CST2.Filtration.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_ind_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Filtration 13
+
+Seed.lean ec0399565f68669a1d2021dea9e430a263bafd81414bfce0f1b1d2f46fcf5192
+'CST2.Seed.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Seed.sliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Seed.list_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Seed.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Seed 4
+
+ProductAverage.lean fb58da21cf831cc1aa23d874f4f64118191f0bf89ce35f8053a694e278559005
+'CST2.ProductAverage.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ProductAverage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ProductAverage.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductAverage 3
+
+Eliminate.lean dc9b5e697501a176ea2c00ee6df98a6f0ddf4359440d0d92573f9ffa426f9c22
+'CST2.Eliminate.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Eliminate.onto_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Eliminate.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Eliminate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Eliminate 4
+
+DirectionWeights.lean fe937e8ef7e26bbf261777d5b6ca17bc63a444bdadc98375d98af0a953ac5f7e
+'CST2.DirectionWeights.factor_pos' depends on axioms: [propext, Quot.sound]
+'CST2.DirectionWeights.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionWeights.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionWeights.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionWeights.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionWeights.leader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionWeights.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectionWeights 7
+
+DirectionPivots.lean 6432c59c97857c114dbcb3619f1dc90d15494b8df9060338f839a02f36cf7b7d
+'CST2.DirectionPivots.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionPivots.ordered_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionPivots.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectionPivots 3
+
+DirectionSpan.lean b7047c75b987be4b33f8250dde4770b0ddb435c3dfb3173e7b18f410c84fe0a8
+'CST2.DirectionSpan.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSpan.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSpan.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectionSpan 3
+
+DirectionRows.lean 8a9da9111d171cfcc2f7b295aed1f1d63f2c9b09dd3a6c7b5ac72aa64f12bb6d
+'CST2.DirectionRows.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionRows.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionRows.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionRows.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectionRows 4
+
+DirectionBox.lean ad15cf605a4dc499073b3abd882d01e9e65c16f6d30af677ac1efd5eb5878697
+'CST2.DirectionBox.wt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionBox.wt_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionBox.mon_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionBox.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionBox.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionBox.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectionBox 6
+
+DirectionSlices.lean 4478de6a5878f1832e1092ab3e8bc0885ed81953339133015458f8c0df39ec3c
+'CST2.DirectionSlices.append_eq' depends on axioms: [propext, Quot.sound]
+'CST2.DirectionSlices.H_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSlices.restrict_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSlices.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSlices.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSlices.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSlices.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.DirectionSlices.sharp_to_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectionSlices 8
+
+OldSample.lean b9fe9b7425307d16006b4d71a05d2bbef550cac53a0fd3df9db563cd41775d8a
+'CST2.OldSample.exact_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OldSample.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OldSample.with_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OldSample 3
+
+Direction.lean e02c257fbe60ae5a042045757dda98f0014a9977bdd429c0fb3384a8b297132e
+'CST2.Direction.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Direction.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Direction.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Direction.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Direction.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Direction.lemmaA2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Direction 6
+
+Batch28.lean 832f52a7a0ef22ab5bf6658ea637c1043b90522d3c6bae054ab672eee0902b02
+'CST2.Batch28.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Batch28.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Batch28.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Batch28.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Batch28 4
+
+CubicLock.lean 73ee169ce9f9d9673908c1802ef1f3dcdf0d7fa56a4e76d47021d5d7249ac3ff
+'CST2.CubicLock.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CubicLock.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CubicLock.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CubicLock.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CubicLock 4
+PASS 14 modules, 72 theorems

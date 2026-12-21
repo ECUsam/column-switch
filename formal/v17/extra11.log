@@ -1,0 +1,89 @@
+Revision 11 rebuild from the 475 compiled revision 10 dependencies, first 22 revision 11 modules and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part writes
+Strict verification with 2 jobs of 1 threads each
+
+IssueDegrees.lean 3b7679b8caebf0aa51aad21f8f8e5a2c0028e37ac808ca4133ea7a12da1976e4
+'CST2.IssueDegrees.suffix_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueDegrees.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueDegrees 2
+
+IssueLive.lean 5911f972f88bec569afa6def0680bb92b8daef2947ad1a07e7ab175c067356e1
+'CST2.IssueLive.permit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.frame_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.work_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.fetch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.proceed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.iff_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLive.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueLive 11
+
+IssueRoute.lean cfe1bf3b1e2a64c6238ccc19e7bb34c6d40c1a4ea3f1beead21dc2572bf90523
+'CST2.IssueRoute.task_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRoute.shade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRoute.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRoute.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueRoute 4
+
+IssueLiveWitness.lean 3b399b0bbd41c50941e38422b3d0441c43067222f85a956d7a01d0fa0fb2c445
+'CST2.IssueLiveWitness.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueLiveWitness.exists_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueLiveWitness 2
+
+IssueBank.lean 2607b528042dab7ce7bedb7302bed4a5645196f8edfdefdd03b5cf10610215fe
+'CST2.IssueBank.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueBank.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueBank.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueBank 3
+
+IssueRates.lean 441eb589abf107d3d56e2c08aa62d2b9de6ae037e751b374034c81d3b7b5e005
+'CST2.IssueRates.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRates.tabulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRates.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRates.turn_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueRates.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueRates 5
+
+IssueShade.lean ab9fed23ed17a9271fac4a7d1a76373cd1517ac0849e592ad1e529cb5e8295b0
+'CST2.IssueShade.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueShade.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueShade.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueShade 3
+
+IssueAuto.lean bead548145245ece23a142a9c5c5fa4a4e618965479104280a8acfaf8aa4a58b
+'CST2.IssueAuto.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueAuto.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueAuto.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueAuto 3
+
+IssueSchedule.lean 757b660c2eec160808da27266a097f0a2bccccb11eb7d657bdae4f7d5503dd05
+'CST2.IssueSchedule.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueSchedule.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueSchedule.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueSchedule.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueSchedule.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueSchedule 5
+
+IssueBear.lean 8e53d99b253c0f97a151abe202e3cebc3c61baeb9f26a7268233675c26f152e1
+'CST2.IssueBear.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueBear.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueBear.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueBear 3
+
+IssuePrice.lean 20d2f9f99497e21b4d11e2fff85ca4327b6a74a32843af1d2f3a4b620b71ddf7
+'CST2.IssuePrice.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssuePrice.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssuePrice.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssuePrice 3
+
+IssueConcrete.lean 2ceed2f0b2a272175b37604612be100bbba127e81d8b92e13b90079764e0d0f7
+'CST2.IssueConcrete.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueConcrete.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueConcrete.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.IssueConcrete.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IssueConcrete 4
+PASS 12 modules, 48 theorems

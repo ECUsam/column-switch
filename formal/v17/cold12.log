@@ -1,0 +1,165 @@
+['OnlineAsk', 'OnlineMenu', 'PrefixStable', 'OnlineBranch', 'OnlineReplay', 'OnlineSeen', 'OnlineRun', 'OnlineEmbed', 'OnlineFile', 'OnlineFamily', 'OnlineWrites', 'OnlineBound', 'OnlineFork', 'OnlineTimeline', 'OnlineWalk', 'OnlineLive', 'OnlineFiling', 'OnlineBear']
+18 104 528 2445
+Revision 12 rebuild from the isolated 510 compiled dependencies of revision 11 and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part online
+Strict verification with 2 jobs of 1 threads each
+
+OnlineAsk.lean 0d6a8cec45c6b96eefb55f52ea613ee3418d42fe2404396753bee1af21d35b90
+'CST2.OnlineAsk.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.reported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.frame_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.work_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.tree_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineAsk.respond' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineAsk 9
+
+OnlineMenu.lean 5c811a2091296aaa83d22920a9dc73699fe877db20d452adc22104b038b1c9e5
+'CST2.OnlineMenu.made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineMenu.exact_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineMenu.bear_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineMenu 3
+
+PrefixStable.lean cbd05c92701b7a1b1eef9882b373eec26e39e681c87383d8ab9c9a7458473121
+'CST2.PrefixStable.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PrefixStable.lockstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PrefixStable.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PrefixStable.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PrefixStable.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PrefixStable 5
+
+OnlineBranch.lean 5a6c0e91d04f5345716f2fc9ee85aa8a3a539fe6b2cee1518cbe840088fdd3c8
+'CST2.OnlineBranch.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBranch.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBranch.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBranch.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBranch.diverge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineBranch 5
+
+OnlineSeen.lean 65aa77f8d670be21e73bb8a92ddb4e47272e1067fa5f374da622c1252bebc453
+'CST2.OnlineSeen.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineSeen.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineSeen.authorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineSeen.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineSeen 4
+
+OnlineReplay.lean 92bdf72caaf3f4befc9e4caca24e9278ceec30860ed4d9a270f755c5fba2889a
+'CST2.OnlineReplay.strip_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.permit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.exact_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.prefix_noted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineReplay.bear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineReplay 12
+
+OnlineRun.lean 140b69e90acd1f1a01f3142ff8776f0ea2395fc1a3d5cbf4888036037f908454
+'CST2.OnlineRun.fetch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineRun.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineRun.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineRun.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineRun 4
+
+OnlineFile.lean e20aee4750124d734b2ef21d9e6e9a8aaccde4b3c4d71aee2170c5e3c1a3900d
+'CST2.OnlineFile.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.exact_file' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFile.transparent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineFile 10
+
+OnlineEmbed.lean 3ab145983a16d510b9d93dd336d12a00b2229d688f5ffbc973d7b571e31a9fc9
+'CST2.OnlineEmbed.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.finished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.fetch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.proceed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.good_of_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.good_of_note' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.noted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineEmbed.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineEmbed 11
+
+OnlineFamily.lean 0595233a83b629feea7307186f52d567585751b6c0df4b1d419817c3223d01e9
+'CST2.OnlineFamily.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFamily.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFamily.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFamily.ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFamily.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFamily.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineFamily 6
+
+OnlineWrites.lean 2ccf548e030dfac46cfac09b540bd65cc46796f4e82849f25a2f871e4befcb5b
+'CST2.OnlineWrites.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWrites.at_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWrites.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWrites.unfiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWrites.compliant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWrites.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineWrites 6
+
+OnlineFork.lean 0fc24679ed5bcc3c1d7c08c2f8feda6bda53805aa8b4c55725773f281af074bc
+'CST2.OnlineFork.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFork.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFork.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFork.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFork.fixed_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFork.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineFork 6
+
+OnlineBound.lean 15851620ced3a53ed3a1b7e24b6cbfeeff0db43b4c3cdea61e7907a0df2368c6
+'CST2.OnlineBound.unfiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBound.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBound.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBound.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineBound 4
+
+OnlineTimeline.lean 219c618fba2542dc5508155e062b20b6e2eedfc975281c695cd361b2ac02a115
+'CST2.OnlineTimeline.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineTimeline.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineTimeline.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineTimeline 3
+
+OnlineWalk.lean 0cca620307000de24bcfbec75e56669a53997a31a809072923339959a5dcaa6c
+'CST2.OnlineWalk.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWalk.permit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWalk.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineWalk.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineWalk 4
+
+OnlineLive.lean 0e70f914c383197f4c2f81a7069111e7e198b75a849556aaa0d34bf5b817e355
+'CST2.OnlineLive.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineLive.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineLive 2
+
+OnlineFiling.lean b58447e92a1af98f4f9d716667e00f7c3d7292180584c7cce98b132775887264
+'CST2.OnlineFiling.syntax_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFiling.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFiling.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFiling.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineFiling.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineFiling 5
+
+OnlineBear.lean 9032d52d98d883543ac83f800d95783bec9a627ed95ca2b6502ed227d3dfd0a4
+'CST2.OnlineBear.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBear.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBear.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBear.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineBear.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineBear 5
+PASS 18 modules, 104 theorems

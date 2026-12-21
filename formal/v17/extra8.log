@@ -1,0 +1,46 @@
+Revision 8 rebuild from the compiled revision 7 dependencies and first 64 revision 8 modules and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part construction
+Strict verification with 5 jobs of 1 threads each
+
+JointSetupSpace.lean 25b842ff1a8bbdf7da2928cfce7be32c6ae4db2f2e0964c42c61bf9499169802
+'CST2.JointSetupSpace.atRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSetupSpace.atX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSetupSpace.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS JointSetupSpace 3
+
+JointSelect.lean c741b96e99726c41f1a5a7a8f325b0221748288a1dfacaf5169dcb2fc4c36ddb
+'CST2.JointSelect.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSelect.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSelect.addr_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSelect.first_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSelect.key_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointSelect.first_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS JointSelect 6
+
+GeneratedSchedule.lean 8a8cb48e3c96b80269feb2e4773a7476d9b12c1a1f224b5fac289361026265db
+'CST2.GeneratedSchedule.bounds31' depends on axioms: [propext]
+'CST2.GeneratedSchedule.bounds62' depends on axioms: [propext]
+'CST2.GeneratedSchedule.field_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.GeneratedSchedule.unit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.GeneratedSchedule.dense31_stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.GeneratedSchedule.swift62_stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GeneratedSchedule 6
+
+JointStream.lean d616afdcb27074f9b2f35e12c3df90c6025aab12d8dc695242720426e0e94fbf
+'CST2.JointStream.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointStream.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.JointStream.traced' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS JointStream 3
+
+SamplerRead.lean b673cd936e252858cde1e2bad254f7d12f80cf9eea3ce730409208c74e2622f0
+'CST2.SamplerRead.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.SamplerRead.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.SamplerRead.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.SamplerRead.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SamplerRead 4
+
+StreamPaper.lean 141205a1d5113228d001b3f765e8bddadbcc05c001b8d41a15c76e20b4a64678
+'CST2.StreamPaper.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS StreamPaper 1
+PASS 6 modules, 23 theorems

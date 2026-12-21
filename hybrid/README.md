@@ -1,10 +1,12 @@
 # Column Switch · Hybrid Rev2
 
-Private research snapshot, 21 December 2026. The crate at the repository root is the original Simple 4/2/2 implementation. The dual-anchor implementation for BabyBear and KoalaBear lives in [wide](wide/).
+This directory holds the paper, the [dual-anchor Rust implementation](wide/) and the archived releases. The [repository overview](../README.md) introduces the construction and its comparison with Plonky3 WHIR.
 
 ## Paper and reproduction
 
 [Main paper](Column_Switch_Hybrid_Rev2_Main.pdf) · [Full paper](Column_Switch_Hybrid_Rev2.pdf) · [Appendices](Column_Switch_Appendices.pdf) · [Appendix D.3](Column_Switch_Appendix_D3.pdf)
+
+[LaTeX sources and build instructions](../manuscript/) · [Replay Table 4](../benchmarks/) · [Lean theorem guide](../formal/)
 
 [Rev2 v8](Column_Switch_Hybrid_Rev2.zip) contains the LaTeX sources, algorithm implementations, recorded measurements, proof evidence and numerical checks. Extract it to an empty directory and run `python -B verify_release.py` there with Python 3.12. The script checks archived evidence and replays calculations. Compiling Lean and testing Rust are separate steps.
 

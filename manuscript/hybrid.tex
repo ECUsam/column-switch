@@ -1,0 +1,615 @@
+\subsection{Hybrid with a shared compression function}\label{app:hybrid}
+
+A raw compression query may describe only part of a leaf. We first
+identify the columns fixed at registration and use them in the
+algebraic argument. We then relate the order of protocol messages to
+the order of oracle queries and account for the cost of simulation.
+Throughout, $K_*=2^{128}$, $C=2^{256}$ and
+$H=2^{64}$.
+
+\paragraph{Experiment.}
+Fix the prime, the version, all parameters and a public 32-byte seed
+before any queries. The identifier and the three distinct initialization
+strings are fixed public constants, computed as in
+\path{rs_mother/wide/src/protocol.rs} and \path{engine.rs}. We use the
+SHA-256 branch. Replace every call to its compression function by the
+\emph{same} public random function
+\[
+  \mathcal C:\{0,1\}^{256}\times\{0,1\}^{512}\longrightarrow
+  \{0,1\}^{256}.
+\]
+Any state and block may be queried. Replace the permutation used for
+stream generation by an independent public ideal permutation as in
+Appendix~\ref{sec:composition}. All other operations, including padding,
+are deterministic. We assume neither independent tree oracles nor a
+separate work oracle.
+
+Use first registration as in Section~\ref{sec:security}, including every
+root in a syntactically valid challenge prefix before returning its first
+stream block. An earlier external delivery registers the root then.
+Let $N$ count distinct such challenge streams, including the anchor
+and gate challenges, and $U$ count external registration units. Each
+unit or key contains at most one root per specification. Count $P$
+distinct public permutation entries in either direction. Count $D$
+distinct final work compressions identified below and $M$ all other
+distinct compression inputs. Require $M+D+P+U\le t$ pathwise, including
+preprocessing and verification. Stop at the budget and count only
+completed acceptances. The choice of setup access is fixed in advance.
+
+\paragraph{Tree addresses.}
+The three pairs $(n,w)$ of leaf count and width in bytes are
+$(65536,256),(32768,192),(8192,192)$. With one-byte kind and height,
+the 30-byte address is
+\[
+ A(b,h,j)=\texttt{CST3}\Vert b\Vert h\Vert
+ \mathrm{LE}_8(n)\Vert\mathrm{LE}_8(w)\Vert\mathrm{LE}_8(j).
+\]
+Here \texttt{CST3} is the literal four-byte domain tag and $\mathrm{LE}_8$ denotes eight bytes. For each height
+$0\le h\le\log_2 n$ set $b=\mathbf1_{h>0}$. From the standard IV hash
+$A(b,h,0)$ with ordinary SHA-256 padding. XOR the index into the
+first two big-endian state words, low word first. The result is the
+starting state for that position. Leaves consume $4,3,3$ raw blocks
+respectively, without padding. Each internal node consumes one block
+of two ordered child digests. No empty subtree occurs. The wrapped
+root is the ordinary padded hash of $A(3,1+\log_2 n,0)$ followed by
+the 32-byte top digest. All $D$ counts refer to work messages of the
+form in Appendix~\ref{sec:composition}, including the 24 zero bytes.
+
+\paragraph{Block boundaries.}
+Write $Z_j$ for $j$ zero bytes and $[l]$ for an eight-byte big-endian
+bit length. The first blocks starting at the IV and the optional
+continuations are
+\[
+\begin{array}{l|ll}
+ &\text{first block}&\text{second block}\\ \hline
+\text{level}& A(b,h,0)\Vert\texttt{80}\Vert Z_{25}\Vert[240]&--\\
+\text{wrapper}& A(3,1+\log_2 n,0)\Vert\mathrm{top}\Vert\texttt{80}\Vert Z_1
+       &Z_{56}\Vert[496]\\
+\text{work}& c_A\Vert\mathrm{LE}_8(u)\Vert Z_{24}
+       &\texttt{80}\Vert Z_{55}\Vert[512]
+\end{array}
+\]
+The last two bytes distinguish the three first-block types. The byte
+\texttt{80} is hexadecimal. Charge all 47 level calls first, in
+nonincreasing order of level size. Precomputing these public values
+in this order only fixes the order of disclosure of random-function
+entries. Every completed verification uses all levels.
+
+\begin{lemma}[Freezing from the compression log]\label{lem:raw-freeze}
+Let $B_*=1+\sum_i(2n_i-1)=212990$. Except for an event of probability
+at most
+\[
+ \mathbb E\left[\frac{\binom M2+M(N+U)+M B_*}{C}\right],
+\]
+each authenticated opening reads only canonical leaves already
+determined by its first registration. The work digests can be exposed
+as independent uniform entries indexed by $(c_A,u)$, one per distinct
+completed work input, up to the same stopping event. Moreover $D\le M$.
+\end{lemma}
+
+\begin{proof}
+The index masks at a level of size $d$ form a binary subspace of
+size $d$, nested as $d$ increases. For an earlier level of size
+$e\ge d$, the new translated subspace intersects the earlier one
+only if its base lies in that earlier coset. This forbids $e$ base
+values. Another $d$ would hit the IV. Summing over predecessors gives
+at most $B_*$ targets for this fresh level output. Stop on any such
+hit. The $B_*$ starting states, including the IV, are now distinct.
+
+Process fresh raw inputs in log order. An IV input has one of the
+types above or is unused. At a position start, parse a node or the
+first leaf block. A nonfinal block of a leaf, wrapper or work message
+creates a \emph{link}. Its output state is labeled with the entire
+prefix, address if applicable, and offset. Any number of continuations
+may branch there. Accept any next leaf block at the prescribed offset,
+and only the displayed second block for a wrapper or work message.
+Call an input with no such interpretation unused. Repeated inputs
+reuse their first entry.
+
+When creating a link, stop if its output is a starting state, another
+link state, or the input state of an earlier unused query. This costs
+at most $B_*$ plus one target per earlier input counted in $M$.
+Induction now gives each legal chain a unique parse. In particular
+an unused query can never acquire a legal interpretation later.
+A new legal final work block therefore has a unique earlier first
+block. Different such finals require different first blocks. They
+can be answered from a separate lazy table indexed by the complete
+first block, since the corresponding raw input is fresh. This is
+a way to sample $\mathcal C$ up to the stop, even when arbitrary
+intermediate states are queried. No independence is asserted after
+conditioning on the absence of a future stop.
+
+At a final tree output, including a wrapped root, stop on a previous
+final output of the same address or on the corresponding child slot
+of an earlier parent input. For the top digest the parent slot is
+in the wrapper's \emph{first} block. A given earlier input supplies
+at most one target. Equality of addresses and parenthood are disjoint,
+and the child index determines its slot. At a wrapper final also
+exclude previously registered roots of this specification. A work
+final has no slot or link role. It supplies no target in either count.
+
+For a registered root look up its unique earlier wrapper final,
+follow its link to the top slot, and repeat at the required addresses.
+A missing edge cannot be filled later without one of the stops.
+Every earlier final leaf determines all its blocks by the unique
+link history. Mark absent and noncanonical leaves missing. This
+also works for a multiproof with unexpanded siblings. The first
+disagreement along any path would require an excluded hit. Summing
+the conditional target counts at reached draws gives the claimed
+expectation. On a stopping path count the triggering draw and truncate
+the log there. This preserves $D\le M$.
+\qed\end{proof}
+
+\paragraph{Codes and independent streams.}
+Use the two towers of Appendix~\ref{app:packed}. The following rows
+give the complete instance. The last column is the strict threshold
+for the little-endian 64-bit work test.
+\begin{center}\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & $k$ & $n$ & $Z$ & $T$ & $L$ & $s_i$ & $g_i$\\
+\midrule
+Head &16384&65536&16383&30920&8999889007802&108&8083118338527113\\
+Tail 1 &2048&32768&2283&4608&2426&41&4047105660233115\\
+Tail 2 &256&8192&293&640&3754&32&13428962011874402\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+
+For the RS head use $\rho=1/4$ and $a=30920/65536$ in
+\cite[Theorem~5.1]{dkt}. The upper-branch polynomial
+$(8-\rho)a^2-6\rho a-\rho(5-4\rho)$ is positive. The prescribed
+$\lambda_\partial=12981/28672$ gives the parameters in
+Appendix~\ref{app:dual} and $B_Z=898795$. The evaluation subgroup
+has order $65536$ in each prime field. The resulting list bound
+$130831386506392698/14537$ is below $L$. Any $T$ rows have full rank
+by the polynomial zero bound. With $m=2^{40}$ and $(a,b)=(5,14)$ in
+Lemma~\ref{lem:two-anchors}, $J=L$ and
+$K_*(\varepsilon_{\rm anc}+\varepsilon_{\rm proj})<0.0000976$.
+Here and below $\varepsilon_{\rm anc}$ uses the two-anchor formula.
+
+Use the labels \texttt{cs31/v3/setup},
+\texttt{cs31/v1/anchor} and \texttt{cs31/v1/open}. Initialize each
+stream with the SHA3-256 digest of the label as its public constant
+and use the frame lengths and padding of Appendix~\ref{sec:composition}.
+Every transcript starts with tag 0 carrying the identifier. For row
+$j$ of tail $i=1,2$, append tag 12 with one byte $i$, then tag 14
+with $\mathrm{LE}_4(j)$. The row generator clones the prefix before
+the auxiliary tag 13. Each tap consumes a 32-bit word for the low
+$\log_2 n_i$ index bits and two accepted 31-bit limbs for a coefficient
+in $F$. Rejected limbs consume fresh 32-bit words. These are independent
+samples with replacement, including zero coefficients. In the
+independent-stream experiment the entire code therefore has the law
+of Appendix~\ref{app:mother}, even when rows are regenerated on demand.
+
+For the two deterministic RS mothers take $\rho_i=(k_i-1)/n_i$.
+Use $s=2$, $b=b_1=6$ in the entropy and cluster bounds of
+Appendix~\ref{sec:codes}, with the following substitutions in tail order.
+\begin{center}\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$d$ & $m$ & $64\theta$ & $z$ & $10^3t$ & $m_1$ & $U_1$ & $\lceil B_z\rceil$ &
+$c_*$ bound & Remainder gap & Line gap\\
+\midrule
+19&2048&74&200&45&64&16233&1136&1.080315&1.0366&1252\\
+15&2800&72&33&30&160&2375&202&1.084938&.0747&222\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+Here $U_1=6T-5Z$ and $L=m+6(m_1-1)$. The zero, projected load,
+line and remainder estimates fit within seven $2^{-160}$ exceptions
+per tail. Thus $p_{\rm set}\le14\cdot2^{-160}$. Since
+$\binom{L}{2}<q$ on both tails, their strict lists transfer to
+interleavings by Section~\ref{sec:interface}. All bounds hold for
+every center simultaneously.
+
+\paragraph{The 25 protocol streams.}
+Tag 1 on the anchor domain carries $R_0$. Its stream supplies
+$5+14+5+14$ independent $E$-coordinates for the two evaluations.
+On the opening domain tags 1, 2 and 3 carry the 80-byte commitment,
+the 20 coordinates and the claimed value. Tag 21 supplies four
+32-entry vectors for $Xf$, $X\varphi^{-1}(f)$, $Xh_1$, $Xh_2$,
+where $f$ uses the last 14 coordinates. Check the trace-dual
+identity with the first six row bits and both scalar anchors.
+Only now draw $\pi\in E^{32}$ and all four independent batch
+coefficients from one stream. The two head keys thus pay one
+anchor and one projection charge.
+
+For each of the two switches the successive final tags are
+$5,24,9,25,11,11$. Draw 34 seeds after the next root. Bind the
+cubic before the work challenge. After the receipt, sample old
+indices with replacement, then use the first 27 seeds in the batch
+of Appendix~\ref{app:detail5}. Repetition retains multiplicity.
+Only the multiproof sorts and deduplicates the positions. The
+first two authentication frames are absent from the transcript.
+Tags 25 and 11 bind the three remaining quartic coefficients and
+the two pairs of quadratic coefficients before the respective folds.
+
+For the terminal table, tags 8 and 9 bind $x_*\in E^{256}$ and the
+last receipt. At every distinct sampled position reconstruct all
+eight entries from the seven differences as in
+Appendix~\ref{app:detail5}. Their contraction equals $D_2[j,:]x_*$
+because the weights sum to one. Tag 10 absorbs the full 192-byte
+leaves in increasing index order followed by the sibling digests,
+before an independent batch. The eight final tag-11 frames each
+precede one quadratic challenge. Equation~\eqref{eq:final} uses
+suffixes after $0,3,6$ folds for the three batches and after $1,4$
+for the two direction corrections. Deferred authentication must
+succeed before acceptance. These identities give completeness
+whenever sampling and work searches finish.
+
+\paragraph{Extraction and the local charges.}
+Use Lemma~\ref{lem:raw-freeze} to form each snapshot. Start from
+$x_*$, checking the last eight polynomial identities backwards.
+Since the last vector precedes its gate, fewer than $T_2$ agreements
+cost $e_2$. Reverse the two switches in turn. In each, scan the
+entire contracted snapshot and lift on its exact support through
+three binary folds. The rank bound gives a unique solution for
+all eight right-hand sides. Check the remaining positions, the
+polynomial identities and the previously fixed cubic. A candidate
+recovered this way belongs to the list frozen before the 34 seeds.
+The separating cubic selects at most one such candidate before the
+old draws. The old batch therefore restores the previous claim and
+support outside the events in Appendix~\ref{sec:fold-proof}.
+Finally solve for the 32 head rows over $F$ on the recovered
+support. Check all four claims and both scalars. Return failure on
+any failed check. Corollary~\ref{cor:lift} with the modification in
+Appendix~\ref{app:dual} gives existence, and separation identifies
+the same matrix for every accepted opening. Unpacking gives the
+claimed raw evaluation. This reasoning allows repeated adversarial
+openings even though the honest Rust prover consumes its witness.
+
+For the two applications of~\eqref{eq:switch-charges}, the old
+lengths are $16384,2048$ and all thresholds in the exceptional-point
+count have scale $1/128$. With $R=34$ in that count, the initial
+potentials satisfy $U<2^{-91},2^{-170}$ respectively. At each
+switch take the sum of the charges sharing a key. Put
+\[
+ \eta_i^*=e_i+\mathbf1_{i<2}(28/Q+\delta_2),\qquad
+ \xi=\max_i\eta_i^*,\qquad
+ \alpha=\max_i g_i\eta_i^*/H.
+\]
+For $\beta$ take the maximum of the two head fees, the four
+nongated fees per switch and $1/Q,2/Q$ at termination. The first
+terminal allowance is conservative since the reconstructed leaf
+already has the prescribed contraction. Exact substitution gives
+\[
+ K_*\alpha\le A_*=0.874,\qquad K_*\beta<B_0=0.343750247 .
+\]
+
+\paragraph{Private setup.}
+For indexed access use the private completion argument of
+Appendix~\ref{app:indexed}. Each row prefix occupies $41+10+13=64$
+bytes after the common initialization. Allow three rate blocks per
+row, hence $S=1+3(32768+8192)=122881$ permutation entries in total.
+For $d$ taps this leaves $h=126-d$ attempts for $2d$ accepted limbs
+after reserving the index words. Each rejection has conditional
+probability below $1/16$ in the independent streams. Writing
+$r_d=h-2d+1$ and $\mathcal I=\{(32768,19),(8192,15)\}$ gives
+\[
+ p_{\rm long}\le
+ \sum_{(n,d)\in\mathcal I}
+      n\binom{126-d}{r_d}16^{-r_d} < 2^{-169}.
+\]
+The extractor may replay these public setup streams, failing on
+overflow. Their private paths neither register roots nor supply
+protocol keys. Count every first public access even to a privately
+read entry. For fully charged setup use $S=p_{\rm long}=0$ and
+read the expanded setup from the log.
+
+\paragraph{One execution, two records.}
+We give the correspondence to the frozen V17 interfaces by hand.
+There are two orders. The log records when a query is first made.
+A local test uses the earlier messages in \emph{protocol} order.
+For example, a query containing a proposed work receipt can precede
+both the challenge and the work calculation. We must recover that
+test without inspecting the answer to the query.
+
+Fix the adversary's coins. First truncate the interaction at a finite
+number of steps. The event of a first completed bad opening increases
+to the desired event since its registration snapshot is fixed.
+For $t<47$ no opening completes. Otherwise let $T'=t+S$. In the
+simulator of Appendix~\ref{sec:composition} use a finite uniform
+product $\Omega$ with the following coordinates.
+
+\begin{itemize}
+\item Enumerate the keys before execution, including unused keys.
+Give each possible challenge prefix $k$ its own string of $T'$
+rate blocks. The key includes the domain and all frames. A gate
+prefix $A$ ends at tag 24 or 8. For each possible triple $(c,u,d)$
+its post key appends that triple at tag 9. This gives the inverse
+parsing rules of \texttt{Codec}. Allocate one digest per $(c,u)$ by
+Lemma~\ref{lem:raw-freeze}. These are the answers of $\mathcal C$
+at legal finals.
+\item Reserve the setup streams, independent uniform indices with
+common denominators for the remaining rational choices, a tape of
+$t$ uniform states for the other fresh compressions and one unused
+state for the tape swap in \texttt{Space}. The first three rate
+blocks at each setup key give 126 words. Projection onto either
+complete array has constant fiber size, giving both uniformity
+laws of \texttt{Blocks}, even for rows never requested.
+Repeated reads reuse their answers. The machine can
+load the auxiliary randomness at one idle key and read each stream
+or work key once, retaining its string privately. This takes at most
+$1+N+D\le t$ steps since the level calls contribute to $M$.
+\end{itemize}
+
+Regrouping the product as \texttt{Space} or as answer coordinates
+$(Y_k)_k$ including the idle key gives the equivalence in
+\texttt{Source}. To construct \texttt{Logs}, retain every raw query
+and list the $M$ distinct inputs other than work finals in first-use
+order. The level, link and slot rules of Lemma~\ref{lem:raw-freeze}
+give their frames and fixed layout. Each parsed input starts at
+a designated state or follows an earlier link. Before state $j$
+on the chronological tape, replay from the other coordinates and
+the first $j-1$ states determines whether the draw occurs, its
+input, frame and preceding registrations. This gives \texttt{Online}.
+For \texttt{Counts}, the parse identifies
+each work final once, $N\le P$, and at most $N+U$ roots per
+specification have been registered. The remaining inequality is the
+pathwise budget. Retain a triggering read when stopping.
+
+For a typed answer of alphabet $A_k$ we need an actual bijection
+\[
+                 Y_k\simeq A_k\times\{1,\ldots,m_k\}.
+\]
+Index bits are uniform and a digest splits into its low 64 and high
+192 bits. For a mixed stream first fix the dyadic indices and
+expose the accept/reject decisions on subsequent words.
+At every accepted position each residue has
+the same number of preimages, independently of the previous labels.
+Preallocate independent uniform field labels in $Y_k$ to fill any missing
+suffix after the horizon, solely for this total map. For each decision
+pattern the resulting tuple is uniform, so all fibers have equal
+positive size. Enumerating each fiber gives the displayed split.
+No fictitious label is returned, and no conditioning on completion
+is needed.
+
+\begin{lemma}[Origin of a first read]\label{lem:hybrid-source}
+The docket generated by the independent streams admits one table
+satisfying \texttt{V17Register.Source} for all recorded openings.
+\end{lemma}
+
+\begin{proof}
+Fix a key $k$, the state immediately before its first read and all
+coordinates except $Y_k$. Changing $Y_k$ leaves that state unchanged
+by replay up to the first request (\texttt{first\_update}). Consider
+every occurrence at these fixed data, over \emph{all} possible
+answers, for which the setup exclusions and code failure are absent,
+the log is \texttt{Ready} and the item satisfies \texttt{Checks}.
+We show that each such occurrence requires the same request.
+
+All roots in the prefix have already been registered, at latest
+just before this answer. Take their frozen columns with the missing
+convention of Lemma~\ref{lem:raw-freeze}. Evaluate any unread strict
+predecessor from its own coordinate, including the common anchor
+pair. This lookup adds no public read and spends none of $S$.
+A proposed receipt is checked against its gate and work
+coordinates and the strict low-word threshold. This gives
+\texttt{valid} even when the receipt was guessed before those reads.
+Validity does not imply prior disclosure. The two omitted
+authentication frames contribute only the old columns at the earlier
+draws. The freezing lemma fixes these in every qualifying occurrence,
+including multiplicities. The resulting requests are as follows.
+
+\begin{itemize}
+\item The anchor request uses just the head rows and columns.
+The projection request adds the pair, the empty base query $q_0$
+and four claims determined by the point, the anchors and tag 21.
+The verifier checks the scalar evaluation separately. The two
+answers contain 38 and 36 extension elements respectively.
+\item In each switch use the five positions $u=0,\ldots,4$ with
+final tags $5,9,25,11,11$. With $n$ old positions the tag 9 alphabet
+is $\{0,\ldots,n-1\}^{28+i}\times E\times E^i$ for $i=80,13$
+respectively, in draw order. Use the earlier draws and pad all
+remaining positions of a representative tape $v$ by fixed defaults.
+The direction maps, parent set and three fold tables in
+\texttt{V17Turn.freeze} must be fixed even at $u=0$. Indeed, for
+\emph{each} hypothetical ordered batch $x$ the first table starts
+from the incoming weights and claim and adds the linear update in
+the seed $z$, giving $\mathrm{start}(x)+\mathrm{changeBy}(x)z$.
+The old frozen columns determine every summand. Contracting the
+new columns and pushing the weights forward at arbitrary preceding
+fold points gives the second and third tables as functions of those
+points. None of these functions uses a later reply.
+
+Only $u=1$ retains the batch selection data, with the announced
+cubic already bound. At $u=0$ even that coefficient is absent.
+For $u=2,3,4$ retain only the current polynomial, constant as a
+function of hypothetical histories. Its transmitted coefficients
+and the preceding endpoint sum determine it. All inactive reply
+fields have fixed defaults. Thus the whole register agrees, including
+the functions on unrealized draws. The setup, list and check proofs
+carry no further data. The representative $v$ agrees with the
+actual tape through the preceding positions, as required by
+\texttt{Turn}.
+\item The last post key fixes the incoming state and $x_*$ before
+the 32 draws. Tag 10 binds the reconstructed leaves and paths
+before the terminal batch. Starting with the updated weights, each
+tag 11 fixes the quadratic before its challenge. Folding both vectors
+at that challenge supplies the next request, inductively for all
+eight rounds.
+\end{itemize}
+
+Install the common request and the fixed split, or leave the cell
+empty if there is no such occurrence. This definition ranges over
+the entire fiber and never selects by the actual answer. Every
+qualifying check has read the relevant key. Fill each challenge
+field of \texttt{Wire} from the persistent stream of that prefix.
+Thus the split gives the observed draw. The charge is $\eta_i^*$ at a post key and
+$\beta$ otherwise. These are the \texttt{Receipt} witnesses.
+The two head reads, twice five switch reads and nine terminal reads
+give 21 witnesses for 23 local events, since each switch tests
+sampling and cancellation at one read. The three gate challenges and tag 10 account for the
+other four streams. Thus \texttt{Origin} holds for every required
+entry. The identities \texttt{V17Turn.prefix\_eq} and
+\texttt{V17Turn.same} identify the induced test on every answer.
+\qed\end{proof}
+
+\paragraph{The recorded output.}
+Fix the configuration $c$ with the physical evaluation order.
+Write $l,b,a$ for the logs, setup blocks and typed messages on
+the common tape. Set
+\[
+       O(\omega)=\texttt{out}\ l\ (\texttt{decode}\ c\ b\ a)\ \omega .
+\]
+Keep the ordered journal and the
+whole batch, including the shared draws, commitments, slots and
+all completed typed openings in submission order. Assign slots at
+first use, use fixed defaults for unused fields and take the extra
+lists empty. Failed checks do not filter the list. Incomplete or
+malformed submissions still pay for their reads. The typed setup
+decoder uses the first 126 words per row and a zero row on timeout.
+Use the same total convention on both sides and charge timeout
+separately when using this decoder, also for fully charged access.
+The direct calculation with $S=0$ uses completed rows from the
+log without this truncation. Outside the charged exceptions,
+the log supplies the authenticated rows, the endpoint equations
+restore the omitted coefficients and the reverse pass above is the
+one on the recorded item. Hence a completed acceptance gives
+\texttt{Checks}. The root and two scalars define the same
+$\mathcal W_2$, so failure of uniqueness, extraction or evaluation
+gives \texttt{Result.bad} on that entry.
+
+\begin{lemma}[Joint execution law]\label{lem:hybrid-matches}
+There is an execution tree $d$ with model output $O$ and entry
+count $\ell\le P+S$ pathwise. For every rational test $f$,
+\[
+ \mathop{\mathrm{expect}}(d,\mathrm{false},f)
+       =\frac{1}{|\Omega|}\sum_{\omega\in\Omega}
+                      f\bigl(O(\omega),\ell(\omega)\bigr).
+\]
+This is \texttt{OnlineLoss.Matches}. For indexed access the allocation
+is the one required by \texttt{V17Frozen.indexed}.
+\end{lemma}
+
+\begin{proof}
+Unroll the interaction with one partial permutation graph, accessible
+in both directions. For indexed access first follow the private setup
+paths as in Appendix~\ref{app:indexed}. Keep their entries in the
+graph and start the public access log empty. A first public hit on
+a private entry increments $P$ and reuses that edge. Setup paths
+register no roots. Writing $G_s,G_p$ for the private and public
+edge sets gives
+\[
+ \ell=|G_s\cup G_p|=P+|G_s\setminus G_p|\le P+S .
+\]
+For fully charged access $G_s$ is empty. Reading private entries
+of a uniform permutation leaves its public law unchanged.
+
+Use common transitions (\texttt{same}) for ordinary random choices
+and cached replies. At a new edge use \texttt{fresh}. The real law
+is uniform on unused outputs, or unused inputs for an inverse query,
+by counting extensions of the partial bijection. The model law is
+the one in Appendix~\ref{sec:composition}, including its rule for
+unreachable inputs. At edge $i\le T'$ the loss for any continuation
+in $[0,1]$ is at most
+\[
+        \frac{iV}{VC-i+1}\le
+        \frac{i}{C(1-(T'-1)/(VC))},\qquad V=2^{1344}.
+\]
+The right side is the increment of the permutation allowance at
+horizon $T'<\min(V,C)$. On branches of zero model mass the model
+cell is empty. Continue there by a uniform completion of the real
+partial bijection. Thus the actual transitions reproduce the stopped
+experiment, including the triggering read.
+
+Partition $\Omega$ by the disclosed history $h$ in this tree,
+including private setup steps. The idle preload, buffered suffixes
+and proof-only lookups are excluded from $h$. For a nonempty cell
+and a child with reply $a$ and model probability $q_h(a)$,
+\[
+                 |\Omega_{ha}|=q_h(a)|\Omega_h|.
+\]
+Indeed, a reachable fresh stream block occupies a previously
+undisclosed position by the unique path property of
+Appendix~\ref{sec:composition}. Given that rate, a separate index
+selects a uniform admissible capacity. A legal work final has its own fresh
+coordinate by Lemma~\ref{lem:raw-freeze}. The other choices use
+the chronological tape or the independent auxiliary indices.
+A cache hit has one child of full mass. Thus by induction the graph,
+public journal and submitted messages at $h$ agree with replay on
+every tape in $\Omega_h$. A split reveals no unused part of a
+buffered stream. At termination draw any still needed independent
+suffixes as common choices and apply the same total decoder, even
+on a timeout or a failed check. On each resulting leaf the output
+is $O(\omega)$ and the fresh count is the graph size $\ell(\omega)$
+for every tape in that cell.
+Multiplying the child ratios and summing over leaves proves the
+identity, also for tests depending jointly on the journal and the
+stopping count. For charged setup the same cells retain the final
+graph with $\ell=P$ and each positive fresh branch adds its one
+edge. The indexed interface also accepts this case with its larger
+horizon and the extra allowance unused. No step conditions on a
+later absence of stops.
+\qed\end{proof}
+
+\begin{proof}[Theorem~\ref{thm:hybrid}]
+Apply Lemma~\ref{lem:hybrid-matches} to transfer the cost of
+permutation simulation with the actual stopping count. In the model,
+Lemma~\ref{lem:hybrid-source} fixes the test at each first read,
+even if a later protocol prefix was queried first. Charge setup and
+the stopping event of Lemma~\ref{lem:raw-freeze} separately.
+
+In particular an absent work digest guessed in a receipt remains
+uniform even if its first compression is known. Before a legal work
+final, the corresponding lazy entry has never been exposed. The
+guess, regular-prefix and irregular-prefix estimates of
+Appendix~\ref{sec:composition} apply with $D$ counting legal finals.
+A regular passing entry authorizes just one post-gate key, since tag 9
+includes the complete digest and nonce. Earlier completed entries
+and gate challenges together give at most $t$ targets. Thus the
+local charge is bounded by~\eqref{eq:gate-charge} with
+$b_t=\xi(1+Ht)/C$. These estimates sum conditional costs at first
+use in log order, without conditioning on future success.
+
+Set $R=t-D$, $x=R-M\ge P+U$ and $V=2^{1344}$. Since $N\le P$,
+the tree charge and the coupling for at most $P+S$ permutation
+entries combine as in Appendix~\ref{app:indexed}. With
+$d_t=1-(t+S-1)/(VC)$ put
+\[
+ a_t^\circ=\frac{t+1}{2Cd_t}+\frac{B_*}{C},\qquad
+ \Delta_t=\frac{2tS+S(S+1)}{2Cd_t}.
+\]
+Indeed $\binom M2+M(N+U)\le\binom R2-\binom x2$ and $M B_*\le R B_*$.
+The sum of the two charges is at most $\mathbb E[R a_t^\circ]+\Delta_t$.
+Consequently
+\[
+ \Pr[\mathsf{Bad}_2]\le p_{\rm set}+p_{\rm long}+\Delta_t+
+ \mathbb E\big[\alpha D+(\beta+b_t)N+a_t^\circ R\big].
+\]
+Each completed work digest uses its own first compression counted
+in $M$, giving $N\le R-M\le R-D$. Multiply the integrand by $K_*$
+and use the upper bounds $A_*,B_0$ \emph{before} substituting for $N$.
+The result is at most
+\[
+ (A_*-B_0)D+\bigl(B_0+K_*(b_t+a_t^\circ)\bigr)R .
+\]
+On the whole interval, $K_*b_t<10^{-14}$,
+$K_*a_t^\circ<1/2+2^{-92}$ and $K_*\Delta_t/t<2^{-95}$.
+The claimed constant follows from $D+R=t$ and
+\[
+ K_*(14\cdot2^{-160}+2^{-169})+2^{-95}
+ +\max\{A_*-B_0,B_0+1/2+2^{-92}+10^{-14}\}<0.843751 .
+\]
+\qed\end{proof}
+
+\paragraph{Scope.}
+The two-block saving in this calculation requires charging both
+raw inputs. In the alternative idealization of independent addressed
+tree hashes and single-call work digests, one must drop $D\le M$.
+Using $N\le R$ and the addressed tree estimate gives a coefficient
+below $0.874000004$ for the same Hybrid parameters. The bounds
+apply separately per fixed profile and seed, averaged over the ideal
+primitives. They give no reduction for concrete SHA-256 or
+TurboSHAKE128 and no guarantee for selecting a seed after oracle access.
+The test in \path{rs_mother/wide/tests/hybrid_framing.rs} reads
+an honest proof and its witness. It regenerates the transcript,
+the sampled rows and the authentication paths and checks each
+reply by polynomial evaluation. It shares field arithmetic with
+the implementation. It neither simulates the extractor nor
+verifies the reduction.

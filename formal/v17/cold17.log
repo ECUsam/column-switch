@@ -1,0 +1,587 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part v17-core
+Strict verification with 5 jobs of 1 threads each
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+
+V16TailRate.lean a4a0aba0f8b8958704c72c2b700523d4f7d41008713cbbb6d237bd7654967029
+'CST2.V16Tail.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V16TailRate 1
+
+Filtration.lean 0a0cdaf04618c9617c26841f8aaa803ada37260ce26175a67830868cfe79a526
+'CST2.Filtration.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_ind_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Filtration 13
+
+MotherRoot.lean 8e0f2679269b7d82879f4aa9d1f603de9bae14b1e5cd5c7b7d75d1645f25c694
+'CST2.MotherRoot.coeff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.poly_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.eval_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.row_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherRoot 11
+
+V17AbelPower.lean 3d2e8d116387ed4784950ba15092f11b1909225d16ee848f63e910db3836b32f
+'CST2.V17Abel.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.weight_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17AbelPower 6
+
+ProductAverage.lean fb58da21cf831cc1aa23d874f4f64118191f0bf89ce35f8053a694e278559005
+'CST2.ProductAverage.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ProductAverage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ProductAverage.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductAverage 3
+
+V16Zero.lean 1aa02a280c9414b32b00355751e524ccfae412267b06ef729efed8ec14535a1a
+'CST2.V16Zero.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Zero.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Zero.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Zero.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Zero.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Zero.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Zero.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V16Zero 7
+
+V17AbelLog.lean 32a13488fe7233b1193d486d00812e9be625623413a2e420c5d9c01eeb76ae95
+'CST2.V17Abel.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17AbelLog 3
+
+V17KL.lean 14172e0a1680e136160054814ff52ea3357226fe3a0934f29b73445b94bac850
+'CST2.V17KL.lower_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.lower_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.pay_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17KL 7
+
+OldSample.lean b9fe9b7425307d16006b4d71a05d2bbef550cac53a0fd3df9db563cd41775d8a
+'CST2.OldSample.exact_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OldSample.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OldSample.with_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OldSample 3
+
+Batch28.lean 832f52a7a0ef22ab5bf6658ea637c1043b90522d3c6bae054ab672eee0902b02
+'CST2.Batch28.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Batch28.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Batch28.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Batch28.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Batch28 4
+
+LimbSampling.lean 969e2fc015341ded97e297b1babab96bb16cc0a287581f7038cc88a43e1b96ab
+'CST2.LimbSampling.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.mean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.mean_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.mean_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.mean_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.ideal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.one_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.LimbSampling.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LimbSampling 9
+
+V17PathDefs.lean 579ca1fc9579d71e90d59c13b071dbecb548d8b364d7451f5863322e911cf009
+'CST2.V17Path.product_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17PathDefs 1
+
+V16Races.lean c200c42c7d5f47aaea2b394a9167f56e0f21c799abcde68eca4cd0bb0d743e59
+'CST2.V16Races.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Races.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V16Races 2
+
+V17KLSplit.lean 0b7d85339f92101765f6c3b50604ad6bcee6d40da01598fa1cc675bdfd3a1d41
+'CST2.V17KL.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17KL.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17KLSplit 3
+
+V17PathMass.lean 165d506ebfb712e8120d580643b4f6bf8f975d807884152b1a4b359241840b09
+'CST2.V17Path.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.positive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17PathMass 5
+
+V17RankCore.lean 9142bda2423d0a9c40cc21c883560572dfeae9b52a19be356ba7689e2f69da77
+'CST2.V17RankCore.redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17RankCore.payout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17RankCore.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17RankCore.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17RankCore.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RankCore 5
+
+V17PathSort.lean 7a8e4262127f429b5f5d36b6e1191f02872ea9c58120501b8f0b1a143f276a11
+'CST2.V17Path.strict_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17PathSort 2
+
+V17Trim.lean c9aec8371c9a4573f43c9b2860114d3423b391903c967420721f43460fdc5102
+'CST2.V17Trim.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Trim.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Trim.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Trim 3
+
+Projection.lean 129042077237b054507f6a73aab93d40c8df40403648365edf92461f2fdfc5ba
+'CST2.exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.parent_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.anchor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.projection_budget' depends on axioms: [propext]
+'CST2.mem_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.card_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.mem_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.card_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.outside_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.mem_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.covers_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.interp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.interp_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.residual_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.list_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.total_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Projection.0.CST2.exponent_bound' depends on axioms: [propext, Quot.sound]
+'CST2.rowTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.dir_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Projection 24
+
+V17Abel.lean e79824bf661cd97e453bed3ca78e4590d9d728b784cac8fdb4e287010b43e217
+'CST2.V17Abel.partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Abel.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Abel 3
+
+V17Trace.lean aa2f4840887a4d92779963360066cd9eabdc0001bbdc5dc2c895ea1aae3b6794
+'CST2.V17Trace.pre_zero' depends on axioms: [propext]
+'CST2.V17Trace.pre_succ' depends on axioms: [propext, Quot.sound]
+'CST2.V17Trace.logAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Trace.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Trace.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Trace.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Trace 6
+
+V17PathCount.lean dfb6ec27747ad42e40ebe850f516787af9445f884080dd59b208b968321b127e
+'CST2.V17Path.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.belongs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17PathCount 2
+
+Interleaving.lean f7099d8cc51e48c678d7ebdcbc2a18c6632c3f7ceacb8a4844e6ba1cc532fd80
+'CST2.pairCollisions_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.listCollisions_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.separating_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.observed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.interleaved_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.interleaved_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Interleaving 6
+
+V17Sum.lean 18e9fa2d5acc9d3d83cdd33ea98d2d275726c406066c825bf4fd45f7887d8397
+'CST2.V17Sum.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Sum 1
+
+V17Path.lean ce125899c9bcf10b36133218ef783e396e68eb0a7b1ae2ff3818f988dd7b4f92
+'CST2.V17Path.union_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Path.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Path 4
+
+CodeProject.lean 01450c9e5088a595439a2f10352f327608b3b86b5cbccb7d53bb75ca63e9d178
+'CST2.CodeProject.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.mem_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.asMap_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.asMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.any_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeProject.list_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CodeProject 9
+
+CodeBridge.lean 9ee740273f261666ba827e382de80145fd964490a54b872190a6d6c493071953
+'CST2.CodeBridge.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.list_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.on_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBridge.on_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CodeBridge 8
+
+TailGroup.lean 75579cdd99aa5193e3c904564bdd0b394277cd7114d5c421158df022d9bba795
+'CST2.TailGroup.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailGroup.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailGroup.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailGroup.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailGroup.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailGroup.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailGroup 6
+
+TailScore.lean 010c0d183f1191cd2cd51a2643753fa3db93d71f9a651212867cd889d4f57e8b
+'CST2.TailScore.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailScore.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailScore.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailScore.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailScore 4
+
+CodeRank.lean e2585afea5e1fcd1bd0fba514067636e3709d9bc63a977a6394bea718f1bbf5a
+'CST2.CodeRank.mem_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeRank.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeRank.zeros_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeRank.rank_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeRank.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeRank.vector_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeRank.vector_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CodeRank 7
+
+TailCluster.lean 9610636f13ec12e8fa78d7a9725bd9b30842c70021777d1bafb9d3ffd8691b25
+'CST2.TailCluster.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailCluster.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailCluster 2
+
+CodeSimultaneous.lean 32897674092a95358720ee3e9a816bc9e9382c55e3b25602dff803a4b2771385
+'CST2.CodeSimultaneous.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeSimultaneous.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeSimultaneous.from_functionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeSimultaneous.goldilocks' depends on axioms: [propext]
+'CST2.CodeSimultaneous.bears' depends on axioms: [propext]
+PASS CodeSimultaneous 5
+
+TailRows.lean 149ba9a3edc8b62b7a320cf81ecd70ececad07f277f65d1dfc23398a14821fcd
+'CST2.TailRows.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailRows.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailRows.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailRows 3
+
+V16TailRow.lean 07db0f64742aa1a1a0bebf05a547d4975c984cc72f74123d5e71e675bab494bd
+'CST2.V16Tail.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V16TailRow 1
+
+TailTables.lean fcd72befdd6a303ce200a0ce09ba44cfe29e76cdaf771493bf5c8febf0e0ab37
+'CST2.TailTables.numbers' depends on axioms: [propext]
+'CST2.TailTables.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailTables.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailTables.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailTables 4
+
+TailLine.lean 4ba241b9bf82080f16b8acaa16d406b2cc0a1f5bb28ab1dac6bbfbabda9368ec
+'CST2.TailLine.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailLine.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailLine.thin_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailLine 3
+
+V16TailTap.lean d2d4237ee9f47edb253bf283e9991f535909f6354a3967f602771925d2dc5d2f
+'CST2.V16Tail.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Tail.tap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V16TailTap 2
+
+TailInputs.lean f626037127b595f24e1fb78a124c48602641938655130952a5dcdcccd97bed9f
+'CST2.TailInputs.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TailInputs.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TailInputs 2
+
+V17Groups.lean 85efd41689dcc726ff07fb0d0db37b8a1ab620e8cfc3a95aeff52bb3d6efa616
+'CST2.V17Groups.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Groups.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Groups.exists_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Groups.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Groups 4
+
+V17RowMix.lean 3ed1e367add81daa08cd70846e373dc627b61a08398825de93b3c3c1d6090482
+'CST2.V17Row.different' depends on axioms: [propext, Quot.sound]
+'CST2.V17Row.solve' depends on axioms: [propext, Quot.sound]
+'CST2.V17Row.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowMix 5
+
+V16Lists.lean 309047efef999d1b1560bf4b58f6066b37c1a6ffc2d2a3a7df7889c5f3b49e69
+'CST2.V16Lists.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Lists.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Lists.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Lists.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Lists.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V16Lists.domains' depends on axioms: [propext]
+'CST2.V16Lists.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V16Lists 7
+
+V17RowAvg.lean 4bf83a348a4ebef5866fd674ed6ad2ce42a336f751cb136a7900a3e2e328ca0d
+'CST2.V17Row.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.average_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.avg_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.avg_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.avg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.prob_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowAvg 7
+
+V17RowPivot.lean 5745f14927807675fc20d300ce0874c8c14c9159bf0eae6176ea739a4aee1367
+'CST2.V17Row.vanish' depends on axioms: [propext, Quot.sound]
+'CST2.V17Row.has_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.vanish_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.at_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.bad_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowPivot 6
+
+V17LoadRows.lean c92b7b10b5e03e093dfa701eca609044a96bc27360c743c13b06dca184472579
+'CST2.V17Load.mem_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17LoadRows 1
+
+V17Core.lean b8c655a0d67125d2fe37cd1e57d8ccb1b0273a483d72c87414e47e29688caee3
+'CST2.V17Core.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Core 1
+
+V17Rank.lean 1bf85ec209dbeb9e63304a92e632ee40504610e76c032c081a2ec6645d956339
+'CST2.V17Rank.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Rank.translated' depends on axioms: [propext, Quot.sound]
+'CST2.V17Rank.distinct' depends on axioms: [propext, Quot.sound]
+'CST2.V17Rank.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Rank.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Rank.prob_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Rank.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Rank 7
+
+V17IndexCount.lean 563ffe48fda5c04b2914a96054c3667e73045c80659323d69a0f5ad870d8a6d1
+'CST2.V17Index.choose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17IndexCount 3
+
+V17Round.lean f536ffd7af018748852498c55a6737902d8ca3d3dc7ca4e6fe334d1ef9d17036
+'CST2.V17Round.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Round.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Round.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Round.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Round 4
+
+V17IndexPairs.lean 2929145fd9c037a4b6bb633d6dac6ea9d1e84c5396257310aad846fcabf03638
+'CST2.V17Index.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.possibilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17IndexPairs 5
+
+V17LoadStep.lean 417629676e4365f38d1b191ab4b2dcf203c06144f3e4f7d2f4413fa325b5baff
+'CST2.V17Load.layer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17LoadStep 7
+
+V17InstancesDef.lean 024928ed7d4aa76cd0a086c2d5c9d67b93e5fd8dfcf78352b54a4cd850dde278
+'CST2.V17Instances.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Instances.apply_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17InstancesDef 2
+
+V17KLSlice.lean 3e2e0d6eddccb4224c87f711e56fb846ca7ddd65732c5cc5e61e3b545a68a934
+'CST2.V17Slice.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Slice.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Slice.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Slice.mix_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Slice.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Slice.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Slice.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17KLSlice 7
+
+V17Finish.lean 333f5999d178d681d64850a994ce632cb025e444a19810e13ef4ed7f7441384a
+'CST2.V17Finish.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Finish.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Finish.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Finish 3
+
+V17IndexSum.lean a876748fef4cd4fab273bc6c79df8d00fe3211da323b6de2fb839e09c0a9f4f8
+'CST2.V17Index.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17IndexSum 3
+
+V17LineBase.lean 22f035935a5397e8ce6bd193ae0c25ae087674f7a7d68d2f5c4cfbb2c05de073
+'CST2.V17Line.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.matches_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.unique_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.log_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.fee_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17LineBase 10
+
+V17Load.lean 80eefeff1eefd16d437212c9b93d90e387e0c185ca7895cd633a458dcfa8b5e9
+'CST2.V17Load.first_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Load.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Load 5
+
+V17RowPair.lean 50690377fca5c3c1a097e41126304f0e0e7f1c70ba5a19e544e48c1392cd09c2
+'CST2.V17Row.mixed_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowPair 2
+
+V17RowDefs.lean ad35301c58f1661bc0fdbdc48b17369a524a969e974c77947019c9c67bbebc25
+'CST2.V17Row.fee_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowDefs 1
+
+V17TiltBase.lean dbad1b205076f4ffd0997235f39943880cfa16cac79cb89e37e9ae7c9e8225ca
+'CST2.V17Tilt.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Tilt.unfold_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Tilt.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Tilt.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17TiltBase 4
+
+V17Local.lean 9a79dc77c6dd1bfcf378562ace6f6c0bb7f7a2fe65a30d7ab0b783427115ed2a
+'CST2.V17Local.convert_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Local.reverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Local.mean_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Local.local_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Local.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Local 5
+
+V17IndexCover.lean 259166b2713cb54befbb7594cc30ba8f07decc09983b5ab8e5c6008f87481fd1
+'CST2.V17Index.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Index.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17IndexCover 2
+
+V17Order.lean f2e2cd100cce5765e3cd6e89ade2e266dd41d4ee3635cae5a78ec6ff42fac166
+'CST2.V17Order.get' does not depend on any axioms
+'CST2.V17Order.len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Order.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Order.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Order.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Order.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Order.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Order.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Order 8
+
+V17LineRow.lean 120584f66a7196e1776b09f7eaff9feddb3c442faf38f67f34bbdd30b62fa14e
+'CST2.V17Line.atom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.per_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Line.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17LineRow 7
+
+V17RowScore.lean fe466ef7dfee0f5bd088c91ee4049ee389c0180130b3e3c40be24a1a00995719
+'CST2.V17Row.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowScore 3
+
+V17RowSlice.lean 53ae2bcd06cbf35df95a4c5312e47d4988099acea52844c7cde20d6160dfa967
+'CST2.V17Row.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.cap_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowSlice 5
+
+V17Tilt.lean 81a93a39f33bd67f931eacdb0bb010a78358ce27cd4a7ce7120107bacbd91339
+'CST2.V17Tilt.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Tilt.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Tilt 2
+
+V17Index.lean 288138696a3409b9179074b4eb3bf7008efccc76cdc847b868dd75abd030f694
+'CST2.V17Index.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Index 1
+
+V17Prior.lean e03969db6919d9830050b8c85c3b332fcebb6d1d92ce5d2a61e8ab9e601250df
+'CST2.V17Prior.nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Prior.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Prior.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Prior 3
+
+V17Row.lean 48fb65f7ac2f078f2c3183c079287c785e787eeaff5e4f09295d2cac9d90415b
+'CST2.V17Row.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Row 5
+
+V17RowCap.lean 8d112a66637253543763adf3eaa9cfe0072b62ebc09c2acb735e014a4d68c2d3
+'CST2.V17Row.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowCap 2
+
+V17Line.lean f6be7f4a7892222282619487c4629096621f03ba2240be254dbe28c50fc16375
+'CST2.V17Line.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Line 1
+
+V17Walk.lean 4c96a0ed65b8bbb8241b89d55d908646270bb53659d011e3bff4b8e8bc81f802
+'CST2.V17Walk.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Walk.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Walk.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Walk 3
+
+V17RowMass.lean b589eaaca2706c6b88654652121ff86cbcbe9157407877a5ded9394119627246
+'CST2.V17Row.wnn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.znn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.prior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowMass 5
+
+V17RowLog.lean 768b4eeea79fca92fea2c699992c826ccf50994ac82d5821e5e0d3dc3a018d16
+'CST2.V17Row.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.same_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowLog 3
+
+V17Entropy.lean 6b59ba4ed24a240605d138630b0ff654142b983aaf784984970877c81a88c7d6
+'CST2.V17Walk.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Walk.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Walk.all_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Walk.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Walk.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17Entropy 5
+
+V17RowModel.lean b361c7d234edf6de2405b658c74af82901fbadc3368925ef5b9eca71214c5c1a
+'CST2.V17Row.monotone_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.V17Row.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS V17RowModel 2
+PASS 76 modules, 346 theorems

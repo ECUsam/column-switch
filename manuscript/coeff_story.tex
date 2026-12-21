@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1pt]
+  \node at (3.23,1.20) {Can change with the sampled columns};
+  \node at (8.94,1.20) {Invariant};
+  \foreach \j in {0,1,2}{
+    \draw[black!55,dashed,line width=.45pt]
+      (2.20*\j,0) rectangle ++(2.06,.78);
+    \node at (2.20*\j+1.03,.39) {$g_{\j}$};}
+  \draw[accent,line width=.95pt] (6.81,0) rectangle ++(2.06,.78);
+  \node[text=accent] at (7.84,.39) {$\boldsymbol{g_3}$};
+  \draw[black!80,line width=.75pt] (9.01,0) rectangle ++(2.06,.78);
+  \node at (10.04,.39) {$g_4$};
+  \draw[accent,-{Stealth[length=3.5pt]}] (7.84,-.36)--(7.84,-.04);
+  \node[text=accent] at (7.84,-.60) {Sent before sampling};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{For a fixed candidate and direction, the update
+$\langle P_t\Delta,P_t x\rangle$ has degree at most two. Of the two
+invariant coefficients, only $g_3$ can distinguish equal halves
+$(u,u)$ from zero, since then $g_4=0$ and
+$g_3=-\langle h_1,u\rangle$.}\label{fig:slots}
+\end{figure}

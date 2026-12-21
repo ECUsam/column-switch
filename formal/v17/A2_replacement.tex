@@ -1,0 +1,39 @@
+% Replace only the proof of Lemma A.2. Keep the original definition of F_r.
+\begin{proof}
+The case $r=0$ is immediate. Fix $z_r,\ldots,z_{R-1}$ and write
+$x_i=z_i$ for $0\le i<r$. By row reduction from the right, take
+equations with distinct rightmost pivots $p_0>\cdots>p_{r-1}$
+in $A$, numbered from column zero. In row $j$ the largest exponent
+of $x_i$ is $p_j+i+2$.
+
+Choose positive integer weights by clearing denominators in the ratios
+\[
+ \frac{w_t}{w_{t-1}}=\frac{N_t}{N_t+2},\qquad
+ N_t=2(p_t+t+1)+1,\qquad 1\le t<r .
+\]
+For $L_i(X)=(X+i+2)w_i$ we have
+\[
+ L_t(X)-L_{t-1}(X)
+ =\frac{w_{t-1}}{N_t+2}\bigl(2(p_t-X)+1\bigr).
+\]
+At $X=p_j$ this is positive for $t\le j$ and negative for $t>j$.
+Thus row $j$ has a unique term of greatest weight, a nonzero multiple
+of $x_j^{d_j}$ with $d_j=p_j+j+2\le m+1$. Lower columns and affine
+terms have smaller weight in each variable. The comparisons are over
+the integers, independently of the characteristic of $E$.
+
+On the solution set $S\subseteq E^r$ each $x_j^{d_j}$ is therefore a
+linear combination of lower-weight monomials. Induction on
+$\sum_i w_i\alpha_i$ shows that all monomials restrict to the span of
+those with $0\le\alpha_i<d_i$ for every $i$. For each $u\in S$ and
+$v\in S\setminus\{u\}$ choose $i(v)$ with $u_{i(v)}\ne v_{i(v)}$.
+The polynomial
+\[
+ \prod_{v\in S\setminus\{u\}}
+ \frac{x_{i(v)}-v_{i(v)}}{u_{i(v)}-v_{i(v)}}
+\]
+restricts to the indicator of $u$. Hence the span is all of $E^S$,
+so $|S|\le\prod_j d_j\le(m+1)^r$. Dividing by $Q^r$ and averaging
+over the fixed coordinates yields the stronger bound
+$((m+1)/Q)^r\le F_r$.
+\qed\end{proof}

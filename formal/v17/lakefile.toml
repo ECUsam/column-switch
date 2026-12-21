@@ -1,0 +1,2901 @@
+name = "CST2Projection"
+version = "0.18.0"
+defaultTargets = [
+  "Projection",
+  "Switch",
+  "Geometry",
+  "Seed",
+  "Incidence",
+  "Tensor",
+  "Joint",
+  "Packing",
+  "HonestBatch",
+  "ParentBudget",
+  "Degree",
+  "Readout",
+  "Interleaving",
+  "LiftCore",
+  "Theorem44",
+  "Chart",
+  "Residual",
+  "LiftTest",
+  "Anchor",
+  "Separation",
+  "Small",
+  "RecordGeometry",
+  "Lift",
+  "Nominal",
+  "Bind",
+  "Lemma42",
+  "Sampling",
+  "Corollary43",
+  "Adaptive",
+  "Profiles",
+  "HeadBound",
+  "RankGrowth",
+  "Affine",
+  "Retain",
+  "Isolated",
+  "Filtration",
+  "RowSpan",
+  "LowRank",
+  "Core",
+  "Sharpen",
+  "Potential",
+  "Prefix",
+  "LeafTest",
+  "RankFilter",
+  "KeyCharges",
+  "TwoRanks",
+  "PrefixBudget",
+  "AdaptivePrefixes",
+  "Eliminate",
+  "FoldMaps",
+  "AffineBatch",
+  "Normalize",
+  "Greedy",
+  "RankWitness",
+  "Enumerate",
+  "ProductAverage",
+  "LocalFold",
+  "Fit",
+  "Exceptional",
+  "ActualPoints",
+  "Restore",
+  "WitnessMass",
+  "WitnessSet",
+  "WitnessUpper",
+  "WitnessLower",
+  "Thresholds",
+  "SingleReply",
+  "ProfileFit",
+  "EntryBridge",
+  "ReplyModel",
+  "ReplyEvent",
+  "Canonical",
+  "FoldStage",
+  "FoldRecovery",
+  "RankCutoff",
+  "AppendixA3",
+  "DirectionPivots",
+  "DirectionWeights",
+  "DirectionSpan",
+  "DirectionBox",
+  "DirectionRows",
+  "DirectionSlices",
+  "Direction",
+  "OldSample",
+  "Batch28",
+  "CubicLock",
+  "DrawLaw",
+  "BatchLaw",
+  "FoldDraws",
+  "FoldRule",
+  "FiveKeys",
+  "SharpFit",
+  "SharpEntry",
+  "DirectionCompare",
+  "EntryClosed",
+  "AppendixA",
+  "CertTerm",
+  "CertSieve",
+  "CertSum",
+  "CertBudget",
+  "CertCheck",
+  "CertSound",
+  "VerifiedAppendix",
+  "HonestRun",
+  "HonestEnd",
+  "HonestRows",
+  "ReverseFold",
+  "ReverseBatch",
+  "ReverseThree",
+  "ReverseChain",
+  "ReverseEnd",
+  "SwitchPort",
+  "ProtocolPath",
+  "PathEvents",
+  "HeadExtract",
+  "HeadValue",
+  "FinishHead",
+  "HeadRisk",
+  "PathOpening",
+  "TreeFreeze",
+  "TreeCount",
+  "TreeHistory",
+  "FreshKey",
+  "FreshOrder",
+  "TapeFees",
+  "GateMatch",
+  "GateCharge",
+  "GateSplit",
+  "GateOrder",
+  "WorkBudget",
+  "WorkNumbers",
+  "StreamUnion",
+  "StreamCausal",
+  "StreamExtraction",
+  "FreshLedger",
+  "AdaptiveExtraction",
+  "RootBinding",
+  "CausalBinding",
+  "StageFees",
+  "LiveCharge",
+  "ProtocolCharge",
+  "SwitchApply",
+  "StageLocal",
+  "CoupledBudget",
+  "HeadFees",
+  "EndFees",
+  "EdgeRoute",
+  "SharedHead",
+  "PermDraw",
+  "PermDistance",
+  "PermLog",
+  "FramedKey",
+  "PermSteps",
+  "PadKey",
+  "PermPath",
+  "GateReceipt",
+  "GatePath",
+  "GateTiming",
+  "GateLocal",
+  "GateRecall",
+  "GateAssemble",
+  "ReceiptBytes",
+  "KeySchedule",
+  "GateCodec",
+  "GateTape",
+  "LimbSampling",
+  "LimbWords",
+  "LimbProduct",
+  "LimbCutoff",
+  "LimbRate",
+  "OnlineLoss",
+  "OnlineCells",
+  "PermOnline",
+  "PermCells",
+  "PermTape",
+  "PermCoordinates",
+  "IssuedKeys",
+  "TreeMachine",
+  "OnlineExtraction",
+  "BatchWire",
+  "PortWire",
+  "LimbFees",
+  "SlotProof",
+  "ProfileLedger",
+  "SetupUnion",
+  "ConcreteTrace",
+  "FixedProfile",
+  "HeadWire",
+  "PermRational",
+  "PermStrategy",
+  "PermSplit",
+  "PermPaste",
+  "PermGlobal",
+  "PermCompletion",
+  "PermInverse",
+  "PermProgram",
+  "PermCompile",
+  "PermIdeal",
+  "PermBridge",
+  "IdealProfile",
+  "BlockInteger",
+  "BlockRank",
+  "CodeJohnson",
+  "CodeProject",
+  "GeoStep",
+  "GoldGap",
+  "PairSlope",
+  "PhaseRule",
+  "RawTrace",
+  "StreamCell",
+  "TensorBranch",
+  "TensorGate",
+  "TensorMoment",
+  "TreeSlots",
+  "TripleScore",
+  "CodeBounds",
+  "CodeBridge",
+  "CodeRank",
+  "GoldMoment",
+  "GoldPhysical",
+  "GoldTriple",
+  "PairMoment",
+  "PhaseKeys",
+  "RawBuild",
+  "StreamDraw",
+  "TailGroup",
+  "TailScore",
+  "TensorCost",
+  "TensorImage",
+  "TensorMask",
+  "TensorOrders",
+  "TreeProgram",
+  "TripleBalance",
+  "TripleLines",
+  "CodeRS",
+  "CodeSimultaneous",
+  "DenseAffine",
+  "GoldMarks",
+  "PairCondition",
+  "PhaseHook",
+  "RawPaste",
+  "RawRead",
+  "StreamAssign",
+  "TailCluster",
+  "TailRows",
+  "TensorCover",
+  "TensorOrder",
+  "TensorPlane",
+  "TensorTotal",
+  "TensorUniform",
+  "TreeSpent",
+  "TripleUpper",
+  "CodeBear",
+  "DenseList",
+  "DenseMean",
+  "GeoChoose",
+  "LedgerView",
+  "PairJensen",
+  "StreamBound",
+  "StreamFork",
+  "TailLine",
+  "TailTables",
+  "TensorWitness",
+  "CheckedLog",
+  "CodeFullRS",
+  "CodeHead",
+  "DenseCode",
+  "GeoCriterion",
+  "PairBounds",
+  "SetupExposure",
+  "StreamBuild",
+  "TailInputs",
+  "BlockMoment",
+  "DenseRows",
+  "RawProfile",
+  "StreamGlobal",
+  "BlockChain",
+  "BlockSeed",
+  "DenseBridge",
+  "GoldList",
+  "PairRows",
+  "StreamFramed",
+  "BlockTest",
+  "BlockVandermonde",
+  "GoldBits",
+  "StreamPull",
+  "TensorSetup",
+  "BlockDistribution",
+  "FramedProfile",
+  "GeoSmall",
+  "GoldRows",
+  "TensorProfile",
+  "BlockCertified",
+  "BlockIndex",
+  "FramedLayout",
+  "GeoTables",
+  "BlockColumns",
+  "BlockEvents",
+  "GeoSetup",
+  "StreamGroup",
+  "BlockPaper",
+  "GeoPaper",
+  "KeyRefine",
+  "KeyWords",
+  "KeySampler",
+  "ExposureAssembly",
+  "ExposureCells",
+  "ExposureComplete",
+  "ExposureLabels",
+  "ExposureOrder",
+  "ExposureRule",
+  "ExposureSeed",
+  "ExposureTag",
+  "JointBlock",
+  "JointFiber",
+  "JointPlan",
+  "JointReplay",
+  "JointReturn",
+  "JointSelect",
+  "JointSpace",
+  "ExposureCauchy",
+  "ExposureLines",
+  "ExposureMass",
+  "ExposureNodes",
+  "ExposurePair",
+  "ExposureRank",
+  "ExposureRate",
+  "ExposureScalar",
+  "ExposureShift",
+  "ExposureSupport",
+  "ExposureTable",
+  "JointCodec",
+  "JointCoin",
+  "JointCount",
+  "JointSetupSpace",
+  "JointTree",
+  "ExposureDiagonal",
+  "ExposureHistory",
+  "ExposureInvariant",
+  "ExposureLocal",
+  "ExposureMap",
+  "ExposureOne",
+  "ExposurePairs",
+  "ExposureScale",
+  "ExposureSystematic",
+  "JointProgram",
+  "JointWire",
+  "ExposureBack",
+  "ExposureFiber",
+  "ExposureScheme",
+  "ExposureSizes",
+  "ExposureSwiftMatrix",
+  "JointBook",
+  "ExposureDetect",
+  "ExposureMatrix",
+  "ExposureSwift",
+  "JointActual",
+  "ExposureBad",
+  "ExposureSwiftAPI",
+  "JointBare",
+  "ExposureDense",
+  "DenseSetup",
+  "SwiftRows",
+  "SwiftSetup",
+  "SwiftPack",
+  "SetupProduct",
+  "GeneratedSetup",
+  "JointStream",
+  "JointPublic",
+  "GeneratedBridge",
+  "GeneratedRates",
+  "JointPaper",
+  "GeneratedSchedule",
+  "SamplerRead",
+  "StreamPaper",
+  "FramedRates",
+  "AuditBook",
+  "AuditLog",
+  "HeadFrozenPath",
+  "HeadRead",
+  "PhaseBuildRead",
+  "PhaseBuildTurn",
+  "PhaseDeskTime",
+  "PhaseDeskTyped",
+  "ReadGraphPath",
+  "ReadGraphScan",
+  "AuditBookMarks",
+  "AuditBookWire",
+  "AuditErase",
+  "AuditTrace",
+  "HeadAuth",
+  "PhaseBuildEnd",
+  "PhaseBuildSwitch",
+  "PhaseDesk",
+  "ReadGraph",
+  "AuditBookJoint",
+  "AuditBookReplay",
+  "AuditProgram",
+  "HeadFrozen",
+  "OpeningFile",
+  "PhaseBuildOp",
+  "PhaseBuildPath",
+  "PhaseDeskRead",
+  "ReadGraphFrames",
+  "AuditBookProfile",
+  "HeadFrozenRoot",
+  "OpeningEvent",
+  "OpeningRun",
+  "PhaseBuild",
+  "PhaseDeskKeys",
+  "PhaseDeskRates",
+  "ReadGraphFramesSetup",
+  "HeadFrozenFee",
+  "OpeningLift",
+  "OpeningRoot",
+  "PhaseDeskOps",
+  "PhaseVisitEnd",
+  "PhaseVisitSwitch",
+  "ReadGraphFramesExact",
+  "OpeningBound",
+  "PhaseDeskProof",
+  "PhaseVisit",
+  "ProtocolRun",
+  "BearRun",
+  "BearAgreement",
+  "FlowFrame",
+  "FlowGrind",
+  "FlowIdleBook",
+  "FlowIdleCore",
+  "FlowIdleTrace",
+  "FlowNeedBase",
+  "FlowOwner",
+  "FlowSupplyLog",
+  "FuelTreeStamp",
+  "FlowCodec",
+  "FlowCore",
+  "FlowEmitBase",
+  "FlowIdleRun",
+  "FlowLanes",
+  "FlowNeedEnd",
+  "FlowNeedSwitch",
+  "FlowSupply",
+  "FuelTree",
+  "FlowHistory",
+  "FlowIdle",
+  "FlowLanesRead",
+  "FlowNeed",
+  "FlowSupplyEmit",
+  "FlowSupplyStep",
+  "FuelTreeView",
+  "FlowBalance",
+  "FlowEmitEnd",
+  "FlowEmitTurn",
+  "FlowLanesMachine",
+  "FlowReplay",
+  "FlowResult",
+  "FlowSupplyNeed",
+  "FlowSupplyReplay",
+  "FlowSupplySlip",
+  "FlowActual",
+  "FlowCharges",
+  "FlowEmitPath",
+  "FlowLanesSupply",
+  "FlowLocal",
+  "FlowSupplyExact",
+  "FlowDraw",
+  "FlowEmit",
+  "FlowLedger",
+  "FlowWrite",
+  "FlowInsert",
+  "FlowPaper",
+  "FlowUse",
+  "FlowBatch",
+  "FlowCertified",
+  "FlowDelivery",
+  "IssueClaim",
+  "IssueColors",
+  "IssueEnd",
+  "IssueHead",
+  "IssueMapPath",
+  "IssueProtocol",
+  "IssueTurnKeys",
+  "IssueCall",
+  "IssueEndList",
+  "IssueHeadKeys",
+  "IssueLayout",
+  "IssueMap",
+  "IssueTurn",
+  "IssueCursor",
+  "IssueEndFees",
+  "IssueGate",
+  "IssueTurnList",
+  "IssueDegrees",
+  "IssueLive",
+  "IssueProof",
+  "IssueRaw",
+  "IssueRoute",
+  "IssueRun",
+  "IssueBank",
+  "IssueLiveWitness",
+  "IssueRates",
+  "IssueShade",
+  "IssueWrites",
+  "IssueAuto",
+  "IssueRoot",
+  "IssueSchedule",
+  "IssueBear",
+  "IssuePrice",
+  "IssueConcrete",
+  "IssueEvent",
+  "OnlineAsk",
+  "OnlineMenu",
+  "PrefixStable",
+  "OnlineBranch",
+  "OnlineReplay",
+  "OnlineSeen",
+  "OnlineRun",
+  "OnlineEmbed",
+  "OnlineFile",
+  "OnlineFamily",
+  "OnlineWrites",
+  "OnlineBound",
+  "OnlineFork",
+  "OnlineTimeline",
+  "OnlineWalk",
+  "OnlineLive",
+  "OnlineFiling",
+  "OnlineBear",
+  "MotherAdjoint",
+  "MotherAnchor",
+  "MotherBudget",
+  "MotherRoot",
+  "MotherSample",
+  "MotherWire",
+  "MotherTable",
+  "MotherProjection",
+  "MotherJoint",
+  "HybridArkNumbers",
+  "HybridBudget",
+  "HybridDKTParameters",
+  "HybridFreeze",
+  "HybridJohnson",
+  "HybridJohnsonDomain",
+  "HybridLocal",
+  "HybridLocalSetup",
+  "HybridLocalSwitch",
+  "HybridRaw",
+  "HybridTargets",
+  "HybridTargetsCost",
+  "HybridDKTDimension",
+  "HybridDKTScalar",
+  "HybridFreezeCount",
+  "HybridFreezePath",
+  "HybridHistory",
+  "HybridJohnsonCode",
+  "HybridLocalWire",
+  "HybridRawLinks",
+  "HybridArkEstimate",
+  "HybridDKTBridge",
+  "HybridFreezeCost",
+  "HybridFreezePrefix",
+  "HybridJohnsonHead",
+  "HybridLocalMean",
+  "HybridRawWire",
+  "HybridTargetsFrame",
+  "HybridCharge",
+  "HybridDKTHead",
+  "HybridRawFreeze",
+  "HybridTargetsTape",
+  "HybridDKTFee",
+  "HybridExperiment",
+  "Hybrid",
+  "HybridOnline",
+  "HybridArkBridge",
+  "HybridArkHistory",
+  "DualEnd",
+  "DualHead",
+  "DualHeadArk",
+  "DualPackDomain",
+  "DualReady",
+  "DualRows",
+  "DualTurnOrder",
+  "DualTurnWire",
+  "DualWorkScan",
+  "DualEndRates",
+  "DualHeadCount",
+  "DualPackRaw",
+  "DualRowsTail",
+  "DualTurnBlock",
+  "DualWork",
+  "DualEndPort",
+  "DualHeadHistory",
+  "DualJournal",
+  "DualPackBear",
+  "DualTurn",
+  "DualHeadLocal",
+  "DualRegister",
+  "DualTurnContraction",
+  "DualTurnPacket",
+  "DualHeadTape",
+  "DualPacket",
+  "DualDocket",
+  "DualRecover",
+  "DualCharges",
+  "DualCommon",
+  "DualSound",
+  "DualBound",
+  "V16CutRate",
+  "V16Head",
+  "V16ParseSplit",
+  "V16Races",
+  "V16Rank",
+  "V16Read",
+  "V16Schedule",
+  "V16SwitchRate",
+  "V16TailDigits",
+  "V16TailRate",
+  "V16Transport",
+  "V16Menu",
+  "V16ParseBlock",
+  "V16RankOctet",
+  "V16SwitchSheet",
+  "V16TailRow",
+  "V16TailTransfer",
+  "V16Zero",
+  "V16Index",
+  "V16Lists",
+  "V16ParseHead",
+  "V16RankTapes",
+  "V16Switch",
+  "V16SwitchFirst",
+  "V16SwitchLink",
+  "V16TailTap",
+  "V16Ends",
+  "V16ParseWire",
+  "V16Sharing",
+  "V16SwitchMenu",
+  "V16SwitchNext",
+  "V16Tail",
+  "V16ParseItems",
+  "V16RankSetup",
+  "V16SwitchBuild",
+  "V16TailWords",
+  "V16ListCost",
+  "V16Parse",
+  "V16TailShape",
+  "V16TailSplit",
+  "V16ParseView",
+  "V16RankOutput",
+  "V16TailCut",
+  "V16Binding",
+  "V16RankComplete",
+  "V16ListWords",
+  "V16RankRead",
+  "V16Theorem",
+  "V16ParseZeros",
+  "V16RankCapped",
+  "V16Hybrid",
+  "V16RankListed",
+  "V16Loss",
+  "V16Concrete",
+  "V16Connect",
+  "V16Final",
+  "V17AbelPower",
+  "V17Groups",
+  "V17IndexCount",
+  "V17KL",
+  "V17LoadRows",
+  "V17PathDefs",
+  "V17RankCore",
+  "V17Round",
+  "V17RowMix",
+  "V17Turn",
+  "V17AbelLog",
+  "V17Core",
+  "V17Finish",
+  "V17IndexPairs",
+  "V17KLSplit",
+  "V17LoadStep",
+  "V17PathMass",
+  "V17PathSort",
+  "V17Rank",
+  "V17Register",
+  "V17RowAvg",
+  "V17RowPivot",
+  "V17Trim",
+  "V17Abel",
+  "V17IndexSum",
+  "V17InstancesDef",
+  "V17KLSlice",
+  "V17LineBase",
+  "V17Load",
+  "V17PathCount",
+  "V17RowDefs",
+  "V17RowPair",
+  "V17TiltBase",
+  "V17Trace",
+  "V17IndexCover",
+  "V17Instances",
+  "V17LineRow",
+  "V17Local",
+  "V17Order",
+  "V17Path",
+  "V17RowScore",
+  "V17RowSlice",
+  "V17Sum",
+  "V17Tilt",
+  "V17Index",
+  "V17Line",
+  "V17Prior",
+  "V17Row",
+  "V17RowCap",
+  "V17Budget",
+  "V17RowLog",
+  "V17RowMass",
+  "V17Walk",
+  "V17Entropy",
+  "V17RowModel",
+  "V17Cost",
+  "V17Final",
+  "V17Setup",
+  "V17Frozen"
+]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "Switch"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Seed"
+
+[[lean_lib]]
+name = "Incidence"
+
+[[lean_lib]]
+name = "Tensor"
+
+[[lean_lib]]
+name = "Joint"
+
+[[lean_lib]]
+name = "Packing"
+
+[[lean_lib]]
+name = "HonestBatch"
+
+[[lean_lib]]
+name = "ParentBudget"
+
+[[lean_lib]]
+name = "Degree"
+
+[[lean_lib]]
+name = "Readout"
+
+[[lean_lib]]
+name = "Interleaving"
+
+[[lean_lib]]
+name = "LiftCore"
+
+[[lean_lib]]
+name = "Theorem44"
+
+[[lean_lib]]
+name = "Chart"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "LiftTest"
+
+[[lean_lib]]
+name = "Anchor"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
+name = "RecordGeometry"
+
+[[lean_lib]]
+name = "Lift"
+
+[[lean_lib]]
+name = "Nominal"
+
+[[lean_lib]]
+name = "Bind"
+
+[[lean_lib]]
+name = "Lemma42"
+
+[[lean_lib]]
+name = "Sampling"
+
+[[lean_lib]]
+name = "Corollary43"
+
+[[lean_lib]]
+name = "Adaptive"
+
+[[lean_lib]]
+name = "Profiles"
+
+[[lean_lib]]
+name = "HeadBound"
+
+[[lean_lib]]
+name = "RankGrowth"
+
+[[lean_lib]]
+name = "Affine"
+
+[[lean_lib]]
+name = "Retain"
+
+[[lean_lib]]
+name = "Isolated"
+
+[[lean_lib]]
+name = "Filtration"
+
+[[lean_lib]]
+name = "RowSpan"
+
+[[lean_lib]]
+name = "LowRank"
+
+[[lean_lib]]
+name = "Core"
+
+[[lean_lib]]
+name = "Sharpen"
+
+[[lean_lib]]
+name = "Potential"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "LeafTest"
+
+[[lean_lib]]
+name = "RankFilter"
+
+[[lean_lib]]
+name = "KeyCharges"
+
+[[lean_lib]]
+name = "TwoRanks"
+
+[[lean_lib]]
+name = "PrefixBudget"
+
+[[lean_lib]]
+name = "AdaptivePrefixes"
+
+[[lean_lib]]
+name = "Eliminate"
+
+[[lean_lib]]
+name = "FoldMaps"
+
+[[lean_lib]]
+name = "AffineBatch"
+
+[[lean_lib]]
+name = "Normalize"
+
+[[lean_lib]]
+name = "Greedy"
+
+[[lean_lib]]
+name = "RankWitness"
+
+[[lean_lib]]
+name = "Enumerate"
+
+[[lean_lib]]
+name = "ProductAverage"
+
+[[lean_lib]]
+name = "LocalFold"
+
+[[lean_lib]]
+name = "Fit"
+
+[[lean_lib]]
+name = "Exceptional"
+
+[[lean_lib]]
+name = "ActualPoints"
+
+[[lean_lib]]
+name = "Restore"
+
+[[lean_lib]]
+name = "WitnessMass"
+
+[[lean_lib]]
+name = "WitnessSet"
+
+[[lean_lib]]
+name = "WitnessUpper"
+
+[[lean_lib]]
+name = "WitnessLower"
+
+[[lean_lib]]
+name = "Thresholds"
+
+[[lean_lib]]
+name = "SingleReply"
+
+[[lean_lib]]
+name = "ProfileFit"
+
+[[lean_lib]]
+name = "EntryBridge"
+
+[[lean_lib]]
+name = "ReplyModel"
+
+[[lean_lib]]
+name = "ReplyEvent"
+
+[[lean_lib]]
+name = "Canonical"
+
+[[lean_lib]]
+name = "FoldStage"
+
+[[lean_lib]]
+name = "FoldRecovery"
+
+[[lean_lib]]
+name = "RankCutoff"
+
+[[lean_lib]]
+name = "AppendixA3"
+
+[[lean_lib]]
+name = "DirectionPivots"
+
+[[lean_lib]]
+name = "DirectionWeights"
+
+[[lean_lib]]
+name = "DirectionSpan"
+
+[[lean_lib]]
+name = "DirectionBox"
+
+[[lean_lib]]
+name = "DirectionRows"
+
+[[lean_lib]]
+name = "DirectionSlices"
+
+[[lean_lib]]
+name = "Direction"
+
+[[lean_lib]]
+name = "OldSample"
+
+[[lean_lib]]
+name = "Batch28"
+
+[[lean_lib]]
+name = "CubicLock"
+
+[[lean_lib]]
+name = "DrawLaw"
+
+[[lean_lib]]
+name = "BatchLaw"
+
+[[lean_lib]]
+name = "FoldDraws"
+
+[[lean_lib]]
+name = "FoldRule"
+
+[[lean_lib]]
+name = "FiveKeys"
+
+[[lean_lib]]
+name = "SharpFit"
+
+[[lean_lib]]
+name = "SharpEntry"
+
+[[lean_lib]]
+name = "DirectionCompare"
+
+[[lean_lib]]
+name = "EntryClosed"
+
+[[lean_lib]]
+name = "AppendixA"
+
+[[lean_lib]]
+name = "CertTerm"
+
+[[lean_lib]]
+name = "CertSieve"
+
+[[lean_lib]]
+name = "CertSum"
+
+[[lean_lib]]
+name = "CertBudget"
+
+[[lean_lib]]
+name = "CertCheck"
+
+[[lean_lib]]
+name = "CertSound"
+
+[[lean_lib]]
+name = "VerifiedAppendix"
+
+[[lean_lib]]
+name = "HonestRun"
+
+[[lean_lib]]
+name = "HonestEnd"
+
+[[lean_lib]]
+name = "HonestRows"
+
+[[lean_lib]]
+name = "ReverseFold"
+
+[[lean_lib]]
+name = "ReverseBatch"
+
+[[lean_lib]]
+name = "ReverseThree"
+
+[[lean_lib]]
+name = "ReverseChain"
+
+[[lean_lib]]
+name = "ReverseEnd"
+
+[[lean_lib]]
+name = "SwitchPort"
+
+[[lean_lib]]
+name = "ProtocolPath"
+
+[[lean_lib]]
+name = "PathEvents"
+
+[[lean_lib]]
+name = "HeadExtract"
+
+[[lean_lib]]
+name = "HeadValue"
+
+[[lean_lib]]
+name = "FinishHead"
+
+[[lean_lib]]
+name = "HeadRisk"
+
+[[lean_lib]]
+name = "PathOpening"
+
+[[lean_lib]]
+name = "TreeFreeze"
+
+[[lean_lib]]
+name = "TreeCount"
+
+[[lean_lib]]
+name = "TreeHistory"
+
+[[lean_lib]]
+name = "FreshKey"
+
+[[lean_lib]]
+name = "FreshOrder"
+
+[[lean_lib]]
+name = "TapeFees"
+
+[[lean_lib]]
+name = "GateMatch"
+
+[[lean_lib]]
+name = "GateCharge"
+
+[[lean_lib]]
+name = "GateSplit"
+
+[[lean_lib]]
+name = "GateOrder"
+
+[[lean_lib]]
+name = "WorkBudget"
+
+[[lean_lib]]
+name = "WorkNumbers"
+
+[[lean_lib]]
+name = "StreamUnion"
+
+[[lean_lib]]
+name = "StreamCausal"
+
+[[lean_lib]]
+name = "StreamExtraction"
+
+[[lean_lib]]
+name = "FreshLedger"
+
+[[lean_lib]]
+name = "AdaptiveExtraction"
+
+[[lean_lib]]
+name = "RootBinding"
+
+[[lean_lib]]
+name = "CausalBinding"
+
+[[lean_lib]]
+name = "StageFees"
+
+[[lean_lib]]
+name = "LiveCharge"
+
+[[lean_lib]]
+name = "ProtocolCharge"
+
+[[lean_lib]]
+name = "SwitchApply"
+
+[[lean_lib]]
+name = "StageLocal"
+
+[[lean_lib]]
+name = "CoupledBudget"
+
+[[lean_lib]]
+name = "HeadFees"
+
+[[lean_lib]]
+name = "EndFees"
+
+[[lean_lib]]
+name = "EdgeRoute"
+
+[[lean_lib]]
+name = "SharedHead"
+
+[[lean_lib]]
+name = "PermDraw"
+
+[[lean_lib]]
+name = "PermDistance"
+
+[[lean_lib]]
+name = "PermLog"
+
+[[lean_lib]]
+name = "FramedKey"
+
+[[lean_lib]]
+name = "PermSteps"
+
+[[lean_lib]]
+name = "PadKey"
+
+[[lean_lib]]
+name = "PermPath"
+
+[[lean_lib]]
+name = "GateReceipt"
+
+[[lean_lib]]
+name = "GatePath"
+
+[[lean_lib]]
+name = "GateTiming"
+
+[[lean_lib]]
+name = "GateLocal"
+
+[[lean_lib]]
+name = "GateRecall"
+
+[[lean_lib]]
+name = "GateAssemble"
+
+[[lean_lib]]
+name = "ReceiptBytes"
+
+[[lean_lib]]
+name = "KeySchedule"
+
+[[lean_lib]]
+name = "GateCodec"
+
+[[lean_lib]]
+name = "GateTape"
+
+[[lean_lib]]
+name = "LimbSampling"
+
+[[lean_lib]]
+name = "LimbWords"
+
+[[lean_lib]]
+name = "LimbProduct"
+
+[[lean_lib]]
+name = "LimbCutoff"
+
+[[lean_lib]]
+name = "LimbRate"
+
+[[lean_lib]]
+name = "OnlineLoss"
+
+[[lean_lib]]
+name = "OnlineCells"
+
+[[lean_lib]]
+name = "PermOnline"
+
+[[lean_lib]]
+name = "PermCells"
+
+[[lean_lib]]
+name = "PermTape"
+
+[[lean_lib]]
+name = "PermCoordinates"
+
+[[lean_lib]]
+name = "IssuedKeys"
+
+[[lean_lib]]
+name = "TreeMachine"
+
+[[lean_lib]]
+name = "OnlineExtraction"
+
+[[lean_lib]]
+name = "BatchWire"
+
+[[lean_lib]]
+name = "PortWire"
+
+[[lean_lib]]
+name = "LimbFees"
+
+[[lean_lib]]
+name = "SlotProof"
+
+[[lean_lib]]
+name = "ProfileLedger"
+
+[[lean_lib]]
+name = "SetupUnion"
+
+[[lean_lib]]
+name = "ConcreteTrace"
+
+[[lean_lib]]
+name = "FixedProfile"
+
+[[lean_lib]]
+name = "HeadWire"
+
+[[lean_lib]]
+name = "PermRational"
+
+[[lean_lib]]
+name = "PermStrategy"
+
+[[lean_lib]]
+name = "PermSplit"
+
+[[lean_lib]]
+name = "PermPaste"
+
+[[lean_lib]]
+name = "PermGlobal"
+
+[[lean_lib]]
+name = "PermCompletion"
+
+[[lean_lib]]
+name = "PermInverse"
+
+[[lean_lib]]
+name = "PermProgram"
+
+[[lean_lib]]
+name = "PermCompile"
+
+[[lean_lib]]
+name = "PermIdeal"
+
+[[lean_lib]]
+name = "PermBridge"
+
+[[lean_lib]]
+name = "IdealProfile"
+
+[[lean_lib]]
+name = "BlockInteger"
+
+[[lean_lib]]
+name = "BlockRank"
+
+[[lean_lib]]
+name = "CodeJohnson"
+
+[[lean_lib]]
+name = "CodeProject"
+
+[[lean_lib]]
+name = "GeoStep"
+
+[[lean_lib]]
+name = "GoldGap"
+
+[[lean_lib]]
+name = "PairSlope"
+
+[[lean_lib]]
+name = "PhaseRule"
+
+[[lean_lib]]
+name = "RawTrace"
+
+[[lean_lib]]
+name = "StreamCell"
+
+[[lean_lib]]
+name = "TensorBranch"
+
+[[lean_lib]]
+name = "TensorGate"
+
+[[lean_lib]]
+name = "TensorMoment"
+
+[[lean_lib]]
+name = "TreeSlots"
+
+[[lean_lib]]
+name = "TripleScore"
+
+[[lean_lib]]
+name = "CodeBounds"
+
+[[lean_lib]]
+name = "CodeBridge"
+
+[[lean_lib]]
+name = "CodeRank"
+
+[[lean_lib]]
+name = "GoldMoment"
+
+[[lean_lib]]
+name = "GoldPhysical"
+
+[[lean_lib]]
+name = "GoldTriple"
+
+[[lean_lib]]
+name = "PairMoment"
+
+[[lean_lib]]
+name = "PhaseKeys"
+
+[[lean_lib]]
+name = "RawBuild"
+
+[[lean_lib]]
+name = "StreamDraw"
+
+[[lean_lib]]
+name = "TailGroup"
+
+[[lean_lib]]
+name = "TailScore"
+
+[[lean_lib]]
+name = "TensorCost"
+
+[[lean_lib]]
+name = "TensorImage"
+
+[[lean_lib]]
+name = "TensorMask"
+
+[[lean_lib]]
+name = "TensorOrders"
+
+[[lean_lib]]
+name = "TreeProgram"
+
+[[lean_lib]]
+name = "TripleBalance"
+
+[[lean_lib]]
+name = "TripleLines"
+
+[[lean_lib]]
+name = "CodeRS"
+
+[[lean_lib]]
+name = "CodeSimultaneous"
+
+[[lean_lib]]
+name = "DenseAffine"
+
+[[lean_lib]]
+name = "GoldMarks"
+
+[[lean_lib]]
+name = "PairCondition"
+
+[[lean_lib]]
+name = "PhaseHook"
+
+[[lean_lib]]
+name = "RawPaste"
+
+[[lean_lib]]
+name = "RawRead"
+
+[[lean_lib]]
+name = "StreamAssign"
+
+[[lean_lib]]
+name = "TailCluster"
+
+[[lean_lib]]
+name = "TailRows"
+
+[[lean_lib]]
+name = "TensorCover"
+
+[[lean_lib]]
+name = "TensorOrder"
+
+[[lean_lib]]
+name = "TensorPlane"
+
+[[lean_lib]]
+name = "TensorTotal"
+
+[[lean_lib]]
+name = "TensorUniform"
+
+[[lean_lib]]
+name = "TreeSpent"
+
+[[lean_lib]]
+name = "TripleUpper"
+
+[[lean_lib]]
+name = "CodeBear"
+
+[[lean_lib]]
+name = "DenseList"
+
+[[lean_lib]]
+name = "DenseMean"
+
+[[lean_lib]]
+name = "GeoChoose"
+
+[[lean_lib]]
+name = "LedgerView"
+
+[[lean_lib]]
+name = "PairJensen"
+
+[[lean_lib]]
+name = "StreamBound"
+
+[[lean_lib]]
+name = "StreamFork"
+
+[[lean_lib]]
+name = "TailLine"
+
+[[lean_lib]]
+name = "TailTables"
+
+[[lean_lib]]
+name = "TensorWitness"
+
+[[lean_lib]]
+name = "CheckedLog"
+
+[[lean_lib]]
+name = "CodeFullRS"
+
+[[lean_lib]]
+name = "CodeHead"
+
+[[lean_lib]]
+name = "DenseCode"
+
+[[lean_lib]]
+name = "GeoCriterion"
+
+[[lean_lib]]
+name = "PairBounds"
+
+[[lean_lib]]
+name = "SetupExposure"
+
+[[lean_lib]]
+name = "StreamBuild"
+
+[[lean_lib]]
+name = "TailInputs"
+
+[[lean_lib]]
+name = "BlockMoment"
+
+[[lean_lib]]
+name = "DenseRows"
+
+[[lean_lib]]
+name = "RawProfile"
+
+[[lean_lib]]
+name = "StreamGlobal"
+
+[[lean_lib]]
+name = "BlockChain"
+
+[[lean_lib]]
+name = "BlockSeed"
+
+[[lean_lib]]
+name = "DenseBridge"
+
+[[lean_lib]]
+name = "GoldList"
+
+[[lean_lib]]
+name = "PairRows"
+
+[[lean_lib]]
+name = "StreamFramed"
+
+[[lean_lib]]
+name = "BlockTest"
+
+[[lean_lib]]
+name = "BlockVandermonde"
+
+[[lean_lib]]
+name = "GoldBits"
+
+[[lean_lib]]
+name = "StreamPull"
+
+[[lean_lib]]
+name = "TensorSetup"
+
+[[lean_lib]]
+name = "BlockDistribution"
+
+[[lean_lib]]
+name = "FramedProfile"
+
+[[lean_lib]]
+name = "GeoSmall"
+
+[[lean_lib]]
+name = "GoldRows"
+
+[[lean_lib]]
+name = "TensorProfile"
+
+[[lean_lib]]
+name = "BlockCertified"
+
+[[lean_lib]]
+name = "BlockIndex"
+
+[[lean_lib]]
+name = "FramedLayout"
+
+[[lean_lib]]
+name = "GeoTables"
+
+[[lean_lib]]
+name = "BlockColumns"
+
+[[lean_lib]]
+name = "BlockEvents"
+
+[[lean_lib]]
+name = "GeoSetup"
+
+[[lean_lib]]
+name = "StreamGroup"
+
+[[lean_lib]]
+name = "BlockPaper"
+
+[[lean_lib]]
+name = "GeoPaper"
+
+[[lean_lib]]
+name = "KeyRefine"
+
+[[lean_lib]]
+name = "KeyWords"
+
+[[lean_lib]]
+name = "KeySampler"
+
+[[lean_lib]]
+name = "ExposureAssembly"
+
+[[lean_lib]]
+name = "ExposureCells"
+
+[[lean_lib]]
+name = "ExposureComplete"
+
+[[lean_lib]]
+name = "ExposureLabels"
+
+[[lean_lib]]
+name = "ExposureOrder"
+
+[[lean_lib]]
+name = "ExposureRule"
+
+[[lean_lib]]
+name = "ExposureSeed"
+
+[[lean_lib]]
+name = "ExposureTag"
+
+[[lean_lib]]
+name = "JointBlock"
+
+[[lean_lib]]
+name = "JointFiber"
+
+[[lean_lib]]
+name = "JointPlan"
+
+[[lean_lib]]
+name = "JointReplay"
+
+[[lean_lib]]
+name = "JointReturn"
+
+[[lean_lib]]
+name = "JointSelect"
+
+[[lean_lib]]
+name = "JointSpace"
+
+[[lean_lib]]
+name = "ExposureCauchy"
+
+[[lean_lib]]
+name = "ExposureLines"
+
+[[lean_lib]]
+name = "ExposureMass"
+
+[[lean_lib]]
+name = "ExposureNodes"
+
+[[lean_lib]]
+name = "ExposurePair"
+
+[[lean_lib]]
+name = "ExposureRank"
+
+[[lean_lib]]
+name = "ExposureRate"
+
+[[lean_lib]]
+name = "ExposureScalar"
+
+[[lean_lib]]
+name = "ExposureShift"
+
+[[lean_lib]]
+name = "ExposureSupport"
+
+[[lean_lib]]
+name = "ExposureTable"
+
+[[lean_lib]]
+name = "JointCodec"
+
+[[lean_lib]]
+name = "JointCoin"
+
+[[lean_lib]]
+name = "JointCount"
+
+[[lean_lib]]
+name = "JointSetupSpace"
+
+[[lean_lib]]
+name = "JointTree"
+
+[[lean_lib]]
+name = "ExposureDiagonal"
+
+[[lean_lib]]
+name = "ExposureHistory"
+
+[[lean_lib]]
+name = "ExposureInvariant"
+
+[[lean_lib]]
+name = "ExposureLocal"
+
+[[lean_lib]]
+name = "ExposureMap"
+
+[[lean_lib]]
+name = "ExposureOne"
+
+[[lean_lib]]
+name = "ExposurePairs"
+
+[[lean_lib]]
+name = "ExposureScale"
+
+[[lean_lib]]
+name = "ExposureSystematic"
+
+[[lean_lib]]
+name = "JointProgram"
+
+[[lean_lib]]
+name = "JointWire"
+
+[[lean_lib]]
+name = "ExposureBack"
+
+[[lean_lib]]
+name = "ExposureFiber"
+
+[[lean_lib]]
+name = "ExposureScheme"
+
+[[lean_lib]]
+name = "ExposureSizes"
+
+[[lean_lib]]
+name = "ExposureSwiftMatrix"
+
+[[lean_lib]]
+name = "JointBook"
+
+[[lean_lib]]
+name = "ExposureDetect"
+
+[[lean_lib]]
+name = "ExposureMatrix"
+
+[[lean_lib]]
+name = "ExposureSwift"
+
+[[lean_lib]]
+name = "JointActual"
+
+[[lean_lib]]
+name = "ExposureBad"
+
+[[lean_lib]]
+name = "ExposureSwiftAPI"
+
+[[lean_lib]]
+name = "JointBare"
+
+[[lean_lib]]
+name = "ExposureDense"
+
+[[lean_lib]]
+name = "DenseSetup"
+
+[[lean_lib]]
+name = "SwiftRows"
+
+[[lean_lib]]
+name = "SwiftSetup"
+
+[[lean_lib]]
+name = "SwiftPack"
+
+[[lean_lib]]
+name = "SetupProduct"
+
+[[lean_lib]]
+name = "GeneratedSetup"
+
+[[lean_lib]]
+name = "JointStream"
+
+[[lean_lib]]
+name = "JointPublic"
+
+[[lean_lib]]
+name = "GeneratedBridge"
+
+[[lean_lib]]
+name = "GeneratedRates"
+
+[[lean_lib]]
+name = "JointPaper"
+
+[[lean_lib]]
+name = "GeneratedSchedule"
+
+[[lean_lib]]
+name = "SamplerRead"
+
+[[lean_lib]]
+name = "StreamPaper"
+
+[[lean_lib]]
+name = "FramedRates"
+
+[[lean_lib]]
+name = "AuditBook"
+
+[[lean_lib]]
+name = "AuditLog"
+
+[[lean_lib]]
+name = "HeadFrozenPath"
+
+[[lean_lib]]
+name = "HeadRead"
+
+[[lean_lib]]
+name = "PhaseBuildRead"
+
+[[lean_lib]]
+name = "PhaseBuildTurn"
+
+[[lean_lib]]
+name = "PhaseDeskTime"
+
+[[lean_lib]]
+name = "PhaseDeskTyped"
+
+[[lean_lib]]
+name = "ReadGraphPath"
+
+[[lean_lib]]
+name = "ReadGraphScan"
+
+[[lean_lib]]
+name = "AuditBookMarks"
+
+[[lean_lib]]
+name = "AuditBookWire"
+
+[[lean_lib]]
+name = "AuditErase"
+
+[[lean_lib]]
+name = "AuditTrace"
+
+[[lean_lib]]
+name = "HeadAuth"
+
+[[lean_lib]]
+name = "PhaseBuildEnd"
+
+[[lean_lib]]
+name = "PhaseBuildSwitch"
+
+[[lean_lib]]
+name = "PhaseDesk"
+
+[[lean_lib]]
+name = "ReadGraph"
+
+[[lean_lib]]
+name = "AuditBookJoint"
+
+[[lean_lib]]
+name = "AuditBookReplay"
+
+[[lean_lib]]
+name = "AuditProgram"
+
+[[lean_lib]]
+name = "HeadFrozen"
+
+[[lean_lib]]
+name = "OpeningFile"
+
+[[lean_lib]]
+name = "PhaseBuildOp"
+
+[[lean_lib]]
+name = "PhaseBuildPath"
+
+[[lean_lib]]
+name = "PhaseDeskRead"
+
+[[lean_lib]]
+name = "ReadGraphFrames"
+
+[[lean_lib]]
+name = "AuditBookProfile"
+
+[[lean_lib]]
+name = "HeadFrozenRoot"
+
+[[lean_lib]]
+name = "OpeningEvent"
+
+[[lean_lib]]
+name = "OpeningRun"
+
+[[lean_lib]]
+name = "PhaseBuild"
+
+[[lean_lib]]
+name = "PhaseDeskKeys"
+
+[[lean_lib]]
+name = "PhaseDeskRates"
+
+[[lean_lib]]
+name = "ReadGraphFramesSetup"
+
+[[lean_lib]]
+name = "HeadFrozenFee"
+
+[[lean_lib]]
+name = "OpeningLift"
+
+[[lean_lib]]
+name = "OpeningRoot"
+
+[[lean_lib]]
+name = "PhaseDeskOps"
+
+[[lean_lib]]
+name = "PhaseVisitEnd"
+
+[[lean_lib]]
+name = "PhaseVisitSwitch"
+
+[[lean_lib]]
+name = "ReadGraphFramesExact"
+
+[[lean_lib]]
+name = "OpeningBound"
+
+[[lean_lib]]
+name = "PhaseDeskProof"
+
+[[lean_lib]]
+name = "PhaseVisit"
+
+[[lean_lib]]
+name = "ProtocolRun"
+
+[[lean_lib]]
+name = "BearRun"
+
+[[lean_lib]]
+name = "BearAgreement"
+
+[[lean_lib]]
+name = "FlowFrame"
+
+[[lean_lib]]
+name = "FlowGrind"
+
+[[lean_lib]]
+name = "FlowIdleBook"
+
+[[lean_lib]]
+name = "FlowIdleCore"
+
+[[lean_lib]]
+name = "FlowIdleTrace"
+
+[[lean_lib]]
+name = "FlowNeedBase"
+
+[[lean_lib]]
+name = "FlowOwner"
+
+[[lean_lib]]
+name = "FlowSupplyLog"
+
+[[lean_lib]]
+name = "FuelTreeStamp"
+
+[[lean_lib]]
+name = "FlowCodec"
+
+[[lean_lib]]
+name = "FlowCore"
+
+[[lean_lib]]
+name = "FlowEmitBase"
+
+[[lean_lib]]
+name = "FlowIdleRun"
+
+[[lean_lib]]
+name = "FlowLanes"
+
+[[lean_lib]]
+name = "FlowNeedEnd"
+
+[[lean_lib]]
+name = "FlowNeedSwitch"
+
+[[lean_lib]]
+name = "FlowSupply"
+
+[[lean_lib]]
+name = "FuelTree"
+
+[[lean_lib]]
+name = "FlowHistory"
+
+[[lean_lib]]
+name = "FlowIdle"
+
+[[lean_lib]]
+name = "FlowLanesRead"
+
+[[lean_lib]]
+name = "FlowNeed"
+
+[[lean_lib]]
+name = "FlowSupplyEmit"
+
+[[lean_lib]]
+name = "FlowSupplyStep"
+
+[[lean_lib]]
+name = "FuelTreeView"
+
+[[lean_lib]]
+name = "FlowBalance"
+
+[[lean_lib]]
+name = "FlowEmitEnd"
+
+[[lean_lib]]
+name = "FlowEmitTurn"
+
+[[lean_lib]]
+name = "FlowLanesMachine"
+
+[[lean_lib]]
+name = "FlowReplay"
+
+[[lean_lib]]
+name = "FlowResult"
+
+[[lean_lib]]
+name = "FlowSupplyNeed"
+
+[[lean_lib]]
+name = "FlowSupplyReplay"
+
+[[lean_lib]]
+name = "FlowSupplySlip"
+
+[[lean_lib]]
+name = "FlowActual"
+
+[[lean_lib]]
+name = "FlowCharges"
+
+[[lean_lib]]
+name = "FlowEmitPath"
+
+[[lean_lib]]
+name = "FlowLanesSupply"
+
+[[lean_lib]]
+name = "FlowLocal"
+
+[[lean_lib]]
+name = "FlowSupplyExact"
+
+[[lean_lib]]
+name = "FlowDraw"
+
+[[lean_lib]]
+name = "FlowEmit"
+
+[[lean_lib]]
+name = "FlowLedger"
+
+[[lean_lib]]
+name = "FlowWrite"
+
+[[lean_lib]]
+name = "FlowInsert"
+
+[[lean_lib]]
+name = "FlowPaper"
+
+[[lean_lib]]
+name = "FlowUse"
+
+[[lean_lib]]
+name = "FlowBatch"
+
+[[lean_lib]]
+name = "FlowCertified"
+
+[[lean_lib]]
+name = "FlowDelivery"
+
+[[lean_lib]]
+name = "IssueClaim"
+
+[[lean_lib]]
+name = "IssueColors"
+
+[[lean_lib]]
+name = "IssueEnd"
+
+[[lean_lib]]
+name = "IssueHead"
+
+[[lean_lib]]
+name = "IssueMapPath"
+
+[[lean_lib]]
+name = "IssueProtocol"
+
+[[lean_lib]]
+name = "IssueTurnKeys"
+
+[[lean_lib]]
+name = "IssueCall"
+
+[[lean_lib]]
+name = "IssueEndList"
+
+[[lean_lib]]
+name = "IssueHeadKeys"
+
+[[lean_lib]]
+name = "IssueLayout"
+
+[[lean_lib]]
+name = "IssueMap"
+
+[[lean_lib]]
+name = "IssueTurn"
+
+[[lean_lib]]
+name = "IssueCursor"
+
+[[lean_lib]]
+name = "IssueEndFees"
+
+[[lean_lib]]
+name = "IssueGate"
+
+[[lean_lib]]
+name = "IssueTurnList"
+
+[[lean_lib]]
+name = "IssueDegrees"
+
+[[lean_lib]]
+name = "IssueLive"
+
+[[lean_lib]]
+name = "IssueProof"
+
+[[lean_lib]]
+name = "IssueRaw"
+
+[[lean_lib]]
+name = "IssueRoute"
+
+[[lean_lib]]
+name = "IssueRun"
+
+[[lean_lib]]
+name = "IssueBank"
+
+[[lean_lib]]
+name = "IssueLiveWitness"
+
+[[lean_lib]]
+name = "IssueRates"
+
+[[lean_lib]]
+name = "IssueShade"
+
+[[lean_lib]]
+name = "IssueWrites"
+
+[[lean_lib]]
+name = "IssueAuto"
+
+[[lean_lib]]
+name = "IssueRoot"
+
+[[lean_lib]]
+name = "IssueSchedule"
+
+[[lean_lib]]
+name = "IssueBear"
+
+[[lean_lib]]
+name = "IssuePrice"
+
+[[lean_lib]]
+name = "IssueConcrete"
+
+[[lean_lib]]
+name = "IssueEvent"
+
+[[lean_lib]]
+name = "OnlineAsk"
+
+[[lean_lib]]
+name = "OnlineMenu"
+
+[[lean_lib]]
+name = "PrefixStable"
+
+[[lean_lib]]
+name = "OnlineBranch"
+
+[[lean_lib]]
+name = "OnlineReplay"
+
+[[lean_lib]]
+name = "OnlineSeen"
+
+[[lean_lib]]
+name = "OnlineRun"
+
+[[lean_lib]]
+name = "OnlineEmbed"
+
+[[lean_lib]]
+name = "OnlineFile"
+
+[[lean_lib]]
+name = "OnlineFamily"
+
+[[lean_lib]]
+name = "OnlineWrites"
+
+[[lean_lib]]
+name = "OnlineBound"
+
+[[lean_lib]]
+name = "OnlineFork"
+
+[[lean_lib]]
+name = "OnlineTimeline"
+
+[[lean_lib]]
+name = "OnlineWalk"
+
+[[lean_lib]]
+name = "OnlineLive"
+
+[[lean_lib]]
+name = "OnlineFiling"
+
+[[lean_lib]]
+name = "OnlineBear"
+
+[[lean_lib]]
+name = "MotherAdjoint"
+
+[[lean_lib]]
+name = "MotherAnchor"
+
+[[lean_lib]]
+name = "MotherBudget"
+
+[[lean_lib]]
+name = "MotherRoot"
+
+[[lean_lib]]
+name = "MotherSample"
+
+[[lean_lib]]
+name = "MotherWire"
+
+[[lean_lib]]
+name = "MotherTable"
+
+[[lean_lib]]
+name = "MotherProjection"
+
+[[lean_lib]]
+name = "MotherJoint"
+
+[[lean_lib]]
+name = "HybridArkNumbers"
+
+[[lean_lib]]
+name = "HybridBudget"
+
+[[lean_lib]]
+name = "HybridDKTParameters"
+
+[[lean_lib]]
+name = "HybridFreeze"
+
+[[lean_lib]]
+name = "HybridJohnson"
+
+[[lean_lib]]
+name = "HybridJohnsonDomain"
+
+[[lean_lib]]
+name = "HybridLocal"
+
+[[lean_lib]]
+name = "HybridLocalSetup"
+
+[[lean_lib]]
+name = "HybridLocalSwitch"
+
+[[lean_lib]]
+name = "HybridRaw"
+
+[[lean_lib]]
+name = "HybridTargets"
+
+[[lean_lib]]
+name = "HybridTargetsCost"
+
+[[lean_lib]]
+name = "HybridDKTDimension"
+
+[[lean_lib]]
+name = "HybridDKTScalar"
+
+[[lean_lib]]
+name = "HybridFreezeCount"
+
+[[lean_lib]]
+name = "HybridFreezePath"
+
+[[lean_lib]]
+name = "HybridHistory"
+
+[[lean_lib]]
+name = "HybridJohnsonCode"
+
+[[lean_lib]]
+name = "HybridLocalWire"
+
+[[lean_lib]]
+name = "HybridRawLinks"
+
+[[lean_lib]]
+name = "HybridArkEstimate"
+
+[[lean_lib]]
+name = "HybridDKTBridge"
+
+[[lean_lib]]
+name = "HybridFreezeCost"
+
+[[lean_lib]]
+name = "HybridFreezePrefix"
+
+[[lean_lib]]
+name = "HybridJohnsonHead"
+
+[[lean_lib]]
+name = "HybridLocalMean"
+
+[[lean_lib]]
+name = "HybridRawWire"
+
+[[lean_lib]]
+name = "HybridTargetsFrame"
+
+[[lean_lib]]
+name = "HybridCharge"
+
+[[lean_lib]]
+name = "HybridDKTHead"
+
+[[lean_lib]]
+name = "HybridRawFreeze"
+
+[[lean_lib]]
+name = "HybridTargetsTape"
+
+[[lean_lib]]
+name = "HybridDKTFee"
+
+[[lean_lib]]
+name = "HybridExperiment"
+
+[[lean_lib]]
+name = "Hybrid"
+
+[[lean_lib]]
+name = "HybridOnline"
+
+[[lean_lib]]
+name = "HybridArkBridge"
+
+[[lean_lib]]
+name = "HybridArkHistory"
+
+[[lean_lib]]
+name = "ArkLib"
+roots = ["ArkLib.Data.CodingTheory.HiddenDerivative.Interpolation.FirstOrder.ListBound"]
+
+[[lean_lib]]
+name = "DualEnd"
+
+[[lean_lib]]
+name = "DualHead"
+
+[[lean_lib]]
+name = "DualHeadArk"
+
+[[lean_lib]]
+name = "DualPackDomain"
+
+[[lean_lib]]
+name = "DualReady"
+
+[[lean_lib]]
+name = "DualRows"
+
+[[lean_lib]]
+name = "DualTurnOrder"
+
+[[lean_lib]]
+name = "DualTurnWire"
+
+[[lean_lib]]
+name = "DualWorkScan"
+
+[[lean_lib]]
+name = "DualEndRates"
+
+[[lean_lib]]
+name = "DualHeadCount"
+
+[[lean_lib]]
+name = "DualPackRaw"
+
+[[lean_lib]]
+name = "DualRowsTail"
+
+[[lean_lib]]
+name = "DualTurnBlock"
+
+[[lean_lib]]
+name = "DualWork"
+
+[[lean_lib]]
+name = "DualEndPort"
+
+[[lean_lib]]
+name = "DualHeadHistory"
+
+[[lean_lib]]
+name = "DualJournal"
+
+[[lean_lib]]
+name = "DualPackBear"
+
+[[lean_lib]]
+name = "DualTurn"
+
+[[lean_lib]]
+name = "DualHeadLocal"
+
+[[lean_lib]]
+name = "DualRegister"
+
+[[lean_lib]]
+name = "DualTurnContraction"
+
+[[lean_lib]]
+name = "DualTurnPacket"
+
+[[lean_lib]]
+name = "DualHeadTape"
+
+[[lean_lib]]
+name = "DualPacket"
+
+[[lean_lib]]
+name = "DualDocket"
+
+[[lean_lib]]
+name = "DualRecover"
+
+[[lean_lib]]
+name = "DualCharges"
+
+[[lean_lib]]
+name = "DualCommon"
+
+[[lean_lib]]
+name = "DualSound"
+
+[[lean_lib]]
+name = "DualBound"
+
+[[lean_lib]]
+name = "V16CutRate"
+
+[[lean_lib]]
+name = "V16Head"
+
+[[lean_lib]]
+name = "V16ParseSplit"
+
+[[lean_lib]]
+name = "V16Races"
+
+[[lean_lib]]
+name = "V16Rank"
+
+[[lean_lib]]
+name = "V16Read"
+
+[[lean_lib]]
+name = "V16Schedule"
+
+[[lean_lib]]
+name = "V16SwitchRate"
+
+[[lean_lib]]
+name = "V16TailDigits"
+
+[[lean_lib]]
+name = "V16TailRate"
+
+[[lean_lib]]
+name = "V16Transport"
+
+[[lean_lib]]
+name = "V16Menu"
+
+[[lean_lib]]
+name = "V16ParseBlock"
+
+[[lean_lib]]
+name = "V16RankOctet"
+
+[[lean_lib]]
+name = "V16SwitchSheet"
+
+[[lean_lib]]
+name = "V16TailRow"
+
+[[lean_lib]]
+name = "V16TailTransfer"
+
+[[lean_lib]]
+name = "V16Zero"
+
+[[lean_lib]]
+name = "V16Index"
+
+[[lean_lib]]
+name = "V16Lists"
+
+[[lean_lib]]
+name = "V16ParseHead"
+
+[[lean_lib]]
+name = "V16RankTapes"
+
+[[lean_lib]]
+name = "V16Switch"
+
+[[lean_lib]]
+name = "V16SwitchFirst"
+
+[[lean_lib]]
+name = "V16SwitchLink"
+
+[[lean_lib]]
+name = "V16TailTap"
+
+[[lean_lib]]
+name = "V16Ends"
+
+[[lean_lib]]
+name = "V16ParseWire"
+
+[[lean_lib]]
+name = "V16Sharing"
+
+[[lean_lib]]
+name = "V16SwitchMenu"
+
+[[lean_lib]]
+name = "V16SwitchNext"
+
+[[lean_lib]]
+name = "V16Tail"
+
+[[lean_lib]]
+name = "V16ParseItems"
+
+[[lean_lib]]
+name = "V16RankSetup"
+
+[[lean_lib]]
+name = "V16SwitchBuild"
+
+[[lean_lib]]
+name = "V16TailWords"
+
+[[lean_lib]]
+name = "V16ListCost"
+
+[[lean_lib]]
+name = "V16Parse"
+
+[[lean_lib]]
+name = "V16TailShape"
+
+[[lean_lib]]
+name = "V16TailSplit"
+
+[[lean_lib]]
+name = "V16ParseView"
+
+[[lean_lib]]
+name = "V16RankOutput"
+
+[[lean_lib]]
+name = "V16TailCut"
+
+[[lean_lib]]
+name = "V16Binding"
+
+[[lean_lib]]
+name = "V16RankComplete"
+
+[[lean_lib]]
+name = "V16ListWords"
+
+[[lean_lib]]
+name = "V16RankRead"
+
+[[lean_lib]]
+name = "V16Theorem"
+
+[[lean_lib]]
+name = "V16ParseZeros"
+
+[[lean_lib]]
+name = "V16RankCapped"
+
+[[lean_lib]]
+name = "V16Hybrid"
+
+[[lean_lib]]
+name = "V16RankListed"
+
+[[lean_lib]]
+name = "V16Loss"
+
+[[lean_lib]]
+name = "V16Concrete"
+
+[[lean_lib]]
+name = "V16Connect"
+
+[[lean_lib]]
+name = "V16Final"
+
+[[lean_lib]]
+name = "V17AbelPower"
+
+[[lean_lib]]
+name = "V17Groups"
+
+[[lean_lib]]
+name = "V17IndexCount"
+
+[[lean_lib]]
+name = "V17KL"
+
+[[lean_lib]]
+name = "V17LoadRows"
+
+[[lean_lib]]
+name = "V17PathDefs"
+
+[[lean_lib]]
+name = "V17RankCore"
+
+[[lean_lib]]
+name = "V17Round"
+
+[[lean_lib]]
+name = "V17RowMix"
+
+[[lean_lib]]
+name = "V17Turn"
+
+[[lean_lib]]
+name = "V17AbelLog"
+
+[[lean_lib]]
+name = "V17Core"
+
+[[lean_lib]]
+name = "V17Finish"
+
+[[lean_lib]]
+name = "V17IndexPairs"
+
+[[lean_lib]]
+name = "V17KLSplit"
+
+[[lean_lib]]
+name = "V17LoadStep"
+
+[[lean_lib]]
+name = "V17PathMass"
+
+[[lean_lib]]
+name = "V17PathSort"
+
+[[lean_lib]]
+name = "V17Rank"
+
+[[lean_lib]]
+name = "V17Register"
+
+[[lean_lib]]
+name = "V17RowAvg"
+
+[[lean_lib]]
+name = "V17RowPivot"
+
+[[lean_lib]]
+name = "V17Trim"
+
+[[lean_lib]]
+name = "V17Abel"
+
+[[lean_lib]]
+name = "V17IndexSum"
+
+[[lean_lib]]
+name = "V17InstancesDef"
+
+[[lean_lib]]
+name = "V17KLSlice"
+
+[[lean_lib]]
+name = "V17LineBase"
+
+[[lean_lib]]
+name = "V17Load"
+
+[[lean_lib]]
+name = "V17PathCount"
+
+[[lean_lib]]
+name = "V17RowDefs"
+
+[[lean_lib]]
+name = "V17RowPair"
+
+[[lean_lib]]
+name = "V17TiltBase"
+
+[[lean_lib]]
+name = "V17Trace"
+
+[[lean_lib]]
+name = "V17IndexCover"
+
+[[lean_lib]]
+name = "V17Instances"
+
+[[lean_lib]]
+name = "V17LineRow"
+
+[[lean_lib]]
+name = "V17Local"
+
+[[lean_lib]]
+name = "V17Order"
+
+[[lean_lib]]
+name = "V17Path"
+
+[[lean_lib]]
+name = "V17RowScore"
+
+[[lean_lib]]
+name = "V17RowSlice"
+
+[[lean_lib]]
+name = "V17Sum"
+
+[[lean_lib]]
+name = "V17Tilt"
+
+[[lean_lib]]
+name = "V17Index"
+
+[[lean_lib]]
+name = "V17Line"
+
+[[lean_lib]]
+name = "V17Prior"
+
+[[lean_lib]]
+name = "V17Row"
+
+[[lean_lib]]
+name = "V17RowCap"
+
+[[lean_lib]]
+name = "V17Budget"
+
+[[lean_lib]]
+name = "V17RowLog"
+
+[[lean_lib]]
+name = "V17RowMass"
+
+[[lean_lib]]
+name = "V17Walk"
+
+[[lean_lib]]
+name = "V17Entropy"
+
+[[lean_lib]]
+name = "V17RowModel"
+
+[[lean_lib]]
+name = "V17Cost"
+
+[[lean_lib]]
+name = "V17Final"
+
+[[lean_lib]]
+name = "V17Setup"
+
+[[lean_lib]]
+name = "V17Frozen"

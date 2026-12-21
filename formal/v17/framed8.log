@@ -1,0 +1,11 @@
+Revision 8 rebuild from the compiled revision 7 dependencies and first 70 revision 8 modules and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part construction
+Strict verification with 5 jobs of 1 threads each
+
+FramedRates.lean a835584336eeef7bc17fd2d132f76087352ae9f19669e293ef15124b205915c1
+'CST2.FramedRates.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FramedRates.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FramedRates.swift' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FramedRates 3
+PASS 1 modules, 3 theorems

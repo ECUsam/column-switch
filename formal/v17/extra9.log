@@ -1,0 +1,29 @@
+Revision 9 rebuild from the compiled revision 8 modules, first 44 revision 9 modules and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part record
+Strict verification with 5 jobs of 1 threads each
+
+OpeningBound.lean aa6ee0ef1e1580edfafc09c32aaf61e4cd255d442ed48ab6d51d94a88be1d10e
+'CST2.OpeningBound.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OpeningBound 1
+
+OpeningRoot.lean a09cde52f0eb733421f6522a9fc763a4b67b2bdda8f7375896bd3211c1de8373
+'CST2.OpeningRoot.successful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningRoot.authenticated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningRoot.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OpeningRoot 3
+
+ProtocolRun.lean 638c1e2c9d86cf32e3c945a989db27c8236dd6e3e954f2f4529634585b714483
+'CST2.ProtocolRun.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProtocolRun 1
+
+BearRun.lean cceb64fa5db082a07a558884ee7e3b18d8aa61439c111ba534a2205eb8a16e7f
+'CST2.BearRun.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.BearRun.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BearRun 2
+
+BearAgreement.lean 8f9a77f1ff447200c43c4ccbbf8d2a154404e6c5e4c9da7c5ca69066cd5fe528
+'CST2.BearAgreement.exact_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.BearAgreement.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BearAgreement 2
+PASS 5 modules, 9 theorems

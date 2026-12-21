@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1pt]
+  \foreach \x/\part in {4.25/{S\setminus S'},6.20/{S\cap S'},8.15/{S'\setminus S}}{
+    \node at (\x,1.78) {$\part$};}
+  \node at (10.10,1.78) {neither};
+  \foreach \x in {5.225,7.175,9.125}{
+    \draw[black!35,densely dotted] (\x,1.54)--(\x,-.18);}
+  \foreach \y in {1.20,.60,0}{
+    \draw[black!28,line width=.45pt] (3.275,\y)--(11.075,\y);}
+  \node[anchor=east] at (3.02,1.20) {Fix $x$};
+  \node[anchor=east] at (3.02,.60) {Fix $x'$};
+  \node[anchor=east] at (3.02,0) {Choose after sampling};
+  \draw[black!75,line width=2.1pt] (3.275,1.20)--(7.175,1.20);
+  \draw[black!75,line width=2.1pt] (5.225,.60)--(9.125,.60);
+  \draw[accent,line width=2.1pt] (3.275,0)--(9.125,0);
+  \node[anchor=west] at (11.29,1.20) {$S$};
+  \node[anchor=west] at (11.29,.60) {$S'$};
+  \node[anchor=west,text=accent] at (11.29,0) {$S\cup S'$};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{One query to the old table. Columns are grouped by agreement,
+with widths for illustration only. The heavy lines mark the positions
+that pass. Choosing a candidate after seeing the query admits the union
+of the two supports.}\label{fig:choice}
+\end{figure}

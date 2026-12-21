@@ -1,0 +1,337 @@
+Revision 9 rebuild from the isolated 376 compiled dependencies of revision 8 and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part record
+Strict verification with 5 jobs of 1 threads each
+
+HeadFrozenPath.lean 99e4221451e5002e16348d35a842a0a3934654ca889f8120941d5469d5d8279a
+'CST2.HeadFrozenPath.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozenPath.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeadFrozenPath 2
+
+AuditBook.lean 02e98da94008ec18dd8e96188a81cb957c7d670ae8f7e1492781bd144e2a4a72
+'CST2.AuditBook.extras_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBook.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBook.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBook.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditBook 4
+
+PhaseBuildRead.lean 0d01688fb5a31a570f184f59a676bf95cc5f8e51e3adff1762c73fd4dcbee5ff
+'CST2.PhaseBuildRead.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildRead.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuildRead 2
+
+AuditLog.lean 7ccb97dd620de24b10b9ecd3b64446a75d6e91b49103cde41ee9becd84a6c06f
+'CST2.AuditLog.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditLog 1
+
+HeadRead.lean a24686e6094460460793688169016097125220552b152827f7e2a832b2129b1b
+'CST2.HeadRead.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadRead.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadRead.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadRead.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadRead.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadRead.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeadRead 6
+
+ReadGraphPath.lean 0ff1363dd0fd0179ab4c6efcc7ad678d4d8d729d4a278becfce138e82e8e1352
+'CST2.ReadGraphPath.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphPath.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphPath.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphPath.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphPath.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphPath.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphPath.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReadGraphPath 7
+
+PhaseBuildTurn.lean 4966ceabb1828d490d1f9eb9f8950d06839e3b5794335e84498cab3b909e8e1e
+'CST2.PhaseBuildTurn.parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildTurn.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildTurn.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildTurn.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildTurn.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuildTurn 5
+
+PhaseDeskTime.lean 7f24e97023a86f153d36fe3ae667888ceb30327d21f6be0d05fa5385404048e0
+'CST2.PhaseDeskTime.seen_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTime.at_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTime.patch_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTime.before_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTime.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskTime 5
+
+ReadGraphScan.lean e4b7699d9aed37c0145fda116c93a7b142ad2da842c42bce92dea14bda35dc52
+'CST2.ReadGraphScan.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphScan.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphScan.push' depends on axioms: [propext]
+'CST2.ReadGraphScan.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphScan.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphScan.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReadGraphScan 6
+
+PhaseDeskTyped.lean 756bbf5b1473fdf959488dab327ed783c95b2d0c6d5a910c6672d207e9c50824
+'CST2.PhaseDeskTyped.rename_read' depends on axioms: [Quot.sound]
+'CST2.PhaseDeskTyped.rename_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTyped.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTyped.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTyped.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskTyped.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskTyped 6
+
+AuditBookMarks.lean 1e5f9c9fa24040003b8f1061a3c8bd9f50549f95a99aad7a475c68e0ac6f8988
+'CST2.AuditBookMarks.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookMarks.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookMarks.spent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookMarks.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditBookMarks 4
+
+AuditBookWire.lean eafc68b35093187246e170227144fb1078060dfb362c9b31b4f2feb53e7a6ec0
+'CST2.AuditBookWire.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookWire.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookWire.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookWire.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditBookWire 4
+
+AuditErase.lean a76d5b8115e5ab49c811ac0457eae278b3c642319308d96fd75ffeefc702c56f
+'CST2.AuditErase.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.map_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.map_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.map_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditErase.joint_failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditErase 13
+
+AuditTrace.lean fcb74afc7745c8fd4ce2df92e7f2435647ec01090bff303aed61e022a240343c
+'CST2.AuditTrace.logged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditTrace.exactLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditTrace.atChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditTrace 3
+
+HeadAuth.lean c670a6cbb193f579b98616a8b65f0c9cef5873beb66823bf3bbc1d77f2c6d28b
+'CST2.HeadAuth.length_bits' does not depend on any axioms
+'CST2.HeadAuth.inject_bits' does not depend on any axioms
+'CST2.HeadAuth.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadAuth.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadAuth.requested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadAuth.only_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadAuth.auth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadAuth.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadAuth.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeadAuth 9
+
+PhaseBuildEnd.lean 1737e009285030fba0aec40cb726335b2b07d489f22be7ff0318a198a2267421
+'CST2.PhaseBuildEnd.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildEnd.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuildEnd 2
+
+PhaseBuildSwitch.lean 3e183bf948b80757a22f1d4ac266dc57295ddcd68b459938fb805f5ae06a53f6
+'CST2.PhaseBuildSwitch.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuildSwitch 1
+
+PhaseDesk.lean f5850bdb01983886c728d3a44943ef2547202750ee3b1b8ee63645d38675841a
+'CST2.PhaseDesk.same_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.at_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.at_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.aligned_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDesk.aligned_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDesk 8
+
+ReadGraph.lean 6f591966f29044cd5cfe5e03683781d837e2b1af7902b99e92cbda1c78f154d2
+'CST2.ReadGraph.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.of_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraph.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReadGraph 9
+
+AuditBookReplay.lean a9531ed24888b3b5d4ff79b6b8e53b483a1ec875b1be1345c3cee7811268c250
+'CST2.AuditBookReplay.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookReplay.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookReplay.exists_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookReplay.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditBookReplay 4
+
+AuditBookJoint.lean aeaf68dc10c7dc277f9fa8d8381aa4850ea8419372bfcffe335eb1c85630f750
+'CST2.AuditBookJoint.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookJoint.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookJoint.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditBookJoint.ledger_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditBookJoint 4
+
+AuditProgram.lean b420e68971ce275f5c90ae55382040ba52a1c8273e01c5cee9945c0bca42bae5
+'CST2.AuditProgram.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditProgram.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.AuditProgram.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditProgram 3
+
+HeadFrozen.lean c3abc854dd7dbab37e9a3121b63409c744030efed46fd3b525e3a70914dedaaf
+'CST2.HeadFrozen.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.has_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.value_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.body_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.before_registration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.logged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.authenticated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozen.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeadFrozen 14
+
+OpeningFile.lean d2eabc4f229af5157a16df7757eb63fbf98b48bdf0bee877fe43c6b7939ddba8
+'CST2.OpeningFile.unpacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningFile.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningFile.complete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningFile.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OpeningFile 4
+
+PhaseBuildOp.lean 847f4aeb8e4b459160d6552250a160f8bd0de286220c26ceadb786ad57cd69f4
+'CST2.PhaseBuildOp.aligned_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildOp.primitive_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuildOp.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuildOp 3
+
+PhaseBuildPath.lean 0a5e57f2ac79c89ce315fb9956c7c104e09daf08c1f0fcd8d34d9242e8a76a8f
+'CST2.PhaseBuildPath.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuildPath 1
+
+PhaseDeskRead.lean befac9eea03f4a65557d6ab06f062d4797a7f7dd9146a2cb4c63dc2209d483be
+'CST2.PhaseDeskRead.ordinary' depends on axioms: [propext, Quot.sound]
+'CST2.PhaseDeskRead.gated' depends on axioms: [propext, Quot.sound]
+'CST2.PhaseDeskRead.receipt' depends on axioms: [propext, Quot.sound]
+'CST2.PhaseDeskRead.touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRead.no_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRead.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRead.prefix_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRead.fresh_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRead.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskRead 9
+
+AuditBookProfile.lean 8088ac330af3762099177345c89c6c290ea9650700f18ace4f13db1a31feaecd
+'CST2.AuditBookProfile.registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditBookProfile 1
+
+ReadGraphFrames.lean ba4b339a62b46df81fa07c9e31fbb1c021c8f802f5355197cd2af8072c767a2b
+'CST2.ReadGraphFrames.ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFrames.absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFrames.squeezed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFrames.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReadGraphFrames 4
+
+HeadFrozenRoot.lean b390702ea05c254d0bd19ef1ee83dd4737ca5bed0b9e22c995931a4f6197a0f6
+'CST2.HeadFrozenRoot.enumerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozenRoot.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozenRoot.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozenRoot.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeadFrozenRoot 4
+
+OpeningEvent.lean 81ee18993da0327cda9f407c7a30d92f7cbd8ab6661b452326f43f3df0f54b66
+'CST2.OpeningEvent.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningEvent.exact_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningEvent.no_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OpeningEvent 3
+
+OpeningRun.lean e2849a7799e026d8fe32ad8c93fc7e5b2574bd6ca1d810ecc5881857133e4f55
+'CST2.OpeningRun.validGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningRun.iff_parsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningRun.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OpeningRun 3
+
+PhaseBuild.lean e4fd587a8095c51c5bc3d02bd3239fd45d18a33fcf45089d8feaf30a6b4956ba
+'CST2.PhaseBuild.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseBuild.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseBuild 2
+
+PhaseDeskKeys.lean 4f536990216dd00bdf7912a00845104afd79e5394f074d2854a4d4cdf0853e6d
+'CST2.PhaseDeskKeys.key_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskKeys.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskKeys 2
+
+PhaseDeskRates.lean 8ad662e4e965adc877b30a044f586b65a57d370051777c9e87c628411b8881fc
+'CST2.PhaseDeskRates.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.gated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.parsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskRates.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskRates 8
+
+ReadGraphFramesSetup.lean 3e648e22f6bb6e757503c570d777aa72a0c8f60be858d1bb3856b8acd4b143f9
+'CST2.ReadGraphFramesSetup.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesSetup.fit_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesSetup.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesSetup.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesSetup.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesSetup.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesSetup.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReadGraphFramesSetup 7
+
+HeadFrozenFee.lean 529d75d45ec8d2cd4ce1c3bb4b0f8a4d560fdb4b8d939262cc2f3ad706950b89
+'CST2.HeadFrozenFee.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HeadFrozenFee.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeadFrozenFee 2
+
+OpeningLift.lean 50930a36ec9fe49436e3d5035e13740ae02f38b98c514c151125760e426cbf76
+'CST2.OpeningLift.result_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OpeningLift.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OpeningLift 2
+
+PhaseDeskOps.lean 2df80b0651b51b5ffb5042b3acfa2f13cf29da7e4526b42e24bb65af5dbe5b6a
+'CST2.PhaseDeskOps.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskOps.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskOps.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskOps.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskOps.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskOps.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskOps 6
+
+PhaseVisitEnd.lean b2816c1405cb060e1a02abe20815de5c8496444c660458bddfe3c998b86a0ca8
+'CST2.PhaseVisitEnd.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseVisitEnd.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseVisitEnd.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseVisitEnd 3
+
+PhaseVisitSwitch.lean f57590c9f9590d76366f68b38ec72a29153ceca10200e1e865a362f1d6246f3b
+'CST2.PhaseVisitSwitch.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseVisitSwitch 1
+
+PhaseDeskProof.lean 8c982bdbe157baa4876147fc0834f80e3c8febfc9c6a642b11bcf04152a486b7
+'CST2.PhaseDeskProof.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskProof.revisit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskProof.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseDeskProof.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseDeskProof 4
+
+ReadGraphFramesExact.lean 01571fd06c553cb5d379099d7bb2a0c3d92353526d6421e89e382d50ac6ee45b
+'CST2.ReadGraphFramesExact.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesExact.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesExact.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesExact.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesExact.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesExact.exact_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.ReadGraphFramesExact.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReadGraphFramesExact 7
+
+PhaseVisit.lean 6bd199ed92128a9abeca5244924cad0bc728f32ac3b7f9de119e4ceb41a6df33
+'CST2.PhaseVisit.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PhaseVisit.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PhaseVisit 2
+PASS 44 modules, 200 theorems

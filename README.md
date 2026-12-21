@@ -1,57 +1,60 @@
-> **[Hybrid Rev2](hybrid/README.md)** · [Latest paper](hybrid/Column_Switch_Hybrid_Rev2.pdf) · [Dual-anchor Rust crate](hybrid/wide/) · [Reproduction archive](hybrid/Column_Switch_Hybrid_Rev2.zip)
->
-> The Hybrid directory contains the BabyBear and KoalaBear implementation, Linux measurements, frozen Lean V17 development and review history. The root crate and the instructions below cover the earlier Goldilocks baseline.
+# Column Switch
 
-# Column Switch · Simple 4/2/2
+**Multilinear Commitments from Exact Agreement Supports**
 
-[Read the paper](paper/Column_Switch.pdf) · [Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
+[Main paper · 22 pages](hybrid/Column_Switch_Hybrid_Rev2_Main.pdf) · [Full paper · 95 pages](hybrid/Column_Switch_Hybrid_Rev2.pdf) · [LaTeX](manuscript/) · [Rust](hybrid/wide/) · [Lean 4](formal/) · [Experiments](benchmarks/)
 
-A private research implementation of multilinear commitments for a table of 1,048,576 Goldilocks elements. The verifier checks a 20-coordinate evaluation in a cubic extension without reading the input table. The commitment is 56 bytes.
+A prover encodes an entire table, yet opens only a few columns. A high-rate code saves work on the first operation but can make the second expensive. **Can the prover change codes as the message shrinks?**
 
-The prover hashes complete columns of a 32-row encoding. A single anchor and 62 differences reduce the opening to one inner product. Each switch commits eight shorter rows before querying the old table. One early cubic coefficient plus three more coefficients complete the first round. The next two rounds send two coefficients each. After three switches the prover discloses 64 entries and performs six final quadratic rounds.
+Column Switch lets successive tables use different linear codes. Our three-table construction, **Hybrid**, uses a rate-1/4 Reed–Solomon head where encoding dominates. The two smaller tables use sparse mixtures of Reed–Solomon rows. More redundancy there saves queries and leaves more of the proof budget for the first table.
 
-## Quick start
+## How a switch preserves the claim
 
-Use a recent stable 64-bit Rust toolchain. The tested toolchain was Rust 1.99.0 on Windows x64. Run the commands from the checkout root with a fresh `trial` directory. The verifier can run in another process with only the four public files.
+**Which columns agree?** A random projection can hide inconsistencies. We weight each exact agreement set by the probability of hiding its residual space. This lifts scalar list bounds to matrix claims on the same columns. Two independently sampled anchors let the Hybrid extractor use this bound without enumerating the list (§4.1).
 
-```sh
-cargo test --release --locked
-cargo build --release --locked
-mkdir trial
-./target/release/column-switch sample trial/table trial/point
-./target/release/column-switch commit trial/table trial/cm
-./target/release/column-switch open trial/table trial/cm trial/point trial/value trial/proof
-./target/release/column-switch verify trial/cm trial/point trial/value trial/proof
-```
+**When is a candidate fixed?** The prover sends the cubic coefficient of a quartic before the verifier samples columns. Sampling changes the equation but leaves that coefficient intact. Theorem 4.4 proves that degree four is minimal for a separating invariant linear readout in the affine-fold model of §4.2.
 
-The example returns `[7340025, 0, 0]` and `ACCEPT`. The CLI uses SHA-256 and defaults to `--profile low512 --seed 2600`. The sample opening is 98,192 bytes. Run `cargo run --release --locked --example minimal` to reuse one commitment twice. The file CLI recomputes the commitment during opening. Benchmarks retain it in memory.
+**Theorem 5.2** gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751\,t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
 
-## Profiles
+## Hybrid and Plonky3 WHIR
 
-| CLI | Rust profile | First encoder | Draws | Expected commitment + proof |
-| --- | --- | --- | --- | ---: |
-| `base` | Original82 | 32, ten paired layers | 82/55/28/19 | 97.482 KiB |
-| `p79` | Main79 | 32, ten paired layers | 79/55/28/19 | 95.857 KiB |
-| `p78` | Short78 | 32, ten paired layers | 78/55/28/19 | 95.314 KiB |
-| `low512` | Low512 | 512, degree-six EAA and six paired layers | 79/55/28/19 | 95.857 KiB |
+Table 4 compares Hybrid with WHIR-J8, the fastest Johnson schedule we tested below 100 KiB. Both use SHA-256 on eight Linux workers with $2^{20}$ field elements. Each row reports medians over 28 runs. Proving includes commitment, opening and work search, with setup measured separately. Size includes the commitment.
 
-The reference profile in the paper is Main79. Low512 uses the optimized first encoder. The current implementation delays modular reduction in the tails for all four profiles. For compatibility, `Pcs::new(seed)` keeps Original82. Use `Pcs::with_profile(seed, Profile::Low512)` to match the CLI. Set `COL_THREADS=8` before starting a process to use the measured worker count. The runtime default is one.
+| Field | Scheme | Prove (ms) | Verify (ms) | Size (KiB) | Peak RSS (MiB) |
+|---|---|---:|---:|---:|---:|
+| BabyBear | **Hybrid** | **14.26** | 0.675 | 96.60 | **49.9** |
+| BabyBear | WHIR-J8 | 85.02 | **0.461** | 95.80 | 250.5 |
+| KoalaBear | **Hybrid** | **14.15** | 0.659 | 96.46 | **49.9** |
+| KoalaBear | WHIR-J8 | 85.38 | **0.450** | 96.08 | 250.5 |
 
-## Reproduce the paper
+The median paired proving speedups were **5.96×** on BabyBear and **6.04×** on KoalaBear. Including setup once per opening reduces these ratios to 4.25× and 4.32×. Hybrid used about one fifth of the peak memory. Verification took about 0.21 ms longer.
+
+[![Proving time against proof size for BabyBear and KoalaBear, with separate panels for the main and supplementary trials](hybrid/Column_Switch_Linux_Pareto.png)](hybrid/Column_Switch_Linux_Pareto.png)
+
+*Figure 6.* Lower points prove faster. Points farther left send fewer bytes. In the separate trial in panel (b), Hybrid proved about 1.9× as fast as WHIR-C2, which assumes a capacity conjecture. C2 sent fewer bytes and verified faster. P2 marks Poseidon2. See the [data guide](benchmarks/) for the controls and trial design.
+
+## Reproduction
+
+Run from the repository root with Python 3.12 and stable Rust.
 
 ```sh
-python -B certificates/check.py
-python -B experiments/check.py
-cargo build --release --locked --features sha2/force-soft
-python -B experiments/rerun.py --batch tail --count 24
+# Recompute Table 4 from the recorded Linux runs
+python -B benchmarks/replay.py
+
+# Test Hybrid on KoalaBear, then BabyBear
+cargo test --release --locked --manifest-path hybrid/wide/Cargo.toml --tests
+cargo test --release --locked --manifest-path hybrid/wide/Cargo.toml --tests --features baby
+
+# Verify the release hashes and replay the archived checks offline
+python -B reproduce.py
 ```
 
-Python 3.10 or later suffices. The 24-seed replay in [replay.csv](experiments/replay.csv) gave a median 379.66 ms for commitment plus opening, 2.672 ms for verification and 95.945 KiB combined. These times exclude setup and external value calculation. Only 14 of 24 proofs with commitments fit in 96 KiB. The [historical dataset](experiments/observations.csv) includes separate WHIR runs. The replay checks Simple alone.
+The offline replay checks saved measurements, numerical certificates and stored Lean evidence. Use [the manuscript guide](manuscript/) to build the PDF and [the formalization guide](formal/) to compile the proofs. The [release index](hybrid/) links the original archives and the two reviews of v6.
 
-Build the [LaTeX source](paper/Column_Switch.tex) with two runs of `pdflatex -halt-on-error Column_Switch.tex` in `paper/`. The bibliography is included. No external figures or shell escape are required.
+## Proof coverage
 
-## Scope
+The frozen Lean 4 development contains 3,285 named results across 722 modules. Table 3 separates the checked results from their execution assumptions. [Appendix D.3](hybrid/Column_Switch_Appendix_D3.pdf) gives the handwritten arguments for `Source` and `Matches`. The [Rust replay test](hybrid/wide/tests/hybrid_framing.rs) checks the bytes of an honest proof. The Rust parser and concrete hash functions remain outside the formal guarantee.
 
-The fixed-profile extraction theorem is for Main79, Short78 or Low512 chosen before oracle access, in a classical ideal-permutation and random-oracle model. Its extractor uses an ordered oracle log after an accepted opening. The Rust API implements honest commitment, opening and public verification. The numerical scripts check inequalities assuming the proof lemmas. The benchmark seed is public. This implementation has no hiding, production audit, guarantee for adaptively selected configurations or concrete-hash security proof.
+## Earlier implementation
 
-The benchmark binary retains older experimental modes for comparisons. Only the four profiles in the table are exposed by the file interface. Publication to crates.io is disabled.
+The root Cargo package, `src/`, `experiments/` and `paper/` preserve the earlier Goldilocks study. See the [Simple 4/2/2 guide](docs/goldilocks.md) for its CLI, parameters and historical measurements.

@@ -1,0 +1,215 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part hybrid
+Strict verification with 4 jobs of 1 threads each
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+Reused 132 CST2 dependencies from local build after source digest comparison and 146 upstream modules
+Recompiling 24 remaining modules
+
+PermLog.lean 00a03d3f5c133082ecaac53176f94fab4703862d78ff8faf4b284d24e3a7db66
+'CST2.PermLog.memF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.last_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.split_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.avoid_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.left_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.right_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.inj_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermLog.good_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermLog 12
+
+OnlineCells.lean 79096913da2fbd3a4b27b8c748afee22d7ab82749da53898eed4f5a10e0fea64
+'CST2.OnlineCells.disintegrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineCells.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.OnlineCells.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OnlineCells 3
+
+HybridHistory.lean 2aa2c9be53684935d26b075ba7803b09528068e5f3c1b95f636fde39965f9d28
+'CST2.HybridHistory.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridHistory.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridHistory.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridHistory.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HybridHistory 4
+
+PermDraw.lean 5b204676963a1e01fc0c75c853ccbdcb9d13ccb22495df2b27922d75d6e9919d
+'CST2.PermDraw.real_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.sim_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.mem_taken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.mem_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.capacity_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.unused_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.unused_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.real_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.sim_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.real_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.sim_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.excluded_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.sponge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermDraw.step_sponge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermDraw 21
+
+PermSteps.lean 27021158fd86bf6d511a48ddf707f0ea7cdaf6acaad6df585ddc3227e4998d57
+'CST2.PermSteps.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.includes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.forbidden_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.no_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.maintained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.sublog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.old_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.stays_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.same_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.last_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.stream_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSteps.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermSteps 15
+
+PermCompletion.lean aa582b2794ccc00b7e6ef8183df02e6c5ffcd6a2d237f7a6e4abfa3cd8df3493
+'CST2.PermCompletion.mem_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompletion.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompletion.swap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompletion.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompletion.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermCompletion 5
+
+PermOnline.lean 9eab857c4524883cca27ce7a871beb6862fe28146c07903bdad4c92bcfc3edbd
+'CST2.PermOnline.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermOnline.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermOnline.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermOnline.forward_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermOnline.backward_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermOnline.backward_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermOnline 6
+
+HybridDKTFee.lean 960bcb62672548c105e61d8570a24e61c0e43ed1eeb75a540586acdbc9b0fb87
+'CST2.HybridDKTFee.arithmetic' depends on axioms: [propext]
+'CST2.HybridDKTFee.transfer' depends on axioms: [propext]
+'CST2.HybridDKTFee.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HybridDKTFee 3
+
+PermInverse.lean ab13c37ad69f4a9966bc0db88b6cea616e0f60766dd963b3853c078f9176cff3
+'CST2.PermInverse.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermInverse.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermInverse.reverse_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermInverse.pool_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermInverse.child_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermInverse.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermInverse 6
+
+PermCells.lean 2b1d2ae601088ac299d0bf2e1d5b34d2b7620b9a258971b1a5bfde0d970c4d19
+'CST2.PermCells.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.forward_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.backward_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.complete_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCells.final_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermCells 9
+
+HybridArkBridge.lean 7dbb1df65d846612dfbf95eba0b3af4e3ed2d5fa41ee5eb8c809941597ae9d39
+'CST2.HybridArkBridge.same_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridArkBridge.same_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridArkBridge.same_weight' depends on axioms: [propext]
+'CST2.HybridArkBridge.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridArkBridge.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridArkBridge.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridArkBridge.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.HybridArkBridge.certified_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HybridArkBridge 8
+
+PermPaste.lean 779cd692c1b3d10898f11e06ac9bddd2888f87d15b0db47d8bde154c4228e478
+'CST2.PermPaste.child_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermPaste.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermPaste.paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermPaste 3
+
+PermTape.lean 690d9fe43d72635a18ff7f0bafaf0ec5767bdf60d6deb5eb3d949929abb67524
+'CST2.PermTape.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermTape.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermTape.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermTape.forward_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermTape.inverse_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermTape.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermTape.inverse_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermTape 7
+
+HybridArkHistory.lean 7cb5e845db7f3a434be1d9d7ea4b941a26ce1ae5cefd5bd32f1b736335b6069a
+'CST2.HybridArkHistory.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HybridArkHistory 1
+
+PermCoordinates.lean c3a6f62e091585576f66016d9d6a35a56a4a52967b35cebadec47fa34c7af42f
+'CST2.PermCoordinates.sample_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCoordinates.sample_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermCoordinates 2
+
+PermSplit.lean d2ef3fdf1dfa94d6545f16bf2439da5effeddfb922eba568ff90c777f8713f7c
+'CST2.PermSplit.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermSplit.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermSplit 2
+
+PermRational.lean 147f7ce37beec971ce15f0846e17d47f5257b8e399c52f2c05cf1a7c0cb2cc29
+'CST2.PermRational.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermRational.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermRational.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermRational 3
+
+PermStrategy.lean 6fb2838edc4bfe3d8519e7cfe4c586d46a1a71c743caad77ebcb64279bd14b1b
+'CST2.PermStrategy.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermStrategy 1
+
+PermGlobal.lean 67fc5f3d25829f1e481818becc250fac3bc11a1d724d88690f5f45e810158da6
+'CST2.PermGlobal.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermGlobal.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermGlobal.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermGlobal 3
+
+PermProgram.lean 15e532c60f328ab6dfd93c7128dba7d3b7117f1a9769e2080668ae5174bb96d9
+'CST2.PermProgram.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermProgram.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermProgram 2
+
+PermCompile.lean e20c9ec1e2fd3c51340500bec6add4cfe919f64b3cd412151cbc4e8b9fe09d7d
+'CST2.PermCompile.at_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompile.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompile.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompile.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompile.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermCompile.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermCompile 6
+
+PermIdeal.lean 87c631b885e800eab7444273adc35b8bd47a2e53702ed6802020c96755f7ecc1
+'CST2.PermIdeal.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermIdeal.exact_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermIdeal.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermIdeal 3
+
+PermBridge.lean 9fa969d29fdac1e17d3d44ec6eedf6e2384e904cb91c0b0a7ef575e432a186e4
+'CST2.PermBridge.exact_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.PermBridge.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PermBridge 2
+
+HybridOnline.lean edfac6414d325082e5ff8b599a51c5c09c007c07caf335f7fe0d16de0ca4979c
+'CST2.HybridOnline.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HybridOnline 1
+PASS 24 modules, 128 theorems

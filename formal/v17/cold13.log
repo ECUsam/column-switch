@@ -1,0 +1,269 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part mother
+Strict verification with 3 jobs of 1 threads each
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+
+Seed.lean ec0399565f68669a1d2021dea9e430a263bafd81414bfce0f1b1d2f46fcf5192
+'CST2.Seed.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Seed.sliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Seed.list_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Seed.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Seed 4
+
+Geometry.lean 278013cba28eaa7a964091c15522801fad5ca1e5682585f13427f0aa207c630a
+'CST2.Geometry.cap_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Geometry.obstruction_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Geometry.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Geometry.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Geometry.triple_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Geometry.triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Geometry 6
+
+Incidence.lean 695af1e1d1191de0a6fa62404b4ed8f81cea1d4a5ba05d6edd0b89d992db94b6
+'CST2.Incidence.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Incidence.lower_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Incidence.new_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Incidence.many_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Incidence.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Incidence 5
+
+Tensor.lean 45bd3d9e6585cfcdddcab426e87f67dac87943434f8356448747779272d5b20b
+'CST2.Tensor.word_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Tensor.value_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Tensor.fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Tensor.affine_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Tensor.value_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Tensor.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Tensor.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Tensor 7
+
+Joint.lean 387c23ad66c7241904b6d027411975a2f3e4fedb0a18cb87baa67286b04fecce
+'CST2.mem_jointBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Joint 2
+
+Anchor.lean f180e5cc1998501fb954b890edccf2e6914da7a41eab50601ac133e53a565af5
+'CST2.Anchor.mem_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Anchor.incident_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Anchor.parent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Anchor.bound_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Anchor.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Anchor.bound_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Anchor 6
+
+MotherBudget.lean b5606908c41bd63ae29e498fc94df2e67a9d81e36535ae5043091b9017ddf438
+'CST2.MotherBudget.baby_dkt8' does not depend on any axioms
+'CST2.MotherBudget.baby_dkt4' does not depend on any axioms
+'CST2.MotherBudget.baby_hybrid' does not depend on any axioms
+'CST2.MotherBudget.koala_dkt8' does not depend on any axioms
+'CST2.MotherBudget.koala_dkt4' does not depend on any axioms
+'CST2.MotherBudget.koala_hybrid' does not depend on any axioms
+'CST2.MotherBudget.all_six' does not depend on any axioms
+PASS MotherBudget 7
+
+MotherAdjoint.lean 39eee2db8fab51025bc1a3495ccb5f7aad64c68b3fe4369258b84852326ecd64
+'CST2.MotherAdjoint.first_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.scatter_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.scatter_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.accumulate_apply' depends on axioms: [propext]
+'CST2.MotherAdjoint.loop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.loop_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAdjoint.stride16' depends on axioms: [propext]
+'CST2.MotherAdjoint.compact' depends on axioms: [propext, Quot.sound]
+PASS MotherAdjoint 12
+
+MotherRoot.lean 8e0f2679269b7d82879f4aa9d1f603de9bae14b1e5cd5c7b7d75d1645f25c694
+'CST2.MotherRoot.coeff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.poly_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.eval_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.row_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherRoot.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherRoot 11
+
+MotherWire.lean ab06cc30f0d4bc927c86b745cc466a3470baf53708f6fdae074ff000539bc8df
+'CST2.MotherWire.occupied_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.occupied_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.occupied_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.occupied_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.child_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.frontier_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.frontier_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.spread_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.parent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.tree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.tree_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.anchor_increment' depends on axioms: [propext, Quot.sound]
+'CST2.MotherWire.two_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.wire_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherWire.terminal_sizes' depends on axioms: [propext]
+'CST2.MotherWire.fixed_bytes' depends on axioms: [propext]
+'CST2.MotherWire.worst_bytes' depends on axioms: [propext]
+PASS MotherWire 17
+
+Projection.lean 129042077237b054507f6a73aab93d40c8df40403648365edf92461f2fdfc5ba
+'CST2.exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.parent_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.anchor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.projection_budget' depends on axioms: [propext]
+'CST2.mem_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.card_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.mem_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.card_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.outside_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.mem_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.covers_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.interp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.interp_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.residual_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.list_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.total_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Projection.0.CST2.exponent_bound' depends on axioms: [propext, Quot.sound]
+'CST2.rowTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.dir_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Projection 24
+
+ParentBudget.lean 2c94430e7c028b2d98bd2b1e20c2bbd977c7c9572cba9bc91ab7fd9370fe0a9e
+'CST2.cubic_budget_of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.list_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.parents_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.projection_budget_J' depends on axioms: [propext]
+PASS ParentBudget 4
+
+LiftCore.lean 4467c727c1362ba776d265eb5e8e821eba92d1b7d0e8740fef79d56af987b519
+'CST2.Lift.vector_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.rep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.Query.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LiftCore 3
+
+LiftTest.lean 804fa3b51e817d300afd36e80c7ba535a6fd3073e34f864ee88dbf93d442887d
+'CST2.Lift.test_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LiftTest 1
+
+Residual.lean 376290dcd59d39d60030da5d77aa986ceaf720ecbf6f72b0b7a9d4e2a98f7245
+'CST2.Residual.residual_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Residual.rank_one_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Residual.direction_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Residual.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Residual.extended_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Residual 5
+
+Chart.lean c49be0fc8491a330c33d54972f9b1ccac0908a916285fdbb82b90acdf3c48c42
+'CST2.Coordinates.observer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.chart_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.chartLinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.chart_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.observation_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.query_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.query_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.query_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.query_eval_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Chart 9
+
+Small.lean 70bc9ea6b3cb47d27becc499d2d67a1a56ccc8c7967232ace52c11bac102cc63
+'CST2.small_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Small 1
+
+RecordGeometry.lean 7e2224f8029e702d09bec5b7416f9b6ab9f395217da5cb82942605634ae4863e
+'CST2.RecordGeometry.embed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.RecordGeometry.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.RecordGeometry.eval_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.RecordGeometry.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RecordGeometry 4
+
+Lift.lean 994a8d23b155b5bb7dda84cdf95fbd4abac473a99c18f188c4a8576ffaa582f3
+'CST2.Lift.anchored_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.union_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.dir_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.event_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.charge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Lift.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lift 6
+
+Nominal.lean c3bd6555419b4049f50f8ae530825a0980e6885e8fce1224dcd6a2595055ab51
+'CST2.Lift.nominal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Nominal 1
+
+Bind.lean 6bd41a1b98315301937046d53711c1442fe4e7b1d7667b7ea3193ebe616bc721
+'CST2.Bind.key_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Bind.unique_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Bind.unique_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Bind.bind_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Bind 4
+
+Lemma42.lean 3c4e4e2ef408516d8f85ccc2f03bf9b4ddfd8cf4db5c0017d833ccf093580cb2
+'CST2.Head.anchor_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Head.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Head.exists_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lemma42 3
+
+Sampling.lean 3c7fb7002081c9e56d36f55126dade018be925b0ab23d51cf6b89c831787aae3
+'CST2.Coordinates.sample_failures_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Coordinates.sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Sampling 2
+
+MotherAnchor.lean a0b9422401c3549814f5cdeb1944cd7ace6fcd76a313b23b1e93ba78f4294120
+'CST2.MotherAnchor.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAnchor.parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAnchor.event_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAnchor.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherAnchor.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherAnchor 5
+
+Corollary43.lean 12a2afd09c998aba48163ef2250959bcafcf15b45c839d062d01187da8708e83
+'CST2.Head.Valid.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Head.corollary43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Head.lift_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Head.unique_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Corollary43 4
+
+MotherSample.lean 5c3004305b5cdc2300f6cd7f92ba3a95c6786c54afeae75cca33c6adcb2bae6a
+'CST2.MotherSample.coverBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherSample.event_cost_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherSample.nominal_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherSample.sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherSample 4
+
+MotherTable.lean a7ad3db50ce047d5950ab424c912f1330861712f4849743872df91cb1586b42e
+'CST2.MotherTable.anchor_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherTable.two_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherTable.exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherTable 3
+
+MotherProjection.lean c5f7b691beaeebfa98720ae9afe1b4b396cedd754db6dc095336d72ed4aa43a9
+'CST2.MotherProjection.compatible_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherProjection.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherProjection.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherProjection.read_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherProjection.unique_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherProjection 5
+
+MotherJoint.lean 565e7bb3f67bf4e07a5fb2a22e83ad2e2850cee2b2eb01c84ea0f2b9238280b8
+'CST2.MotherJoint.adaptive_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.MotherJoint.six' depends on axioms: [propext]
+'CST2.MotherJoint.ratio' depends on axioms: [propext]
+'CST2.MotherJoint.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MotherJoint 4
+PASS 29 modules, 169 theorems

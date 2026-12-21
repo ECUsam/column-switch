@@ -1,0 +1,117 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part finite
+Strict verification with 2 jobs of 1 threads each
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+
+Filtration.lean 0a0cdaf04618c9617c26841f8aaa803ada37260ce26175a67830868cfe79a526
+'CST2.Filtration.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_ind_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.fiber_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.Filtration.avg_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Filtration 13
+
+CodeJohnson.lean c8246dbd4815bfd8c9c996e5ab2bb7aa9a909c4ac4e345524298f30afba55029
+'CST2.CodeJohnson.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.second_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeJohnson.incompatible' depends on axioms: [propext]
+'CST2.CodeJohnson.johnson' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CodeJohnson 9
+
+TensorMoment.lean cdbacbc373b67af684ec8805da777a18be7c6e233c688a16f4388876f953e166
+'CST2.TensorMoment.conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorMoment.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TensorMoment 9
+
+TripleScore.lean 37096d2729d54f8d8d524f65ba943deda1d217d10e38596abadccf02ea9b8262
+'CST2.TripleScore.bit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.distinct_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.two_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleScore.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TripleScore 10
+
+CodeBounds.lean 4a1a8273c55a131ee033f82cdbd4c427bf892a0081419108a77b21a89525864e
+'CST2.CodeBounds.parameters' depends on axioms: [propext]
+'CST2.CodeBounds.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBounds.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBounds.swift1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBounds.swift2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.CodeBounds.swift3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CodeBounds 6
+
+TensorOrders.lean 50882456f1489bc1ed85218229273dbe34a4c6e9d5d3b306e49d8730a7d06e8e
+'CST2.TensorOrders.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorOrders.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TensorOrders 2
+
+TripleBalance.lean aecddae37322ff4a6a975d52b04c885194f55967a78646271664d9fd6587af46
+'CST2.TripleBalance.second_difference' depends on axioms: [propext, Quot.sound]
+'CST2.TripleBalance.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleBalance.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleBalance.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleBalance.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleBalance.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TripleBalance 6
+
+TripleLines.lean 85146d3a3997fa03055295be41f8a552f5c5dd771dd69c7fa122f1c5c7cfc8a5
+'CST2.TripleLines.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleLines.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleLines.indicators' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TripleLines 3
+
+TensorCover.lean 3130afe056c91c93fabc19ef1a79341527d1bb5086072c6229ec4451fa2a7d66
+'CST2.TensorCover.diagonal' depends on axioms: [propext]
+'CST2.TensorCover.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorCover.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorCover.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorCover.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TensorCover.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TensorCover 6
+
+TripleUpper.lean 277d096725ae933411ab6075a8595a44e62df9140be8d8721bbd2344b34083cf
+'CST2.TripleUpper.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleUpper.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.TripleUpper.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TripleUpper 3
+
+DenseList.lean fde0302d52f53d338b9cd904bd0d006a1327c9a19593a44a5fe47d7e92ce8671
+'CST2.DenseList.head' does not depend on any axioms
+'CST2.DenseList.middle' does not depend on any axioms
+'CST2.DenseList.last' does not depend on any axioms
+'CST2.DenseList.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DenseList 4
+PASS 11 modules, 71 theorems

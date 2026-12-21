@@ -1,0 +1,290 @@
+['FlowFrame', 'FlowGrind', 'FlowIdleBook', 'FlowIdleCore', 'FlowIdleTrace', 'FlowNeedBase', 'FlowOwner', 'FlowSupplyLog', 'FuelTreeStamp', 'FlowCodec', 'FlowCore', 'FlowEmitBase', 'FlowIdleRun', 'FlowLanes', 'FlowNeedEnd', 'FlowNeedSwitch', 'FlowSupply', 'FuelTree', 'FlowHistory', 'FlowIdle', 'FlowLanesRead', 'FlowNeed', 'FlowSupplyEmit', 'FlowSupplyStep', 'FuelTreeView', 'FlowBalance', 'FlowEmitEnd', 'FlowEmitTurn', 'FlowReplay', 'FlowResult', 'FlowSupplyNeed', 'FlowSupplyReplay', 'FlowSupplySlip', 'FlowActual', 'FlowCharges', 'FlowEmitPath', 'FlowLocal', 'FlowSupplyExact', 'FlowEmit', 'FlowLedger']
+40 163 465 2169
+Revision 10 rebuild from the isolated 425 compiled dependencies of revision 9 and Mathlib.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Part controller
+Strict verification with 3 jobs of 1 threads each
+
+FlowGrind.lean 9384f2796d364c3916ec046554eb6d2727c8a8f0002b8cfa2888cc656df4069a
+'CST2.FlowGrind.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowGrind.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowGrind.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowGrind 3
+
+FlowFrame.lean 1de944cab3ecd16972b0c5cd757ff04b3865f80d24d824f8e1db848c410d69ce
+'CST2.FlowFrame.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowFrame.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowFrame.absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowFrame.squeezed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowFrame.tracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowFrame.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowFrame.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowFrame 7
+
+FlowIdleBook.lean a55be7b4a7545b73f834888adf912cf266ee542602b4be843c969a2d1ceeab59
+'CST2.FlowIdleBook.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowIdleBook.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowIdleBook 2
+
+FlowIdleCore.lean 531f49329bd61687088d1c4624d50caf819fad4f0f253ab2f39d552051f4fd58
+'CST2.FlowIdleCore.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowIdleCore 1
+
+FlowNeedBase.lean 9801d9df6aadebe98b35ecd446ee054d9fc028f717c6e2e31061b0c13f3e9a9b
+'CST2.FlowNeedBase.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeedBase.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeedBase.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowNeedBase 3
+
+FlowIdleTrace.lean cf6bfe62778c05f66881a66bed6b69a3e404c70b10e5247917323d4484ae6dc8
+'CST2.FlowIdleTrace.stamped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowIdleTrace.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowIdleTrace.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowIdleTrace 3
+
+FuelTreeStamp.lean ef0517347902212b5c8d5e88342903f1b4ca0792c089ca235edb0f24e202ed9e
+'CST2.FuelTreeStamp.values' depends on axioms: [propext]
+'CST2.FuelTreeStamp.mark' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTreeStamp.unique' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTreeStamp.sequence' depends on axioms: [propext]
+PASS FuelTreeStamp 4
+
+FlowOwner.lean 0e57b19cdfa75961e7ab07c93262834fb0af7d970dcecf5a57ff5b8b8720969d
+'CST2.FlowOwner.idx_injective' depends on axioms: [propext]
+'CST2.FlowOwner.stream' depends on axioms: [propext, Quot.sound]
+'CST2.FlowOwner.message' depends on axioms: [propext, Quot.sound]
+'CST2.FlowOwner.injective' depends on axioms: [propext, Quot.sound]
+'CST2.FlowOwner.own_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.cell_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.fits' depends on axioms: [propext]
+'CST2.FlowOwner.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.located' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.sampleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowOwner.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowOwner 14
+
+FlowSupplyLog.lean c9ddbdf1f310ed231425556f365d1911fe817180d10e1b7418541647775b4ef1
+'CST2.FlowSupplyLog.keeps' does not depend on any axioms
+'CST2.FlowSupplyLog.revisit' does not depend on any axioms
+'CST2.FlowSupplyLog.written' does not depend on any axioms
+'CST2.FlowSupplyLog.step' depends on axioms: [propext]
+'CST2.FlowSupplyLog.later' depends on axioms: [propext]
+'CST2.FlowSupplyLog.absent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyLog.visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyLog.stored' depends on axioms: [propext]
+'CST2.FlowSupplyLog.advance' depends on axioms: [propext, Quot.sound]
+PASS FlowSupplyLog 9
+
+FlowEmitBase.lean 60be264a09d74189fde8892457792c16970f1a2b7695f0353c6f581151e6808e
+'CST2.FlowEmitBase.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowEmitBase.at_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowEmitBase.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowEmitBase 3
+
+FlowCodec.lean f0004ec59f953e549b263d92ecc80a412eac041ab8fde17c9c72f9085cc8f826
+'CST2.FlowCodec.stream' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.stream_iff' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.kinds' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.gate_iff' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.work_iff' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.post_iff' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.message' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCodec.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowCodec.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowCodec.work_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowCodec 10
+
+FlowCore.lean 8cd081f8a4e0174d514ccd058a91674bbe38f625a529c5f701225dd0eda3cfff
+'CST2.FlowCore.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowCore.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowCore.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowCore 3
+
+FlowIdleRun.lean 33e3c661b628f53aa89ef6e7f003cefc623f56ae9c1162366153deb17456820a
+'CST2.FlowIdleRun.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowIdleRun.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowIdleRun.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowIdleRun 3
+
+FlowNeedEnd.lean 3efb13e8c29b1c2224c88278f56a5d3bca42dae31e77ee97a0081c9ee1b7be5a
+'CST2.FlowNeedEnd.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeedEnd.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeedEnd.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeedEnd.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowNeedEnd 4
+
+FlowLanes.lean 291671d8c39bda32609b1b7f990826927656d2428937d7902de91d11b1c8add0
+'CST2.FlowLanes.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanes.extra_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanes.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanes.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanes.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanes.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowLanes 6
+
+FlowNeedSwitch.lean b4c25a6ef2d142f3f1e741a6a6cd597421fa4ee6b1baadbf1b08e77a19b782ce
+'CST2.FlowNeedSwitch.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeedSwitch.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowNeedSwitch 2
+
+FuelTree.lean cc2e3a1547a9bd1814fb105b1c3a01ef3a291a99f7f37d0c423d4c95bdfbadb7
+'CST2.FuelTree.at_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTree.next_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTree.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTree.requested_step' depends on axioms: [propext]
+'CST2.FuelTree.simulate' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTree.same_query' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTree.cutoff' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTree.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTree.adaptClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTree.adaptCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FuelTree 10
+
+FlowSupply.lean 09f7ce0093af74a4449b9daeb0a012c137d8621f8c8156cd56840f466c083fc0
+'CST2.FlowSupply.preserve' depends on axioms: [propext, Quot.sound]
+'CST2.FlowSupply.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupply.vacant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupply.authenticated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupply.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupply.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupply 6
+
+FlowHistory.lean d1f8054b005210a83af28e3a7c324fb748bb9003b905bb7dffa97a20f57dabdd
+'CST2.FlowHistory.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowHistory 1
+
+FlowIdle.lean b4ae2c83b4d80cced988b000cc51bde958fb920770c553434ca1b72cf965805e
+'CST2.FlowIdle.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowIdle 1
+
+FlowLanesRead.lean 2ad1842f2306a011c24d42cf7758700140b2020fa7255f555e832fbf691e6611
+'CST2.FlowLanesRead.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanesRead.taken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanesRead.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanesRead.accepted_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanesRead.little' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanesRead.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLanesRead.accepted_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowLanesRead 7
+
+FlowNeed.lean cc5643e90b658314667e13ee229881a2c923622bdc921cae1f4d553590b3f3a3
+'CST2.FlowNeed.path_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeed.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeed.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowNeed.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowNeed 4
+
+FlowSupplyEmit.lean 52fb3fe16a35ad96a8a19bce180b245426f8cccd38914e82a31146e58eadf636
+'CST2.FlowSupplyEmit.invariant' depends on axioms: [propext, Quot.sound]
+'CST2.FlowSupplyEmit.emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyEmit.halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyEmit.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupplyEmit 4
+
+FlowSupplyStep.lean 839a17ae300f8e35901754cb75a8fd4a39c4a542307311173fa52a1ae0c54c85
+'CST2.FlowSupplyStep.redeem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyStep.authenticate' depends on axioms: [propext, Quot.sound]
+'CST2.FlowSupplyStep.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyStep.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyStep.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyStep.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyStep.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupplyStep 7
+
+FuelTreeView.lean 95c5031875556883c89723d0b5e18a7e1d3c4cdce208d24931471ece970e2335
+'CST2.FuelTreeView.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.exact_batch' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTreeView.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.rows_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.rows_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.prefix_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.same_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.same_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.exact_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FuelTreeView.numbered' depends on axioms: [propext, Quot.sound]
+'CST2.FuelTreeView.exact_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FuelTreeView 13
+
+FlowBalance.lean 29ecbec238d7ab400f3aed7a3752c0b3c0b0f9c4792e2abad230050a667bf50d
+'CST2.FlowBalance.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowBalance.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowBalance.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowBalance 3
+
+FlowEmitEnd.lean abc1f9dbcda24f6bb8e4d42c61d2e120314fb87b83222e92067a29d7bc326bdf
+'CST2.FlowEmitEnd.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowEmitEnd.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowEmitEnd 2
+
+FlowEmitTurn.lean 86400a1b7699cef86bd6119f0a4d0dca7e4bd698276a013538a3890017433c50
+'CST2.FlowEmitTurn.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowEmitTurn 1
+
+FlowReplay.lean 302dbb8d089db33069406edca7cd1d88c476c812d5be9e491418259fd32a1d46
+'CST2.FlowReplay.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowReplay 1
+
+FlowResult.lean 20996618274ea507f1aab3a7c7344a24939fb920e27e97671c23d129c416bed0
+'CST2.FlowResult.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowResult 1
+
+FlowSupplyNeed.lean 4357875369c09844cff6b59d3294ee273ed45d0eb912c598606cf2ca049dbe0e
+'CST2.FlowSupplyNeed.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyNeed.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyNeed.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyNeed.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupplyNeed 4
+
+FlowSupplyReplay.lean 339fd661ee92041fd9ce3bcef02554a8589551e83f82c2ed67451851233f5e0c
+'CST2.FlowSupplyReplay.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplyReplay.verified' does not depend on any axioms
+'CST2.FlowSupplyReplay.emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupplyReplay 3
+
+FlowSupplySlip.lean 67e71c7a54b90d6178b0ab3664c1d1cfa3b3cf31fdc2bd75ef4de77e0dc17cb4
+'CST2.FlowSupplySlip.raw_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplySlip.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowSupplySlip.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupplySlip 3
+
+FlowActual.lean 878bff3209e11b08e25be92252a07c955e4a62ca2e4a9ed5e83d3e8ff844fea1
+'CST2.FlowActual.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowActual.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowActual 2
+
+FlowCharges.lean 3c78ec3ede5188fd4e7446444af8f3ef0dace207eabbee6f2ea8ad25851e823f
+'CST2.FlowCharges.combine' depends on axioms: [propext, Quot.sound]
+'CST2.FlowCharges.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowCharges.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowCharges 3
+
+FlowEmitPath.lean 7195995d3287e37fd5091c0c5096f58b36d3122efdd0b8a15c8e27279f2324ad
+'CST2.FlowEmitPath.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowEmitPath 1
+
+FlowLocal.lean 454228b13634740f7d534a9c7afc2919c3f72e153a1bf3cc543ca3519ef9d7cb
+'CST2.FlowLocal.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowLocal.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowLocal 2
+
+FlowSupplyExact.lean 341d01c62a640565ba2b5442ed9fdab64324958617ec457278bdd8f188b09da1
+'CST2.FlowSupplyExact.fill' depends on axioms: [propext, Classical.choice]
+'CST2.FlowSupplyExact.realizes' depends on axioms: [propext, Quot.sound]
+'CST2.FlowSupplyExact.exact_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowSupplyExact 3
+
+FlowEmit.lean 72d5f1384802730ee6e7b73051128bb6d690fae62f7fdc8445bde2a4f8d8b32f
+'CST2.FlowEmit.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowEmit.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CST2.FlowEmit.of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowEmit 3
+
+FlowLedger.lean 03482cf3c0fbf95e71430f3491c648d3408c9a6c85a7648cb00b443df0723a90
+'CST2.FlowLedger.money' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FlowLedger 1
+PASS 40 modules, 163 theorems
