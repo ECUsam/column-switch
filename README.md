@@ -1,3 +1,7 @@
+> **[Hybrid Rev2](hybrid/README.md)** · [Latest paper](hybrid/Column_Switch_Hybrid_Rev2.pdf) · [Dual-anchor Rust crate](hybrid/wide/) · [Reproduction archive](hybrid/Column_Switch_Hybrid_Rev2.zip)
+>
+> The Hybrid directory contains the BabyBear and KoalaBear implementation, Linux measurements, frozen Lean V17 development and review history. The root crate and the instructions below cover the earlier Goldilocks baseline.
+
 # Column Switch · Simple 4/2/2
 
 [Read the paper](paper/Column_Switch.pdf) · [Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
