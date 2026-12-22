@@ -1,8 +1,10 @@
 # Column Switch
 
-**Multilinear Commitments from Exact Agreement Supports**
+> [!IMPORTANT]
+> **Predominantly AI-generated work**  
+> Generative AI produced most of the mathematics, code, experimental analysis, figures and text. [AI use disclosure, p. 21](paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
-**Predominantly AI-generated work.** See the [AI disclosure](paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21) on page 21.
+**Multilinear Commitments from Exact Agreement Supports**
 
 **Hybrid Rev3** · [Main paper · 22 pages](paper/Column_Switch_Hybrid_Rev3_Main.pdf) · [Full paper · 96 pages](paper/Column_Switch_Hybrid_Rev3.pdf) · [Reproduction package](paper/Column_Switch_Hybrid_Rev3.zip)
 

@@ -1,5 +1,7 @@
 # Hybrid in Lean 4
 
+> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+
 **[Review Theorem 5.2](REVIEW.md) · [中文审阅指南](REVIEW.zh-CN.md)**
 
 Start with the [shared hypotheses](v17/V17Frozen.lean#L22-L36). Both theorems bound the chance that some accepted opening fails to yield the unique witness with the claimed evaluation. They differ in how the extractor obtains the public setup.

@@ -1,5 +1,7 @@
 # 怎样核对 Lean 中的定理 5.2
 
+> **本研究主要由 AI 生成。** 具体使用范围见[论文第 21 页](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)。
+
 [English](REVIEW.md) · [论文定理 5.2](../paper/tex/Column_Switch_Revised.tex#L839-L853) · [附录 D.3](../paper/Column_Switch_Hybrid_Rev3_D3.pdf) · [附录 H.1 接口表](../paper/tex/Column_Switch_Revised.tex#L3620-L3657) · [编译说明](README.md#reproduction)
 
 **同一个承诺在两个不同的点上开封，验证都通过，提取器一定会返回同一张矩阵吗？** 只要没有发生定理中的失败事件，答案就是肯定的。核对时先找 `correct` 的唯一性条件，再看两次开封是否共用同一个见证集合。

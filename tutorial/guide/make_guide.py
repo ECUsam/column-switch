@@ -72,7 +72,7 @@ def build():
         pdf = PdfWriter()
         pdf.add_metadata({"/Title": "Column Switch | One opening by hand",
                           "/Author": "Column Switch project",
-                          "/Subject": "An illustrated companion to Hybrid Rev3"})
+                          "/Subject": "Predominantly AI-generated work"})
         for i, (topic, title, cmd, ref) in enumerate(PAGES, 1):
             p = src.pages[i-1]
             p.merge_page(furniture(float(p.mediabox.width), float(p.mediabox.height),

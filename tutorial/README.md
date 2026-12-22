@@ -1,6 +1,8 @@
 # Column Switch · One opening by hand
 
-**Predominantly AI-generated work.**
+> [!IMPORTANT]
+> **Predominantly AI-generated work**  
+> The paper describes how AI was used on page 21.
 
 How can a prover answer part of a question before the verifier has chosen which columns to read?
 

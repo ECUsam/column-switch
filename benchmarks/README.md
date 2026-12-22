@@ -1,5 +1,7 @@
 # Reproducing the Linux comparison
 
+> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+
 From the repository root, run the following command with Python 3.12. It needs only the standard library.
 
 ```sh

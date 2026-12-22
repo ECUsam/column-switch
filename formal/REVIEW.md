@@ -1,5 +1,7 @@
 # Reading Theorem 5.2 in Lean
 
+> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+
 [中文](REVIEW.zh-CN.md) · [Theorem 5.2](../paper/tex/Column_Switch_Revised.tex#L839-L853) · [Appendix D.3](../paper/Column_Switch_Hybrid_Rev3_D3.pdf) · [Appendix H.1 interface table](../paper/tex/Column_Switch_Revised.tex#L3620-L3657) · [Build instructions](README.md#reproduction)
 
 **If two openings of one commitment pass, must the extractor return the same matrix for both?** Yes, outside the failure event. Look for the uniqueness clause in `correct` and check whether the two openings share its witness predicate.

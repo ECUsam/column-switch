@@ -1,5 +1,7 @@
 # Hybrid on BabyBear and KoalaBear
 
+> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+
 [Protocol](wide/src/protocol.rs) · [Prover and verifier](wide/src/engine.rs) · [Framing test](wide/tests/hybrid_framing.rs) · [Paper](../paper/) · [Benchmarks](../benchmarks/)
 
 The [Rust crate](wide/) implements the packed, three-table Hybrid profile from Theorem 5.2. It uses two anchors, a Reed–Solomon head of rate 1/4 and two mixed tails. The same driver also runs timing controls. Pass `hybrid` explicitly to select the profile in the paper.

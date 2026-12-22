@@ -10,7 +10,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 PAPER = ROOT / "paper"
 REV3 = PAPER / "Column_Switch_Hybrid_Rev3.zip"
-MANIFEST = "1130f07d2db0d5288f9c1326eb7018e94d6e27ae2d5925050568eabeb32a695a"
+MANIFEST = "ec9d2e9524bf6dcb635da19992262319699c4f843b146c6f4dcde0069970ba81"
 OLD = ROOT / "archive" / "rev2"
 
 

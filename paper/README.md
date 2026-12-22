@@ -1,5 +1,9 @@
 # Column Switch manuscript
 
+> [!IMPORTANT]
+> **Predominantly AI-generated work**  
+> Generative AI produced most of the mathematics, code, experimental analysis, figures and text. [AI use disclosure, p. 21](Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+
 [Main text and references](Column_Switch_Hybrid_Rev3_Main.pdf) · [Complete paper](Column_Switch_Hybrid_Rev3.pdf) · [Appendices](Column_Switch_Hybrid_Rev3_Appendices.pdf)
 
 [Rev3 reproducibility package](Column_Switch_Hybrid_Rev3.zip) · [Appendix D.3, pp. 49–58](Column_Switch_Hybrid_Rev3_D3.pdf) · [Lean review](../formal/)
