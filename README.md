@@ -1,6 +1,9 @@
 # Column Switch · Simple 4/2/2
 
-[Read the paper](paper/Column_Switch.pdf) · [Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
+> [!IMPORTANT]
+> **AI generated all original content.** Humans only set the research direction.
+
+[Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
 
 [Indexed setup and final-column compression](docs/indexed.md) compares verifier latency, tree construction, communication and expected work. The [security note](docs/indexed-security.md) and Appendix A cover on-demand setup and seven-difference decoding. The [earlier full-column study](docs/frontier.md) uses sequential parameters. Use `--features embed-params` to compile the public Low512 tables for seed 2600 into the verifier. The default build still expands the supplied seed at run time.
 
@@ -51,8 +54,6 @@ python -B experiments/rerun.py --batch tail --count 24
 ```
 
 Python 3.10 or later suffices. The 24-seed replay in [replay.csv](experiments/replay.csv) gave a median 379.66 ms for commitment plus opening, 2.672 ms for verification and 95.945 KiB combined. These times exclude setup and external value calculation. Only 14 of 24 proofs with commitments fit in 96 KiB. The [historical dataset](experiments/observations.csv) includes separate WHIR runs. The replay checks Simple alone.
-
-Build the [LaTeX source](paper/Column_Switch.tex) with two runs of `pdflatex -halt-on-error Column_Switch.tex` in `paper/`. The bibliography is included. No external figures or shell escape are required.
 
 ## Scope
 

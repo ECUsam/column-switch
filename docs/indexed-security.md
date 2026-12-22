@@ -1,6 +1,6 @@
 # Low512 with indexed setup and seven final differences
 
-This note specifies the changes to the [full-column argument](../paper/soundness.tex).
+This note specifies the changes to the full-column argument.
 The two changes concern how the public code is sampled and how the final
 authentication is transmitted. They leave the row projection, the three
 4/2/2 switches and the six terminal quadratic rounds intact.
@@ -10,7 +10,7 @@ authentication is transmitted. They leave the row projection, the three
 Fix one row of the table below, the public 64-bit seed, the parameter
 format, the transcript identifier and the hash domains before any oracle
 access. Use the Low512 degree-six EAA base and the three tail codes of
-[the code analysis](../paper/codes.tex). In the same classical experiment
+the code analysis. In the same classical experiment
 as the paper, including the cost of actual setup accesses, the bound is
 
 $$
@@ -111,7 +111,7 @@ $$
 Here the head zero bound is 37,702 and the strict list bound is 824.
 At threshold 99,514 the pairwise count gives
 $\lfloor 262144(99514-37702)/(99514^2-262144\cdot37702)\rfloor=823$.
-The [weighted-support and three-line argument](../paper/soundness.tex)
+The weighted-support and three-line argument
 therefore applies with $L=824$, or conservatively with $L=220000$.
 No union over access patterns or repeated openings is needed for the
 setup. The [finite checks](../certificates/heads.py) cover the numerical
