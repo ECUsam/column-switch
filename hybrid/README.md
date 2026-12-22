@@ -1,6 +1,6 @@
 # Hybrid on BabyBear and KoalaBear
 
-> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+> **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
 [Protocol](wide/src/protocol.rs) · [Prover and verifier](wide/src/engine.rs) · [Framing test](wide/tests/hybrid_framing.rs) · [Paper](../paper/) · [Benchmarks](../benchmarks/)
 
@@ -25,4 +25,4 @@ cargo run --release --locked --manifest-path hybrid/wide/Cargo.toml -- hybrid 51
 
 Add `--features baby` before the argument separator to run BabyBear. The measured prover releases its witness after a successful opening. The theorem allows repeated openings of the same commitment. For the paper's eight-worker setup and paired inputs, see the [Linux data guide](../benchmarks/).
 
-The [tests](wide/tests/) check arithmetic, openings and an honest transcript. The [execution argument](../paper/Column_Switch_Hybrid_Rev3_D3.pdf) and [Lean proofs](../formal/) state the assumptions behind extraction. The development snapshot is in the [archive](../archive/rev2/).
+The [tests](wide/tests/) check arithmetic, openings and an honest transcript. The [Lean guide](../formal/) states the assumptions behind extraction. The [rational certificate](checks/hybrid_security.py) checks the Hybrid parameters for both fields. Run it with `python -I -B hybrid/checks/hybrid_security.py` from the repository root.

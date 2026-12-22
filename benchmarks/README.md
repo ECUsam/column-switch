@@ -1,6 +1,6 @@
 # Reproducing the Linux comparison
 
-> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+> **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
 From the repository root, run the following command with Python 3.12. It needs only the standard library.
 
@@ -21,12 +21,12 @@ Both implementations used SHA-256, eight Linux workers and 2²⁰ input elements
 | KoalaBear | Hybrid | 14.15 | 0.659 | 96.46 | 49.9 |
 | KoalaBear | WHIR-J8 | 85.38 | 0.450 | 96.08 | 250.5 |
 
-The script divides WHIR-J8 proving time by Hybrid proving time **within each seed** and takes the median. The resulting speedups are 5.96× and 6.04×. Appendix J.3 also reports 4.25× and 4.32× when both provers pay setup once per opening. Brackets give the 9th and 20th ordered ratios out of 28. Each timing column has its own median, so the commitment and opening columns need not add up to the displayed total.
+The script divides WHIR-J8 proving time by Hybrid proving time **within each seed** and takes the median. The resulting speedups are 5.96× and 6.04×. The paired ratios are 4.25× and 4.32× when both provers pay setup once per opening. Brackets give the 9th and 20th ordered ratios out of 28. Each timing column has its own median, so the commitment and opening columns need not add up to the displayed total.
 
 ## Other trials and fresh timings
 
 [Figure 6(b)](Column_Switch_Linux_Pareto.png) uses a separate trial (`direct`) for higher rates and Poseidon2. Its Hybrid observations are distinct from those in the main trial. WHIR-C2 assumes a capacity conjecture. Even with SHA-256 matched, the implementations differ in extension fields, transcript, serialization and work accounting. WHIR serialization and parsing fall outside its timers.
 
-Table 13 gives the median WHIR-C2 to Hybrid proving ratios of 1.88× and 1.90×, or 1.35× and 1.37× when charging setup once on BabyBear and KoalaBear, respectively. Appendix J.3 documents the separate security targets, work ceilings and timing boundaries.
+The separate trial gives the median WHIR-C2 to Hybrid proving ratios of 1.88× and 1.90×, or 1.35× and 1.37× when charging setup once on BabyBear and KoalaBear, respectively.
 
-For the full recorded-data audit, extract the [Rev3 archive](../paper/Column_Switch_Hybrid_Rev3.zip) and run `python -B verify_release.py` in the extracted directory. For **new timings**, follow “Fresh reproduction on Linux” in `Tokyo/README.md` inside Tokyo.zip. The drivers require a Rust toolchain and their pinned dependencies. Report new measurements separately from the archived medians.
+For **new timings**, follow “Fresh reproduction on Linux” in `Tokyo/README.md` inside Tokyo.zip. The drivers require a Rust toolchain and their pinned dependencies. Report new measurements separately from the archived medians.

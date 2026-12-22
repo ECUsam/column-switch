@@ -1,12 +1,14 @@
 # Column Switch
 
 > [!IMPORTANT]
-> **Predominantly AI-generated work**  
-> Generative AI produced most of the mathematics, code, experimental analysis, figures and text. [AI use disclosure, p. 21](paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+> **AI generated all original content.** Humans only set the research direction.  
+> This includes the mathematics, proofs, implementation, experimental analysis, figures and writing. [AI use disclosure, p. 21](paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
 **Multilinear Commitments from Exact Agreement Supports**
 
-**Hybrid Rev3** · [Main paper · 22 pages](paper/Column_Switch_Hybrid_Rev3_Main.pdf) · [Full paper · 96 pages](paper/Column_Switch_Hybrid_Rev3.pdf) · [Reproduction package](paper/Column_Switch_Hybrid_Rev3.zip)
+**Hybrid Rev3** · [Main text and references · 22 pages](paper/Column_Switch_Hybrid_Rev3_Main.pdf) · [Reproduction instructions](#reproduction)
+
+This edition contains the main text and references only. References to appendices retain the numbering of the complete manuscript.
 
 A prover encodes an entire table, yet opens only a few columns. A high-rate code saves work on the first operation but can make the second expensive. **Can the prover change codes as the message shrinks?**
 
@@ -15,8 +17,8 @@ Column Switch lets successive tables use different linear codes. Our three-table
 | Read or reproduce | Entry point |
 |---|---|
 | Work through one opening | [Illustrated guide · 8 pages](tutorial/Column_Switch_Illustrated.pdf) · [Python walkthrough](tutorial/) · [Tutorial ZIP](tutorial/Column_Switch_Tutorial.zip) |
-| Paper and sources | [LaTeX and build instructions](paper/) · [Appendices](paper/Column_Switch_Hybrid_Rev3_Appendices.pdf) |
-| Theorem 5.2 | [Lean review](formal/REVIEW.md) · [中文审阅指南](formal/REVIEW.zh-CN.md) · [Appendix D.3](paper/Column_Switch_Hybrid_Rev3_D3.pdf) |
+| Paper | [Main text and references](paper/Column_Switch_Hybrid_Rev3_Main.pdf) · [Scope of this edition](paper/) |
+| Theorem 5.2 | [Lean review](formal/REVIEW.md) · [中文审阅指南](formal/REVIEW.zh-CN.md) |
 | Hybrid on BabyBear and KoalaBear | [Rust implementation and tests](hybrid/) |
 | Comparison with Plonky3 WHIR | [Recompute Table 4](benchmarks/) · [Figure 6 data](benchmarks/linux_frontier.csv) |
 
@@ -30,7 +32,7 @@ Run `python -B tutorial/run.py --compare` to change one sampled column in a smal
 
 [**Theorem 5.2**](formal/REVIEW.md) gives a deterministic straight-line extractor without a general proximity-gap assumption. Fix Hybrid on BabyBear or KoalaBear and the public seed before oracle access. In the classical model with a shared ideal compression function and an independent ideal permutation, the extraction error is below $0.843751 t/2^{128}$ for $1 \le t \le 2^{128}$. The work budget includes setup and verification.
 
-The [Lean 4 development](formal/) verifies the typed experiment under explicit execution assumptions. [Lemmas D.3 and D.4](paper/Column_Switch_Hybrid_Rev3_D3.pdf) justify those assumptions by hand. [Appendix H.1](paper/tex/Column_Switch_Revised.tex#L3620-L3657) connects the arguments to the Lean statements. The [Rust framing test](hybrid/wide/tests/hybrid_framing.rs) replays an honest proof. The parser and concrete hash primitives remain outside the proof.
+The [Lean 4 development](formal/) verifies the typed experiment under explicit execution assumptions. The [review guide](formal/REVIEW.md) identifies the assumptions that connect the model to the protocol. The [Rust framing test](hybrid/wide/tests/hybrid_framing.rs) replays an honest proof. The parser and concrete hash primitives remain outside the proof.
 
 ## Hybrid and Plonky3 WHIR
 
@@ -56,9 +58,9 @@ From the repository root, use Python 3.12 with the standard library.
 ```sh
 python -B benchmarks/replay.py  # Recompute Table 4 from 112 Linux logs
 python -B reproduce.py --check  # Verify the distributed files
-python -B reproduce.py          # Replay the archived evidence offline
+python -B reproduce.py          # Check Lean records, Hybrid parameters, timings and tutorial
 ```
 
 For a fresh run, see the [Rust tests](hybrid/), [Lean build](formal/README.md#reproduction) and [benchmark instructions](benchmarks/). The offline replay checks existing records.
 
-[Earlier versions](archive/) include the original [Goldilocks crate](archive/goldilocks/) and the [Rev2 manuscripts and reviews](archive/rev2/).
+The [archive](archive/) preserves the earlier Goldilocks implementation and a code-only Rust snapshot.

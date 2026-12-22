@@ -1,6 +1,6 @@
 # Hybrid in Lean 4
 
-> **Predominantly AI-generated work.** [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
+> **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
 **[Review Theorem 5.2](REVIEW.md) · [中文审阅指南](REVIEW.zh-CN.md)**
 
@@ -11,9 +11,9 @@ Start with the [shared hypotheses](v17/V17Frozen.lean#L22-L36). Both theorems bo
 | Fully charged | [`V17Frozen.paper`](v17/V17Frozen.lean#L38-L47) | [All arguments](v17/audit/signatures17.txt#L1416-L1433) |
 | On demand | [`V17Frozen.indexed`](v17/V17Frozen.lean#L51-L59) | [All arguments](v17/audit/signatures17.txt#L1434-L1449) |
 
-For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks`](v17/DualPacket.lean#L61-L70) and [`correct`](v17/ReverseChain.lean#L45-L47). For the execution assumptions, compare [`Source`](v17/V17Register.lean#L195-L204), [`Nodes`](v17/PermCells.lean#L49-L77) and [`Matches`](v17/OnlineLoss.lean#L53-L54) with the handwritten arguments in [Appendix D.3](../paper/Column_Switch_Hybrid_Rev3_D3.pdf).
+For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks`](v17/DualPacket.lean#L61-L70) and [`correct`](v17/ReverseChain.lean#L45-L47). For the execution assumptions, see [`Source`](v17/V17Register.lean#L195-L204), [`Nodes`](v17/PermCells.lean#L49-L77) and [`Matches`](v17/OnlineLoss.lean#L53-L54).
 
-[Appendix H.1](../paper/tex/Column_Switch_Revised.tex#L3620-L3657) maps the execution assumptions to the handwritten arguments on pages 55–57. The [V17 freeze notes](evidence/CST2_Lean_V17.md) record the scope of the original build.
+The [review guide](REVIEW.md) maps these assumptions to the typed experiment. The [V17 freeze notes](evidence/CST2_Lean_V17.md) record the scope of the original build.
 
 ## Reading the proof
 
@@ -29,12 +29,12 @@ For the failure event, read [`Batch.bad`](v17/DualDocket.lean#L50-L53), [`Checks
 ### How the numerical bounds enter the proof
 
 - **Theorem 4.1.** [Weighted counting](v17/Projection.lean#L318) and [extension](v17/Projection.lean#L352) assume $L<q$. This lets [`list_rank`](v17/Projection.lean#L198) derive full rank on any $T$ rows from the list bound alone. The paper obtains the same rank condition directly from $Z<T$. Every instantiated head meets the extra Lean hypothesis. For Hybrid, $q=p^2$.
-- **Table 5 and Appendix D.3.** [`HybridLocalSwitch.both`](v17/HybridLocalSwitch.lean#L34) gives $U<1$ for both switches over both fields. The four Hybrid entries are separate from the 52 earlier cases. In the [reproduction archive](../paper/Column_Switch_Hybrid_Rev3.zip), `audit/appendix_a.py` checks the four fractions against `rs_mother/checks/hybrid_security.py` before rounding up for display. The exact fractions give $U<2^{-91}$ and $U<2^{-170}$ in switch order.
+- **Switch potentials.** [`HybridLocalSwitch.both`](v17/HybridLocalSwitch.lean#L34) gives $U<1$ for both switches over both fields. The [rational check](../hybrid/checks/hybrid_security.py) gives the sharper $U<2^{-91}$ and $U<2^{-170}$ in switch order.
 - **Hybrid gate cost.** [`HybridLocal.main_alpha`](v17/HybridLocal.lean#L114-L116) proves $K_*\alpha\le 874/1000$ for both Bear primes. The rational script checks the same bound. [`HybridCharge.joint`](v17/HybridCharge.lean#L36-L40) uses the weaker $K_*\alpha\le 1$ from [`HybridLocal.bounds`](v17/HybridLocal.lean#L126-L130), which applies across profiles.
 
 ## Reproduction
 
-The [V17 tree](v17/) preserves all files in the [archive](evidence/CST2_Lean_V17.zip), including the original line endings and logs.
+The [V17 tree](v17/) preserves every frozen Lean source file, the theorem index and the original build logs. This distribution excludes two manuscript fragments and their two checksum entries. The [frozen Lean source digest](v17/FREEZE.json) is unchanged.
 
 **Check the saved evidence.** Run from the repository root with Python 3.11 or later. The first command checks file digests, indexed declarations and recorded reports. The second lists dependencies. Both run without Lean.
 

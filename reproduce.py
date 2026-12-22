@@ -1,68 +1,50 @@
-"""Check the paper release and replay its archived evidence with Python 3.12."""
+"""Verify the distributed files and replay the checks shipped with the main text."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
-from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-PAPER = ROOT / "paper"
-REV3 = PAPER / "Column_Switch_Hybrid_Rev3.zip"
-MANIFEST = "ec9d2e9524bf6dcb635da19992262319699c4f843b146c6f4dcde0069970ba81"
-OLD = ROOT / "archive" / "rev2"
+MANIFEST = "8319b7999cf3215effd04993b3901466c91b7c201396ad74a335924e07815b85"
 
 
-def verify_manifest(manifest, expected, resolve):
-    raw = manifest.read_bytes()
+def verify(path, expected):
+    raw = path.read_bytes()
     if sha256(raw).hexdigest() != expected:
-        raise SystemExit(f"Unexpected manifest {manifest.name}")
-    lines = raw.decode("ascii").splitlines()
-    for line in lines:
-        digest, name = line.split("  ", 1)
-        path = resolve(name)
-        if not path.is_file() or sha256(path.read_bytes()).hexdigest() != digest:
-            raise SystemExit(f"Missing or modified file {path.relative_to(ROOT)}")
-    return len(lines)
-
-
-def original_path(name):
-    """Locate a file in the original Rev2 manifest after the directory move."""
-    if name.startswith("wide/"):
-        return ROOT / "hybrid" / name
-    if name.startswith("CST2_Lean_V17."):
-        return ROOT / "formal" / "evidence" / name
-    if name in ("Column_Switch_Linux_Pareto.png", "linux_frontier.csv", "Tokyo.zip"):
-        return ROOT / "benchmarks" / name
-    return OLD / name
-
-
-def check_files():
-    count = verify_manifest(ROOT / "SHA256SUMS", MANIFEST, ROOT.joinpath)
-    historical = verify_manifest(
-        OLD / "SHA256SUMS",
-        "8673253dadbd5b4417d26161de7db837e06e694f04a3ac2fec72266fd1292366",
-        original_path,
-    )
-    print(f"Verified {count} release files and all {historical} Rev2 manifest entries.", flush=True)
+        raise SystemExit(f"Unexpected digest for {path.relative_to(ROOT)}")
+    checks = {}
+    for row in raw.decode("utf-8").splitlines():
+        digest, name = row.split("  ", 1)
+        file = path.parent / name
+        if sha256(file.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Unexpected file contents for {file.relative_to(ROOT)}")
+        checks[name] = digest
+    return checks
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify checksums only")
     args = parser.parse_args()
-    check_files()
+    files = verify(ROOT / "SHA256SUMS", MANIFEST)
+    index = "formal/v17/SHA256SUMS"
+    frozen = verify(ROOT / index, files[index])
+    print(f"Verified {len(files)} release entries and {len(frozen)} Lean distribution entries.", flush=True)
     if args.check:
         return
-    # The archived checker regenerates historical files in a scratch directory.
-    with TemporaryDirectory(prefix="column-switch-") as work:
-        with ZipFile(REV3) as release:
-            release.extractall(work)
+    for directory, command in (
+        ("formal/v17", ["evidence17.py"]),
+        ("hybrid/checks", ["hybrid_security.py"]),
+        ("benchmarks", ["replay.py"]),
+        ("tutorial", ["-m", "unittest"]),
+        ("tutorial", ["run.py", "--compare"]),
+    ):
         subprocess.run(
-            [sys.executable, "-I", "-B", "-X", "utf8", "verify_release.py"],
-            cwd=work, check=True,
+            [sys.executable, "-B", "-X", "utf8", *command],
+            cwd=ROOT / directory, check=True,
         )
+    print("PASS saved evidence, Hybrid arithmetic, paired Linux measurements and tutorial")
 
 
 if __name__ == "__main__":

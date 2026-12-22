@@ -1,8 +1,11 @@
 # Simple 4/2/2 on Goldilocks
 
+> [!IMPORTANT]
+> **AI generated all original content.** Humans only set the research direction.
+
 This directory preserves the original single-anchor study. The [current paper](../../paper/) and [Hybrid implementation](../../hybrid/) use a different layout. **Run all commands below from this directory.**
 
-[Original manuscript](paper/Column_Switch.pdf) · [Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
+[Command line and Rust API](docs/cli.md) · [Measurements](experiments/README.md) · [Numerical checks](certificates/README.md)
 
 A private research implementation of multilinear commitments for a table of 1,048,576 Goldilocks elements. The verifier checks a 20-coordinate evaluation in a cubic extension without reading the input table. The commitment is 56 bytes.
 
@@ -45,8 +48,6 @@ python -B experiments/rerun.py --batch tail --count 24
 ```
 
 Python 3.10 or later suffices. The 24-seed replay in [replay.csv](experiments/replay.csv) gave a median 379.66 ms for commitment plus opening, 2.672 ms for verification and 95.945 KiB combined. These times exclude setup and external value calculation. Only 14 of 24 proofs with commitments fit in 96 KiB. The [historical dataset](experiments/observations.csv) includes separate WHIR runs. The replay checks Simple alone.
-
-Build the [LaTeX source](paper/Column_Switch.tex) with two runs of `pdflatex -halt-on-error Column_Switch.tex` in `paper/`. The bibliography is included. No external figures or shell escape are required.
 
 ## Scope of the original result
 
