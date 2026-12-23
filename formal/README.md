@@ -1,5 +1,7 @@
 # Hybrid in Lean 4
 
+The [two-table algebra](switch/) is a separate development. Its 42 theorems cover selected algebraic statements for the rational tail and linear head. The frozen Hybrid development below concerns a different protocol.
+
 > **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
 **[Review Theorem 5.2](REVIEW.md) · [中文审阅指南](REVIEW.zh-CN.md)**

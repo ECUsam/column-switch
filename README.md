@@ -1,5 +1,7 @@
 # Column Switch
 
+**Two-table experiments.** See the [six-way Rust suite](benchmarks/cst2-linux/), [paired Windows data](benchmarks/windows/), [numerical certificates](benchmarks/certificates/) and [Lean algebra](formal/switch/). The paper below describes the earlier Hybrid construction.
+
 > [!IMPORTANT]
 > **AI generated all original content.** Humans only set the research direction.  
 > This includes the mathematics, proofs, implementation, experimental analysis, figures and writing. [AI use disclosure, p. 21](paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)

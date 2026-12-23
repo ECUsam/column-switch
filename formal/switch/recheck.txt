@@ -1,0 +1,61 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+sha256 (LF) SwitchHead.lean 68d30c554b23e8b2a9702a664dc17972973511bc5eb27cebc7cb0f5847615c12
+sha256 (LF) SwitchBatch.lean 643fa8a266f55e21ecafb6a10a08911c5bc434e3a5345ae5d70d6a3d6bef5090
+sha256 (LF) SwitchRound.lean cf1810102bd181cd9ffea070ce5faaa8c36e57b9f015dd835381682313e25938
+sha256 (LF) RationalLink.lean dcd13e06fe263b8c3b371fd5f49eec9ef4cb9b0875bbcb5ca3671be085ca2617
+sha256 (LF) TailSections.lean 408db97cb01e913ea0bc046de7e3550f135e5f8d1305f2512f1e94dd27390fe6
+sha256 (LF) TailBinding.lean 569ac896dda55d616823d7f5a45cf0b9da6ffc4233845e23bf4be8c161e727c5
+sha256 (LF) TailDirect.lean 557d05e9da718a7a604c5449a4d8e3464a144938080a103e9aac6edcb92589f8
+sha256 (LF) Audit.lean 4ef88cc25aee8849c8a209c55034e3a4e4f27d4cee16fd4f386daf5680d83c97
+'ColumnSwitch.Transposes.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.front_rear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.permute_unpermute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.expand_scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.encode_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.select_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.taylor_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.sampled_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.curve_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.project_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.sampled_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.curve_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.end_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.distinct_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.reply_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.reply_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.reply_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.fold_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.round_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.curve_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.curve_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.curve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.joint_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.opens_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.zero_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.block_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.block_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.shift_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.block_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.quotient_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.numerator_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.split_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.conditional_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.profiles' does not depend on any axioms
+'ColumnSwitch.Tail.clearing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnSwitch.Tail.direct_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 42 theorem declarations in 7 modules

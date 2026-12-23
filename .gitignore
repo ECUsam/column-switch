@@ -16,3 +16,10 @@ __pycache__/
 /paper/tex/Column_Switch_*.pdf
 *.synctex
 *.toc
+/benchmarks/cst2-linux/bin/
+/benchmarks/cst2-linux/results/
+/benchmarks/cst2-linux/results.tar.gz
+/benchmarks/cst2-linux/vendor/
+/benchmarks/cst2-linux/.cargo/
+/benchmarks/cst2-linux/run.lock
+/benchmarks/cst2-linux/exitcode

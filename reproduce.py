@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-MANIFEST = "8319b7999cf3215effd04993b3901466c91b7c201396ad74a335924e07815b85"
+MANIFEST = "6238a9eeb49cac2946ce8920cc8e764512b48650926e9a6b45927dc21806f636"
 
 
 def verify(path, expected):
@@ -31,6 +31,7 @@ def main():
     index = "formal/v17/SHA256SUMS"
     frozen = verify(ROOT / index, files[index])
     print(f"Verified {len(files)} release entries and {len(frozen)} Lean distribution entries.", flush=True)
+    verify(ROOT / 'benchmarks/cst2-linux/SHA256SUMS', files['benchmarks/cst2-linux/SHA256SUMS'])
     if args.check:
         return
     for directory, command in (
@@ -39,12 +40,15 @@ def main():
         ("benchmarks", ["replay.py"]),
         ("tutorial", ["-m", "unittest"]),
         ("tutorial", ["run.py", "--compare"]),
+        ('benchmarks/windows', ['audit.py']),
+        ('benchmarks/certificates/v4', ['security.py', '--all']),
+        ('benchmarks/certificates/p1', ['audit.py']),
     ):
         subprocess.run(
             [sys.executable, "-B", "-X", "utf8", *command],
             cwd=ROOT / directory, check=True,
         )
-    print("PASS saved evidence, Hybrid arithmetic, paired Linux measurements and tutorial")
+    print("PASS saved evidence, Hybrid arithmetic, paired Linux measurements, tutorial, Windows pairs and v4/P1 certificates")
 
 
 if __name__ == "__main__":

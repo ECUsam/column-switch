@@ -1,0 +1,43 @@
+[package]
+autobins = false
+autotests = false
+name = "column-switch31"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "P1 single-anchor linear head and projected short RS benchmark"
+
+[features]
+baby = []
+six = []
+large-tail = []
+raw32 = []
+unfused = []
+copy-tail = []
+legacy-path = []
+legacy-wire = []
+legacy-field = []
+legacy-aux = []
+profile-verify = []
+# Human-readable profile aliases. No option means the standard 8x / 16K profile.
+lite = ["six"]
+compact = ["large-tail"]
+combined = ["six", "large-tail"]
+
+[dependencies]
+rayon = "=1.10.0"
+sha2 = { version = "=0.10.9", features = ["compress"] }
+sha3 = "=0.10.8"
+spongefish = "=0.9.0"
+blake3 = "=1.8.3"
+
+[profile.release]
+lto = "thin"
+
+
+[[bin]]
+name="p1"
+path="src/bin/p1.rs"
+[[test]]
+name="p1_tests"
+path="tests/p1_tests.rs"

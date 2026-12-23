@@ -1,5 +1,7 @@
 # Reproducing the Linux comparison
 
+The [two-table Linux suite](cst2-linux/) compares rational v4, P1 with two linear codes, Hybrid, WHIR-J8 and WHIR-C2. See the [Windows data](windows/) and [finite parameter certificates](certificates/). The rest of this page documents the earlier Hybrid study.
+
 > **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
 From the repository root, run the following command with Python 3.12. It needs only the standard library.
