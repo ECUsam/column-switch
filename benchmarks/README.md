@@ -1,6 +1,17 @@
 # Reproducing the Linux comparison
 
-The [two-table Linux suite](cst2-linux/) compares rational v4, P1 with two linear codes, Hybrid, WHIR-J8 and WHIR-C2. See the [Windows data](windows/) and [finite parameter certificates](certificates/). The rest of this page documents the earlier Hybrid study.
+The [two-table Linux suite](cst2-linux/) compares rational v4, P1 with two linear codes, Hybrid, WHIR-J8 and WHIR-C2. See the [Windows data](windows/) and [finite parameter certificates](certificates/). The [Tokyo numerical release](tokyo/) covers 576 measurements in two complete rounds, corresponding to [Rev4 Table 5](../paper/Column_Switch_Rev4_Main.pdf#page=24) and [Figure 6](../paper/Column_Switch_Rev4_Main.pdf#page=25).
+
+Run these commands at the repository root with Python 3.12.
+
+```sh
+python -B benchmarks/tokyo/audit.py
+python -B benchmarks/tokyo/paired_figure.py
+```
+
+## Earlier Hybrid study
+
+Table and figure numbers in the remainder of this file refer to Rev3.
 
 > **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 

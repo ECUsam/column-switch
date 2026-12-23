@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-MANIFEST = "6238a9eeb49cac2946ce8920cc8e764512b48650926e9a6b45927dc21806f636"
+MANIFEST = "88f6b7f6a3d20063e3c9a789f4f99ceb24734caba4bb57be37128db644fa5857"
 
 
 def verify(path, expected):
@@ -41,6 +41,8 @@ def main():
         ("tutorial", ["-m", "unittest"]),
         ("tutorial", ["run.py", "--compare"]),
         ('benchmarks/windows', ['audit.py']),
+        ('benchmarks/tokyo', ['audit.py']),
+        ('benchmarks/tokyo', ['paired_figure.py']),
         ('benchmarks/certificates/v4', ['security.py', '--all']),
         ('benchmarks/certificates/p1', ['audit.py']),
     ):
@@ -48,7 +50,7 @@ def main():
             [sys.executable, "-B", "-X", "utf8", *command],
             cwd=ROOT / directory, check=True,
         )
-    print("PASS saved evidence, Hybrid arithmetic, paired Linux measurements, tutorial, Windows pairs and v4/P1 certificates")
+    print("PASS saved evidence, Hybrid arithmetic, paired Linux measurements, tutorial, paired trials and v4/P1 certificates")
 
 
 if __name__ == "__main__":

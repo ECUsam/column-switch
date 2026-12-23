@@ -1,6 +1,10 @@
-# Hybrid in Lean 4
+# Column Switch in Lean 4
 
-The [two-table algebra](switch/) is a separate development. Its 42 theorems cover selected algebraic statements for the rational tail and linear head. The frozen Hybrid development below concerns a different protocol.
+The [two-table algebra](switch/) is a separate development. Its 42 theorems cover selected algebraic statements for the rational tail and linear head. In [Rev4](../paper/Column_Switch_Rev4_Main.pdf) the distinct-challenge bound is Lemma 5.2. The proof uses a given common rational representation. The complete two-table extraction statement in Theorem 5.1 remains a paper proof.
+
+## Frozen Hybrid development
+
+The guide below uses Rev3 numbering. Its Theorem 5.2 corresponds to Theorem 6.2 in Rev4. These results concern the recursive, three-table protocol.
 
 > **AI generated all original content.** Humans only set the research direction. [AI use disclosure, p. 21](../paper/Column_Switch_Hybrid_Rev3_Main.pdf#page=21)
 
