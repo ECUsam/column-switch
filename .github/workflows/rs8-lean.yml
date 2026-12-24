@@ -1,0 +1,37 @@
+name: Rational Switch Lean check
+on:
+  push:
+    branches: [lean/rs8-correspondence]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: formal/rational
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Populate the mathlib cache
+        run: |
+          lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' *.lean | sort -u)
+      - name: Check the paper, data and formal proof
+        working-directory: .
+        run: |
+          python3 -B reproduce.py --lean
+      - name: Inspect the hypotheses of Theorem 5.1
+        run: |
+          set -eo pipefail
+          printf 'import Realized\n#check @RationalSwitch.Realized.theorem51\n' > /tmp/Theorem51.lean
+          lake env lean /tmp/Theorem51.lean | tee /tmp/signature.txt
+          grep -Fq 'CST2.ListBound' /tmp/signature.txt
+          if grep -Eq 'Corresponds|Registered|Wire.issued|Wire.screen|Wire.Logged' /tmp/signature.txt; then exit 1; fi
