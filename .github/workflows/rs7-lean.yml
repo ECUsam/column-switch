@@ -1,0 +1,46 @@
+name: Rational Switch Lean check
+on:
+  push:
+    branches: [lean/rs7-execution]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: formal/rational
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Populate the mathlib cache
+        run: |
+          lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' *.lean | sort -u)
+      - name: Build all proofs and check the axiom reports
+        run: |
+          set -eo pipefail
+          lake build Audit
+          lake env lean -DwarningAsError=true Audit.lean | tee /tmp/rs7-audit.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          want = [s.split()[-1] for s in Path('Audit.lean').read_text().splitlines() if s.startswith('#print axioms ')]
+          assert len(want) == len(set(want)) and 'RationalSwitch.Wire.theorem51' in want
+          trust = {'propext', 'Classical.choice', 'Quot.sound'}
+          seen = []
+          for line in Path('/tmp/rs7-audit.txt').read_text().splitlines():
+              m = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])", line)
+              assert m, line
+              assert not m[2] or set(m[2].split(', ')) <= trust, line
+              seen.append(m[1])
+          assert seen == want
+          print('PASS', len(seen), 'public theorems')
+          PY
