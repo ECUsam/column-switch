@@ -20,7 +20,58 @@ name = "Bind"
 name = "Chart"
 
 [[lean_lib]]
+name = "CheckedRead"
+
+[[lean_lib]]
+name = "CheckedReceipt"
+
+[[lean_lib]]
+name = "CheckedScreen"
+
+[[lean_lib]]
+name = "CheckedSlot"
+
+[[lean_lib]]
+name = "CheckedVisible"
+
+[[lean_lib]]
 name = "ChooseFee"
+
+[[lean_lib]]
+name = "ClockAlign"
+
+[[lean_lib]]
+name = "ClockBank"
+
+[[lean_lib]]
+name = "ClockBankCode"
+
+[[lean_lib]]
+name = "ClockBankWire"
+
+[[lean_lib]]
+name = "ClockBound"
+
+[[lean_lib]]
+name = "ClockCompile"
+
+[[lean_lib]]
+name = "ClockCorresponds"
+
+[[lean_lib]]
+name = "ClockErase"
+
+[[lean_lib]]
+name = "ClockOrder"
+
+[[lean_lib]]
+name = "ClockPhysical"
+
+[[lean_lib]]
+name = "ClockPlan"
+
+[[lean_lib]]
+name = "ClockSwap"
 
 [[lean_lib]]
 name = "Compose"
@@ -290,7 +341,19 @@ name = "Projection"
 name = "RationalLink"
 
 [[lean_lib]]
+name = "Realized"
+
+[[lean_lib]]
 name = "RecordGeometry"
+
+[[lean_lib]]
+name = "RequestFrame"
+
+[[lean_lib]]
+name = "RequestOpen"
+
+[[lean_lib]]
+name = "RequestRounds"
 
 [[lean_lib]]
 name = "Residual"
