@@ -1,12 +1,12 @@
 # Rational Switch
 
-[Paper · Rev. 8](paper/Rational_Switch.pdf) · [Theorem 5.1 in Lean](formal/rational/Realized.lean) · [Rust](benchmarks/cst2-linux/base/src/protocol/rational.rs) · [Measurements](benchmarks/tokyo/) · [Reproduce](#reproduce)
+[Paper · Rev. 9](paper/Rational_Switch.pdf) · [Theorem 5.1 in Lean](formal/rational/Realized.lean) · [Rust](benchmarks/cst2-linux/base/src/protocol/rational.rs) · [Measurements](benchmarks/tokyo/) · [Reproduce](#reproduce)
 
 **Which message does a column sample test?** In a list-decoding regime, several messages can explain a table. Choosing one after seeing the sample lets a prover choose a different explanation for each column.
 
-Rational Switch changes codes once. The first polynomial reply fixes a message by polynomial division **before** the head queries. The second certifies the part of that message left after nine folds. Both checks reuse the same authenticated tail columns. Exact agreement supports and two anchors recover one matrix across accepted openings.
+Rational Switch changes codes once. The first polynomial reply and the registered tail columns fix the extractor’s candidate **before the head sample**. The sampled constraints change the weights in the inner product. A second reply certifies the same message after nine folds. One authenticated tail sample checks both replies. Counting exact agreement supports by residual dimension and using two anchors then recovers a single matrix across accepted openings.
 
-The public edition includes the main text and references. Start with the notation on p. 7, the eight online steps on p. 13 and the offline extractor on p. 14. Appendix numbers refer to the full manuscript.
+The public edition includes the main text and references. Start with the notation on p. 7, the eight online steps on p. 13 and the offline extractor on p. 14. Page 19 gives the replay commands. Appendix numbers refer to the full manuscript.
 
 ## From the protocol to the proof
 
@@ -37,13 +37,20 @@ Medians over 48 matched inputs of $2^{20}$ elements per field on one Tokyo Xeon 
 
 ## Reproduce
 
-Run from the repository root. Python 3.12 uses only the standard library.
+The [frozen data and replay scripts](https://github.com/ECUsam/column-switch/tree/f9b1034623a51183c33da9fb4a260e13982e72b3/benchmarks/tokyo) reproduce the Rev. 9 results. Run from the repository root with Python 3.12 and its standard library.
 
 ```sh
 python3 -B reproduce.py
 ```
 
-To regenerate the full Table 2 body, run `python3 -B benchmarks/tokyo/audit.py --tex`.
+To regenerate the Table 2 body and the six intervals in Figure 3, run
+
+```sh
+python3 -B benchmarks/tokyo/audit.py --tex
+python3 -B benchmarks/tokyo/paired_figure.py
+```
+
+Each method contributes one record per field and seed. The original driver checked statement digests across methods. The public numeric export pairs records by field and seed and supports a comparison of 384 proof lengths. The original digest logs remain private.
 
 The replay checks the frozen inputs, [parameter certificates](benchmarks/certificates/), all [576 observations](benchmarks/tokyo/raw.csv) and the paired summaries. To rebuild the [Lean 4.36.0 audit](https://github.com/ECUsam/column-switch/actions/runs/51511005255) with elan and Git installed, run
 
@@ -52,7 +59,7 @@ The replay checks the frozen inputs, [parameter certificates](benchmarks/certifi
 python3 -B reproduce.py --lean
 ```
 
-For new timings, use a clean checkout on [x86-64 Linux](benchmarks/cst2-linux/) with at least eight logical CPUs.
+For new timings, use the [measured Linux driver](https://github.com/ECUsam/column-switch/tree/1356c139f365606f1c19e99744ee4de0c98e765d/benchmarks/cst2-linux) on x86-64 Linux with at least eight logical CPUs.
 
 ```sh
 (cd benchmarks/cst2-linux && bash run.sh)
