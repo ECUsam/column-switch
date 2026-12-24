@@ -1,6 +1,0 @@
-PASS 295 exact rational equalities across 9 Table 4 profiles
-SHA256 of reduced fractions b65b7b87915738c10876aa183030fd81fca7352dc784d2ad02984105b16bc5cc
-PASS 37 field/tail tuples, 2 rank cutoffs, 3 folds, 222 exact rational equalities
-SHA256 of reduced fractions 8c7b0529592c4abc68d8f3802bc0a08a1564a869e5c1e9d3e8b2a3120825df0e
-PASS SharpEntry.budget, 37 field/tail tuples, 2 rank sieves, 3 folds, 222 exact rational equalities
-SHA256 of reduced fractions 54983b4a12facb9ea57283a2fe1006967bce6a95c0abec403f6f2e1c0d0328dd

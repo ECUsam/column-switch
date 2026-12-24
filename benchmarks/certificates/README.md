@@ -20,6 +20,7 @@ The two primes are 2013265921 (BabyBear) and 2130706433 (KoalaBear). Each bound 
 
 ## Two-table extraction and rational profiles
 
+- [independent.py](v4/independent.py) recomputes the eight field and profile rows in [bounds.csv](v4/bounds.csv) with exact rational arithmetic. The repository replay compares the two byte for byte.
 - `v4/head_check.py` supplies the finite inputs to [Dao, Kominers and Thaler, Theorem 5.1](https://eprint.iacr.org/2026/2056), the two-anchor charges and the multiproof calculation. The scalar list theorem is an external mathematical input.
 - `v4/security.py` checks the extension towers, the profile-specific evaluation domains, multiplier and linkage degrees, individual oracle charges and their composition. It also checks canonical field frames, expected sizes and worst-case wire bounds. The verifier keeps repeated draws in the batch while the multiproof shares their paths.
 - `--all` prints eight PASS lines, one per combination of profile and transport width. An additional 32-bit encoding serves as a control. The default invocation selects Standard. The flags `--six` and `--large-tail` select Lite and Compact, respectively. Both flags together select Combined.
