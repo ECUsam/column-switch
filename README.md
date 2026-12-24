@@ -1,6 +1,6 @@
 # Rational Switch
 
-**Lifting Exact Agreement Supports with Two Anchors** · Rev. 11 · 24 December 2026
+**Lifting Exact Agreement Supports with Two Anchors** · Rev. 11.1 · 24 December 2026
 
 [Read the paper](paper/Rational_Switch.pdf) · [Download PDF](https://raw.githubusercontent.com/ECUsam/column-switch/main/paper/Rational_Switch.pdf) · [Lean proof map](formal/rational/) · [Rust implementation](benchmarks/cst2-linux/base/src/protocol/rational.rs) · [Reproduce](#reproduce)
 
@@ -90,7 +90,7 @@ This checks [file hashes](SHA256SUMS), [certificates](benchmarks/certificates/),
 | Rebuild the Lean audit | `(cd formal/rational && lake exe cache get)` then `python3 -B reproduce.py --lean` with elan and Git |
 | Collect fresh observations | [Linux driver](benchmarks/cst2-linux/) · [Windows first-call driver](benchmarks/first/#collect-a-fresh-panel) |
 
-The paper pins the [Tokyo data and scripts](https://github.com/ECUsam/column-switch/tree/f9b1034623a51183c33da9fb4a260e13982e72b3/benchmarks/tokyo). The [Rev. 10 snapshot](https://github.com/ECUsam/column-switch/tree/9836be20621a0140d1dedb6a19c1ff83ba8c9bf1) also contains the first-call data and formalization. Rev. 11 preserves the protocol parameters, Rust and Lean sources, and recorded measurements.
+The paper pins the [Tokyo data and scripts](https://github.com/ECUsam/column-switch/tree/f9b1034623a51183c33da9fb4a260e13982e72b3/benchmarks/tokyo). The [Rev. 10 snapshot](https://github.com/ECUsam/column-switch/tree/9836be20621a0140d1dedb6a19c1ff83ba8c9bf1) also contains the first-call data and formalization. The [Rev. 11 snapshot](https://github.com/ECUsam/column-switch/tree/a228b1dbcf19f1655ac3e351aac48320537e8fc7) added the matched comparisons. Rev. 11.1 shortens the BEEP discussion on p. 12 and fixes the command typography on p. 21. The protocol parameters, Rust and Lean sources, and recorded measurements are unchanged.
 
 </details>
 
