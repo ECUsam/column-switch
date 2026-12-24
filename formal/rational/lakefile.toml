@@ -71,6 +71,9 @@ name = "Extraction"
 name = "Fees"
 
 [[lean_lib]]
+name = "Frozen"
+
+[[lean_lib]]
 name = "GateLaw"
 
 [[lean_lib]]
@@ -110,10 +113,16 @@ name = "GoodSlope"
 name = "GoodUnique"
 
 [[lean_lib]]
+name = "HeadExtract"
+
+[[lean_lib]]
 name = "HeadRatio"
 
 [[lean_lib]]
 name = "HeadRead"
+
+[[lean_lib]]
+name = "HeadValue"
 
 [[lean_lib]]
 name = "Incidence"
@@ -152,6 +161,33 @@ name = "JointRetry"
 name = "JointSource"
 
 [[lean_lib]]
+name = "Journal"
+
+[[lean_lib]]
+name = "JournalBase"
+
+[[lean_lib]]
+name = "JournalCut"
+
+[[lean_lib]]
+name = "JournalFibre"
+
+[[lean_lib]]
+name = "JournalOrder"
+
+[[lean_lib]]
+name = "JournalOwners"
+
+[[lean_lib]]
+name = "JournalStable"
+
+[[lean_lib]]
+name = "JournalValid"
+
+[[lean_lib]]
+name = "JournalWire"
+
+[[lean_lib]]
 name = "Lemma42"
 
 [[lean_lib]]
@@ -165,6 +201,36 @@ name = "LiftTest"
 
 [[lean_lib]]
 name = "LocalRates"
+
+[[lean_lib]]
+name = "MerkleBase"
+
+[[lean_lib]]
+name = "MerkleCausal"
+
+[[lean_lib]]
+name = "MerkleFreeze"
+
+[[lean_lib]]
+name = "MerkleHistory"
+
+[[lean_lib]]
+name = "MerkleLinks"
+
+[[lean_lib]]
+name = "MerkleParser"
+
+[[lean_lib]]
+name = "MerklePrefix"
+
+[[lean_lib]]
+name = "MerkleState"
+
+[[lean_lib]]
+name = "MerkleTypes"
+
+[[lean_lib]]
+name = "MerkleUnique"
 
 [[lean_lib]]
 name = "MotherAnchor"
@@ -185,7 +251,37 @@ name = "Nominal"
 name = "Numeric"
 
 [[lean_lib]]
+name = "Packing"
+
+[[lean_lib]]
 name = "ParentBudget"
+
+[[lean_lib]]
+name = "PrefixDegree"
+
+[[lean_lib]]
+name = "PrefixEntropy"
+
+[[lean_lib]]
+name = "PrefixField"
+
+[[lean_lib]]
+name = "PrefixGraph"
+
+[[lean_lib]]
+name = "PrefixJournal"
+
+[[lean_lib]]
+name = "PrefixPrime"
+
+[[lean_lib]]
+name = "PrefixProgram"
+
+[[lean_lib]]
+name = "PrefixReplay"
+
+[[lean_lib]]
+name = "PrefixTree"
 
 [[lean_lib]]
 name = "Projection"
@@ -228,6 +324,57 @@ name = "TailSections"
 
 [[lean_lib]]
 name = "Tensor"
+
+[[lean_lib]]
+name = "WireAddress"
+
+[[lean_lib]]
+name = "WireBatch"
+
+[[lean_lib]]
+name = "WireChecks"
+
+[[lean_lib]]
+name = "WireFold"
+
+[[lean_lib]]
+name = "WireGeometry"
+
+[[lean_lib]]
+name = "WireHead"
+
+[[lean_lib]]
+name = "WireOrder"
+
+[[lean_lib]]
+name = "WirePolicy"
+
+[[lean_lib]]
+name = "WireQueries"
+
+[[lean_lib]]
+name = "WireReads"
+
+[[lean_lib]]
+name = "WireResponses"
+
+[[lean_lib]]
+name = "WireRounds"
+
+[[lean_lib]]
+name = "WireRun"
+
+[[lean_lib]]
+name = "WireSlot"
+
+[[lean_lib]]
+name = "WireTail"
+
+[[lean_lib]]
+name = "WireTensor"
+
+[[lean_lib]]
+name = "WireTrace"
 
 [[lean_lib]]
 name = "WorkLedger"
