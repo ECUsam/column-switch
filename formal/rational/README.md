@@ -4,7 +4,7 @@
 
 Start at `RationalSwitch.Paper.experiment` and include the section variables above the declaration. For a finite adaptive program, Lean bounds **the mean of a failure indicator plus a permutation charge**. The indicator covers a stop, a bad transcript or an accepted opening for which offline extraction fails. The charge accounts for distinct permutation edges. Keeping it inside the expectation allows the number of fresh edges to depend on the execution.
 
-The scalar list bound enters as `CST2.ListBound`. The paper supplies the interpretation of the addresses, generator rows, extension coordinates, packing and evaluation grid. The two auxiliary results `Realized.theorem51` and `Paper.theorem51` cover particular permutation plans. Use `Paper.experiment` for the independent streams and offline readout in Rev. 10.
+The scalar list bound enters as `CST2.ListBound`. The paper supplies the interpretation of the addresses, generator rows, extension coordinates, packing and evaluation grid. The two auxiliary results `Realized.theorem51` and `Paper.theorem51` cover particular permutation plans. Use `Paper.experiment` for the independent streams and offline readout in the main theorem.
 
 ## From a projection to one matrix
 
@@ -18,6 +18,8 @@ The scalar list bound enters as `CST2.ListBound`. The paper supplies the interpr
 | Head readout | Interpolate on a full-rank subset and check the projection and the four contractions. | [HeadExtract](HeadExtract.lean) · `CST2.HeadExtract.interpolate` and [WireHead](WireHead.lean) · `RationalSwitch.Wire.lift` |
 
 The paper assumes that every nonzero codeword has fewer than $T$ zeros. For the deployed profiles the Lean proof derives full rank on any $T$ rows from the scalar list bound and $L<q$. This distinction matters when applying §4 to other codes.
+
+The main theorem uses the direct two-anchor argument. The comparison in §4.2 of the [paper](../../paper/Rational_Switch.pdf) replaces only the rank-one incidence term in its BEEP variant. The DKT and BEEP comparisons are separate paper arguments. [Recompute the four numerical bounds](../../benchmarks/compare.py) with `python3 -B benchmarks/compare.py` from the repository root.
 
 ## From a first reply to the extraction bound
 

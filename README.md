@@ -1,34 +1,58 @@
 # Rational Switch
 
-**Lifting Exact Agreement Supports with Two Anchors** · Rev. 10 · 24 December 2026
+**Lifting Exact Agreement Supports with Two Anchors** · Rev. 11 · 24 December 2026
 
 [Read the paper](paper/Rational_Switch.pdf) · [Download PDF](https://raw.githubusercontent.com/ECUsam/column-switch/main/paper/Rational_Switch.pdf) · [Lean proof map](formal/rational/) · [Rust implementation](benchmarks/cst2-linux/base/src/protocol/rational.rs) · [Reproduce](#reproduce)
 
-**When do all accepted openings of one commitment describe the same matrix?** A verifier projects many rows to a single word. Even if that word has a good explanation, projection may have hidden inconsistencies between the rows.
+Rational Switch is a two-table multilinear polynomial commitment. Its verifier projects many encoded rows to one word. Projection can hide inconsistencies, and different openings can use different projections. **Why must all accepted openings of one commitment describe the same matrix?**
 
-## The argument
+The 23-page public edition includes the main text and references. Appendix numbers refer to the full manuscript.
 
-1. **Keep the entire agreement set.** For each exact set of matching columns, count the independent relations among generator rows that fail on the received columns. When this dimension is zero, the projected message lifts to a matrix on that same set. A weighted count controls dimensions two and higher.
-2. **Handle dimension one with two anchors.** The two evaluations bound how many directions can pass through any pair of responses. They also distinguish the candidate matrices, so successful lifts agree across openings of the same commitment.
-3. **Apply the lifting theorem to two tables.** On the good multiplier event, enough joint matches let the extractor recover a unique projected message from the first reply and the registered tail. The message is fixed before the head sample changes the weights. After nine folds, a second reply certifies the residual message. Both replies use one sample of tail columns.
+## From one projected word to one matrix
 
-The first two steps are the focus of §4. For the third, §5 uses [Anthropic’s Note 12, Theorems 1–3 and §8](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/notes/short-proofs/reed-solomon-polynomial-multipliers.md). That work supplies the multiplier test, polynomial-division readout, compiler, second-polynomial test and query order, including the shared sample.
+**1. Keep the exact matches (§4.1, pp. 8–11).** On the exact set $S$ of matching columns, apply each linear relation among generator rows to the received columns. The resulting errors span a space of dimension $d(S)$. A matrix explains all of $S$ exactly when $d(S)=0$.
 
-The public PDF contains the main text and references. Appendix numbers refer to the full manuscript. The online protocol is on p. 13. The offline extractor begins on p. 14.
+[Theorem 4.1](formal/rational/Projection.lean) counts each attainable support once. If any $T$ rows span the message space, the scalar list size at $T$ matches is at most $L$, and $q>n-T$, then
 
-| Paper | Question | Source |
-| --- | --- | --- |
-| §4, pp. 7–10 | Why does a projection lift? | [Exact supports](formal/rational/Projection.lean) · [Two anchors](formal/rational/MotherTable.lean) · [Uniqueness](formal/rational/MotherProjection.lean) |
-| §5, pp. 11–16 | What fixes the message, including at poles? | [Good multipliers](formal/rational/GoodRS.lean) · [Division](formal/rational/GoodUnique.lean) · [Folding](formal/rational/TailDirect.lean) |
-| §5.3, pp. 14–16 | How are adaptive openings and extraction charged? | [Acceptance](formal/rational/PaperTruth.lean) · [Joint bound](formal/rational/PaperTransfer.lean) · [Readout](formal/rational/PaperReadout.lean) · [Final theorem](formal/rational/PaperExperiment.lean) |
+$$
+\sum_{S:\,|S|\ge T} q^{-d(S)} \le \frac{L}{1-(n-T)/q}.
+$$
 
-**Theorem 5.1.** Fix the field, profile, identifier and public seed before oracle access. Given the scalar list bound, the classical experiment with shared ideal compression and an independent ideal permutation satisfies $\Pr[\mathsf{Bad}_2] < 0.522\,t/2^{128}$ for $1\le t\le 2^{128}$. Outside this event a deterministic straight-line extractor recovers the same matrix from every accepted opening of the commitment.
+Each weight is the probability that a projection over the base field of size $q$ erases those errors. Over a cubic extension the bound controls dimensions two and higher, even for a candidate chosen after projection.
 
-The [Lean theorem](formal/rational/PaperExperiment.lean) is `RationalSwitch.Paper.experiment`. It checks the finite decoded experiment, including offline extraction failure and the permutation charge. The [proof map](formal/rational/#scope-of-the-check) identifies the paper arguments still needed for byte framing, multiproof expansion, coupling and the time limit. The result assumes a scalar list bound and does not certify the Rust binary or concrete hashes.
+**2. Use two anchors (§4.1).** In dimension one, many supports can share one residual direction. The prover answers two evaluations before seeing the projection. [Lemma 4.2](formal/rational/MotherTable.lean) bounds the number of distinct directions compatible with any pair of responses. The [same anchors](formal/rational/MotherProjection.lean) distinguish the candidate matrices across openings.
 
-## Standard v4
+**3. Fix the message before sampling (§5, pp. 13–18).** The head holds the encoded matrix. A shorter tail encodes its projection. With good multipliers and enough matches, [polynomial division](formal/rational/GoodUnique.lean) fixes the projected message before the verifier samples the head. A [second reply](formal/rational/TailDirect.lean) checks the result of nine folds. Both replies use the same tail sample. Protocol 1 is on p. 15 and offline extraction begins on p. 16.
 
-The [Rust protocol](benchmarks/cst2-linux/base/src/protocol/rational.rs) uses [shared authentication paths](benchmarks/cst2-linux/base/src/merkle.rs) and [31-bit packing](benchmarks/cst2-linux/base/src/wire31.rs). Standard samples 72 head columns and 37 tail columns. Its worst-case size, including the commitment, is **80,901 bytes**. [Compact](benchmarks/certificates/) doubles the tail length and lowers the cap to **77,966 bytes**. The table uses Standard.
+[Anthropic’s Note 12](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/notes/short-proofs/reed-solomon-polynomial-multipliers.md) supplies the multiplier tests, rational readout, compiler and shared-sample order. Rational Switch connects this tail to an independently chosen linear head through the lifting argument above.
+
+<details>
+<summary>§4.2 · How much follows from earlier work? (pp. 11–12)</summary>
+
+For BabyBear Standard, all four arguments bound the same failure event for one fixed table and one draw of the two-anchor protocol.
+
+| Argument | $-\log_2$ of local upper bound |
+| --- | ---: |
+| Support mass alone | 80.72 |
+| [DKT affine agreement](https://eprint.iacr.org/2026/2056) | 103.66 |
+| Direct anchored lifting | 141.44 |
+| [BEEP, Eq. (7)](https://eprint.iacr.org/2026/2930) for the rank-one term | 141.44 |
+
+A random-line reduction to BEEP recovers the same rounded bound for these parameters. The last two rows share the higher-dimensional argument. [Recompute the four bounds](benchmarks/compare.py). The full theorem also accounts for adaptive queries, the tail and shared oracles.
+
+</details>
+
+## Theorem 5.1 and its scope (p. 13)
+
+Fix the field, profile, identifier and public seed before oracle access. Given the scalar list bound, the classical experiment with shared ideal compression and an independent ideal permutation satisfies $\Pr[\mathsf{Bad}_2] < 0.522\,t/2^{128}$ for $1\le t\le 2^{128}$. Outside this event a deterministic straight-line extractor recovers the same matrix from every accepted opening of a commitment.
+
+[Paper.experiment](formal/rational/PaperExperiment.lean) checks the finite typed experiment, including [adaptive composition](formal/rational/PaperTransfer.lean) and [offline extraction](formal/rational/PaperReadout.lean). The [proof map](formal/rational/#scope-of-the-check) explains the paper arguments for framing, multiproof expansion, permutation coupling and the time limit. Rust and concrete hash functions lie outside this theorem.
+
+## What one switch saves
+
+Standard v4 samples 72 head columns and 37 tail columns. It uses [shared authentication paths](benchmarks/cst2-linux/base/src/merkle.rs) and [31-bit packing](benchmarks/cst2-linux/base/src/wire31.rs). Its worst-case size including the commitment is **80,901 bytes**. [Compact](benchmarks/certificates/) doubles the tail length and lowers the cap to **77,966 bytes**.
+
+**[Tokyo, Linux](benchmarks/tokyo/) · Table 2, p. 19.** Moving from the three-table Hybrid to v4 cuts median opening time on BabyBear from 12.02 to 5.49 ms. Commitment rises from 7.66 to 13.01 ms, absorbing most of that saving.
 
 | Field | Method | Prove (ms) | Verify (ms) | Total (ms) | KiB |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -39,29 +63,35 @@ The [Rust protocol](benchmarks/cst2-linux/base/src/protocol/rational.rs) uses [s
 | | WHIR-J8 | 120.68 | 0.457 | 121.14 | 96.13 |
 | | WHIR-C2 | 36.75 | 0.471 | 37.22 | 86.50 |
 
-**[Tokyo, Linux](benchmarks/tokyo/).** Table 2 reports medians over 48 matched inputs of $2^{20}$ elements per field on a Xeon 6982P-C with four physical cores and eight threads. Proving includes commitment and opening. Verification is the process mean over 21 checks of one proof. Totals are formed per process before taking medians. WHIR verifies in memory, while v4 decodes bytes. J8 uses a Johnson estimate and C2 assumes a capacity conjecture. The security models differ.
+The table reports medians over 48 matched inputs per field, each with $2^{20}$ elements, on four Xeon 6982P-C cores with eight threads. Proving includes commitment and opening. Verification averages 21 checks of one proof. Totals are formed per input. WHIR verifies in memory while v4 decodes bytes. J8 matches the head rate under a Johnson estimate. C2 assumes a capacity conjecture. The two implementations use different security models.
 
-**[First call, Windows](benchmarks/first/).** A separate Core Ultra 5 125H study measured the first verification immediately after proving. Standard medians were 0.448 ms on BabyBear and 0.437 ms on KoalaBear. The study covers eight WHIR configurations. It excludes startup and leaves caches in their post-proving state.
+**[First verification, Windows](benchmarks/first/).** A separate Core Ultra 5 125H study timed the first check immediately after proving, with medians of 0.448 and 0.437 ms for v4. Across eight WHIR settings, J2-53 was the fastest Johnson choice by median proving time. Tokyo did not measure J2 or J4.
 
-Taylor–RAA had the lowest median proving time in Tokyo. Adding one verification favored v4 over Taylor–RAA on 90 of 96 matched inputs in Tokyo and 35 of 40 in the first-call study. The two studies share some seeds and are reported separately.
+**[Linear heads](benchmarks/tokyo/paired_figure.py) · Figure 3, p. 20.** Taylor–RAA had the lowest median proving time in Tokyo. Charging one verification favored the RS head on 90 of 96 matched Tokyo inputs and 35 of 40 first-call inputs. These studies share seeds and are reported separately.
 
 ## Reproduce
 
-From the repository root with Python 3.12 and its standard library, run
+Run from the repository root with Python 3.12 and its standard library.
 
 ```sh
 python3 -B reproduce.py
 ```
 
-This checks [file hashes](SHA256SUMS), [parameter certificates](benchmarks/certificates/), 576 Tokyo records, 400 first-call records, the derived tables and 736 archived axiom reports. Public timing records pair by field and seed. The replay checks 384 and 80 reference lengths respectively. The original timing logs with digests remain private.
+This checks [file hashes](SHA256SUMS), [certificates](benchmarks/certificates/), 576 Tokyo records, 400 first-call records, the comparisons in §§4.2 and 6, the tables and 736 archived axiom reports. The public data pair by field and seed. Original logs with digests remain private.
+
+<details>
+<summary>Individual checks, fresh builds and pinned data</summary>
 
 | Task | Command from the repository root |
 | --- | --- |
+| Recompute the local bounds and paired WHIR ratios | `python3 -B benchmarks/compare.py` |
 | Print Table 2 and Figure 3 data | `python3 -B benchmarks/tokyo/audit.py --tex` and `python3 -B benchmarks/tokyo/paired_figure.py` |
 | Regenerate two Standard proofs and check digests and tamper rejection | `python3 -B reproduce.py --rust` with Cargo and a native linker |
 | Rebuild the Lean audit | `(cd formal/rational && lake exe cache get)` then `python3 -B reproduce.py --lean` with elan and Git |
 | Collect fresh observations | [Linux driver](benchmarks/cst2-linux/) · [Windows first-call driver](benchmarks/first/#collect-a-fresh-panel) |
 
-The paper pins the [Tokyo data and scripts](https://github.com/ECUsam/column-switch/tree/f9b1034623a51183c33da9fb4a260e13982e72b3/benchmarks/tokyo). This revision retains those files and the frozen Rust sources.
+The paper pins the [Tokyo data and scripts](https://github.com/ECUsam/column-switch/tree/f9b1034623a51183c33da9fb4a260e13982e72b3/benchmarks/tokyo). The [Rev. 10 snapshot](https://github.com/ECUsam/column-switch/tree/9836be20621a0140d1dedb6a19c1ff83ba8c9bf1) also contains the first-call data and formalization. Rev. 11 preserves the protocol parameters, Rust and Lean sources, and recorded measurements.
+
+</details>
 
 **AI disclosure.** AI generated all original content, including the mathematics, proofs, code, figures, analysis and text. Humans set the research direction.

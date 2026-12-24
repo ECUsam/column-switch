@@ -1,4 +1,4 @@
-"""Replay the Rev. 10 evidence. Optionally rebuild the Lean audit or two Rust test vectors."""
+"""Replay the public Rational Switch evidence. Optionally rebuild the Lean audit or two Rust test vectors."""
 import argparse
 import csv
 import hashlib
@@ -133,6 +133,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     replay()
     first_check()
+    print(run(sys.executable, "-B", "-X", "utf8", "compare.py", cwd=BENCH).strip())
     print("PASS", check_reports((PROOF / "axioms.txt").read_text(encoding="utf-8")),
           "archived axiom reports")
     if args.rust:

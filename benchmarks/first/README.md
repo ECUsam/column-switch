@@ -27,6 +27,19 @@ J8 uses the Johnson estimate and matches the Standard head rate of $1/8$. C2 use
 
 The eight settings use octic challenges, a 130-bit per-term target and an 11-bit work budget. [profiles.csv](profiles.csv) gives the actual query vectors, proof-of-work maxima and upstream estimates. This experiment measures sensitivity to those settings. It does not establish a global optimum or security equivalence.
 
+## Sensitivity to the WHIR configuration
+
+J2-53 has the lowest median proving time of the six Johnson settings in both fields. To see how much the choice matters, divide each WHIR proving time by the v4 time for **the same field and seed**. For the second row, take the minimum ratio across all eight settings separately for each input. Then take the median of the 20 ratios per field.
+
+| WHIR proving time divided by v4 proving time | BabyBear | KoalaBear |
+| --- | ---: | ---: |
+| Fixed J2-53 | 2.412 | 2.352 |
+| Fastest of eight on each input | 2.248 | 2.266 |
+
+The second row allows hindsight. It uses 40 paired inputs in total. On all 40, v4 spent less time proving and sent fewer bytes than every measured WHIR configuration. Its first verification was faster than all eight on 18 of 20 BabyBear inputs and 20 of 20 KoalaBear inputs. The [Tokyo study](../tokyo/) measured only J8-53 and C2-53. Keep the host comparisons separate.
+
+Run `python3 -B benchmarks/compare.py` at the repository root to reconstruct the ratios and counts from [the timing records](local/raw.csv).
+
 ## Replay the public records
 
 From the repository root with Python 3.12, run
