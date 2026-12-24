@@ -446,4 +446,100 @@ name = "WireTrace"
 name = "WorkLedger"
 
 [[lean_lib]]
+name = "DeferredBound"
+
+[[lean_lib]]
+name = "DeferredFibre"
+
+[[lean_lib]]
+name = "DeferredHeader"
+
+[[lean_lib]]
+name = "DeferredLog"
+
+[[lean_lib]]
+name = "DeferredMatch"
+
+[[lean_lib]]
+name = "PaperBound"
+
+[[lean_lib]]
+name = "PaperCharge"
+
+[[lean_lib]]
+name = "PaperExperiment"
+
+[[lean_lib]]
+name = "PaperFrozen"
+
+[[lean_lib]]
+name = "PaperLog"
+
+[[lean_lib]]
+name = "PaperReadout"
+
+[[lean_lib]]
+name = "PaperReady"
+
+[[lean_lib]]
+name = "PaperTransfer"
+
+[[lean_lib]]
+name = "PaperTruth"
+
+[[lean_lib]]
+name = "SnapshotBook"
+
+[[lean_lib]]
+name = "SnapshotCanonical"
+
+[[lean_lib]]
+name = "SnapshotCheck"
+
+[[lean_lib]]
+name = "SnapshotEndian"
+
+[[lean_lib]]
+name = "SnapshotPage"
+
+[[lean_lib]]
+name = "SnapshotPayload"
+
+[[lean_lib]]
+name = "SnapshotPrinted"
+
+[[lean_lib]]
+name = "SnapshotPublic"
+
+[[lean_lib]]
+name = "SnapshotRoot"
+
+[[lean_lib]]
+name = "SnapshotVisible"
+
+[[lean_lib]]
+name = "StreamFuel"
+
+[[lean_lib]]
+name = "StreamKind"
+
+[[lean_lib]]
+name = "StreamLabels"
+
+[[lean_lib]]
+name = "StreamParser"
+
+[[lean_lib]]
+name = "StreamRate"
+
+[[lean_lib]]
+name = "StreamRoute"
+
+[[lean_lib]]
+name = "StreamSplit"
+
+[[lean_lib]]
+name = "StreamTower"
+
+[[lean_lib]]
 name = "Audit"

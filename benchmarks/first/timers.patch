@@ -1,0 +1,83 @@
+--- a/base/src/bin/rational.rs
++++ b/base/src/bin/rational.rs
+@@ -82,16 +82,22 @@
+     let start = Instant::now();
+     let proof = pp.open(&mut cm, &point, value, &mut tm).expect("claim");
+     let open = start.elapsed().as_nanos();
+-    let verify = affinity::serial(|| {
++    let (first_verify_ns, all_verify_ns) = affinity::serial(|| {
++        let mut first_verify_ns = 0;
+         let start = Instant::now();
+-        for _ in 0..reps {
++        for j in 0..reps {
+             assert!(
+                 pp.verify(cm.bytes(), &point, value, std::hint::black_box(&proof)),
+                 "honest opening"
+-            )
++            );
++            if j == 0 {
++                first_verify_ns = start.elapsed().as_nanos();
++            }
+         }
+-        start.elapsed().as_nanos() / reps as u128
++        (first_verify_ns, start.elapsed().as_nanos())
+     });
++    let verify = all_verify_ns / reps as u128;
++    println!("first_verify_ns={first_verify_ns} all_verify_ns={all_verify_ns}");
+     #[cfg(feature = "profile-verify")]
+     {
+         use column_switch31::rational::{take_profile, STAGES};
+--- a/p1/src/bin/p1.rs
++++ b/p1/src/bin/p1.rs
+@@ -86,16 +86,22 @@
+     let start = Instant::now();
+     let proof = pp.open(&cm, &point, value, &mut tm).expect("claim");
+     let open = start.elapsed().as_nanos();
+-    let verify = affinity::serial(|| {
++    let (first_verify_ns, all_verify_ns) = affinity::serial(|| {
++        let mut first_verify_ns = 0;
+         let start = Instant::now();
+-        for _ in 0..reps {
++        for j in 0..reps {
+             assert!(
+                 pp.verify(cm.bytes(), &point, value, std::hint::black_box(&proof)),
+                 "honest opening"
+-            )
++            );
++            if j == 0 {
++                first_verify_ns = start.elapsed().as_nanos();
++            }
+         }
+-        start.elapsed().as_nanos() / reps as u128
++        (first_verify_ns, start.elapsed().as_nanos())
+     });
++    let verify = all_verify_ns / reps as u128;
++    println!("first_verify_ns={first_verify_ns} all_verify_ns={all_verify_ns}");
+     let mut corrupt = proof.clone();
+     let j = corrupt.len() / 2;
+     corrupt[j] ^= 1;
+--- a/p3sha/src/field_run.rs
++++ b/p3sha/src/field_run.rs
+@@ -157,7 +157,7 @@
+     assert_eq!(proof.evals.len(), 1);
+     assert_eq!(proof.evals[0].current(), &[expected]);
+     assert!(proof.evals[0].next().is_empty());
+-    let (first_verify_ns, verify_ns) = crate::affinity::serial(|| {
++    let (first_verify_ns, all_verify_ns) = crate::affinity::serial(|| {
+         let mut first_verify_ns = 0;
+         let start_verify = Instant::now();
+         for j in 0..REPS {
+@@ -172,9 +172,11 @@
+                 first_verify_ns = start_verify.elapsed().as_nanos();
+             }
+         }
+-        let verify_ns = start_verify.elapsed().as_nanos() / REPS;
+-        (first_verify_ns, verify_ns)
++        let all_verify_ns = start_verify.elapsed().as_nanos();
++        (first_verify_ns, all_verify_ns)
+     });
++    let verify_ns = all_verify_ns / REPS;
++    println!("all_verify_ns={all_verify_ns}");
+     let cm_bytes = postcard::to_allocvec(&commitment).unwrap().len();
+     let whir_bytes = postcard::to_allocvec(&proof.whir).unwrap().len();
+     let pcs_bytes = postcard::to_allocvec(&proof).unwrap().len();

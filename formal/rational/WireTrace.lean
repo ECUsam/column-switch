@@ -106,7 +106,8 @@ def trace : Trace I O C (Matrix F) (Message K) where
   headHits o := ∀ j, (b.opening o).draw j ∈ indices d e (b.opening o)
   target o := errorValue d e (b.opening o) = 0
   lifted o := Head.T l ≤ (CST2.supp (sub d (b.opening o).page)
-    (b.opening o).page.cols (parentMatrix d e (b.opening o))).card
+    (b.opening o).page.cols (parentMatrix d e (b.opening o))).card ∧
+    exactRead d (b.opening o).page (b.opening o).form (b.opening o).sample (reader e (b.opening o))
   contractions o := contract d (b.opening o).form (parentMatrix d e (b.opening o))
 
 end RationalSwitch.Wire

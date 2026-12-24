@@ -53,7 +53,7 @@ theorem checks (b : Book B F K I O C l c) (stop : I → Prop) :
     change owners d (b.page (b.root o)) (b.anchor (b.root o)) (b.values (b.root o))
       (parentMatrix d e (b.opening o))
     rw [← ha.table, ← ha.anchor]
-    exact ⟨ht, (read_correct d (b.opening o).form ha.checked _ hc).1⟩
+    exact ⟨ht.1, (read_correct d (b.opening o).form ha.checked _ hc).1⟩
   evaluation o ha hc := (read_correct d (b.opening o).form (Accept.checked ha)
     (parentMatrix d e (b.opening o)) hc).2
 

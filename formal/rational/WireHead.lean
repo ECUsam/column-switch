@@ -106,10 +106,16 @@ theorem read_correct {v : K × K} (ha : front d a v) (X : Matrix F)
     HeadValue.packed_read (r := a.u) (t := a.t) (A₀ := a.rows 0) (A₁ := a.rows 1)
       d.φ d.ξ a.s 0 1 rfl rfl ha.2.2 X h⟩
 
+/-- The paper extractor checks exact support, projected value and all
+four contractions, not just the cardinality of a corresponding support. -/
+def exactRead := HeadExtract.run (sub d p) p.cols (Head.T l) w.1 x =
+    some (extract d p w x) ∧ contract d a (extract d p w x)
+
 theorem lift (ht : Head.T l ≤ ((exactSet d p w x).image Fin.val).card)
     (hp : defect d a w x = 0)
     (h : w ∉ sampleFailures (sub d p) p.cols (Head.T l) (empty F K) (qs d a)) :
-    Head.T l ≤ (supp (sub d p) p.cols (extract d p w x)).card ∧
+    (Head.T l ≤ (supp (sub d p) p.cols (extract d p w x)).card ∧
+      exactRead d p a w x) ∧
       contract d a (extract d p w x) := by
   rw [card_image_of_injective _ Fin.val_injective, exactSet,
     card_image_of_injective _ p.addr.injective] at ht
@@ -118,7 +124,9 @@ theorem lift (ht : Head.T l ≤ ((exactSet d p w x).image Fin.val).card)
   rw [CST2.Head.obs, chart_res] at eq
   have hx : extract d p w x = X :=
     HeadExtract.interpolate (scalar d p) (d.card.symm ▸ (Head.params k l).2.1) ht eq.symm.subset
+  unfold exactRead
   rw [hx, eq]
-  exact ⟨ht, hX.2.2⟩
+  exact ⟨⟨ht, HeadExtract.run_witness (scalar d p)
+    (d.card.symm ▸ (Head.params k l).2.1) ht hX, hX.2.2⟩, hX.2.2⟩
 
 end RationalSwitch.Wire

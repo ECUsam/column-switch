@@ -14,3 +14,9 @@ __pycache__/
 /benchmarks/cst2-linux/.cargo/
 /benchmarks/cst2-linux/run.lock
 /benchmarks/cst2-linux/exitcode
+
+# Local outputs from benchmarks/first
+/work/
+/fresh/
+/fresh_summary/
+/generated/
