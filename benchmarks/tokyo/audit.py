@@ -129,15 +129,26 @@ def tables():
 
 
 def tex_rows(rows):
+    """Produce the complete body of Table 2, including per-column minima."""
     fields = {"baby": "BabyBear", "koala": "KoalaBear"}
-    methods = {"eaa": "EAA", "taylor": "Taylor--RAA", "v4": "Rational v4",
-               "hybrid": "Hybrid", "J8": "WHIR-J8", "C2": "WHIR-C2"}
-    yield "% Field & Method & Prove ms & Verify ms & P95 verify ms & KiB & RSS MiB"
-    for r in rows:
-        values = [fields[r["field"]], methods[r["method"]]]
-        values += [f"{r[k]:.3f}" for k in ("prove_ms", "verify_ms", "p95_verify_ms")]
-        values += [f"{r[k]:.2f}" for k in ("proof_KiB", "peak_MiB")]
-        yield " & ".join(values) + r" \\"
+    methods = {"v4": "Rational v4", "hybrid": "Hybrid", "eaa": "P1 EAA",
+               "taylor": "P1 Taylor--RAA", "J8": "WHIR-J8", "C2": "WHIR-C2"}
+    columns = ("commit_ms", "open_ms", "prove_ms", "verify_ms", "p95_verify_ms",
+               "online_ms", "all_ms", "proof_KiB", "peak_MiB")
+    for field, label in fields.items():
+        group = {r["method"]: r for r in rows if r["field"] == field}
+        if field != "baby":
+            yield r"\midrule"
+        yield r"\multicolumn{10}{@{}l}{\textit{" + label + r"}}\\"
+        minima = {k: min(float(r[k]) for r in group.values()) for k in columns}
+        for method, title in methods.items():
+            cells = [title]
+            for k in columns:
+                v = float(group[method][k])
+                precision = 3 if k in ("verify_ms", "p95_verify_ms") else 2
+                cell = f"{v:.{precision}f}"
+                cells.append(r"\textbf{" + cell + "}" if v == minima[k] else cell)
+            yield " & ".join(cells) + r"\\"
 
 
 def main():

@@ -1,12 +1,12 @@
 # Rational Switch
 
-[Paper · Rev. 7](paper/Rational_Switch.pdf) · [Theorem 5.1 in Lean](formal/rational/Realized.lean) · [Rust](benchmarks/cst2-linux/base/src/protocol/rational.rs) · [Measurements](benchmarks/tokyo/) · [Reproduce](#reproduce)
+[Paper · Rev. 8](paper/Rational_Switch.pdf) · [Theorem 5.1 in Lean](formal/rational/Realized.lean) · [Rust](benchmarks/cst2-linux/base/src/protocol/rational.rs) · [Measurements](benchmarks/tokyo/) · [Reproduce](#reproduce)
 
 **Which message does a column sample test?** In a list-decoding regime, several messages can explain a table. Choosing one after seeing the sample lets a prover choose a different explanation for each column.
 
 Rational Switch changes codes once. The first polynomial reply fixes a message by polynomial division **before** the head queries. The second certifies the part of that message left after nine folds. Both checks reuse the same authenticated tail columns. Exact agreement supports and two anchors recover one matrix across accepted openings.
 
-The public paper contains the main text and references. Appendix references refer to the full manuscript.
+The public edition includes the main text and references. Start with the notation on p. 7, the eight online steps on p. 13 and the offline extractor on p. 14. Appendix numbers refer to the full manuscript.
 
 ## From the protocol to the proof
 
@@ -14,7 +14,7 @@ The public paper contains the main text and references. Appendix references refe
 | --- | --- | --- |
 | When does a projection come from one matrix? | §4 | [Exact supports](formal/rational/Projection.lean) · [Two anchors](formal/rational/Corollary43.lean) |
 | What fixes the message at a pole? | §5 | [Multiplier event](formal/rational/GoodRS.lean) · [Unique quotient](formal/rational/GoodUnique.lean) · [Second reply](formal/rational/TailDirect.lean) |
-| Where do query order and opening evidence come from? | §5, p. 15 | [One adaptive program](formal/rational/ClockPlan.lean) · [Correspondence](formal/rational/ClockCorresponds.lean) · [Acceptance](formal/rational/RequestOpen.lean) |
+| Where do query order and opening evidence come from? | §5.3, p. 16 | [One adaptive program](formal/rational/ClockPlan.lean) · [Correspondence](formal/rational/ClockCorresponds.lean) · [Acceptance](formal/rational/RequestOpen.lean) |
 
 For a fixed field and profile and $1\le t\le 2^{128}$, the finite ideal experiment gives $\Pr[\mathsf{Bad}_2]<0.522\,t/2^{128}$. The verifier checks each opening against visible requests, replies and work receipts. The Lean theorem takes the scalar list bound, code and layout data, and a typed request decoder with the prescribed draw bijections. Byte framing, the Rust implementation, concrete hashes and the P1 comparison are outside its scope.
 
@@ -33,7 +33,7 @@ The [prover and verifier](benchmarks/cst2-linux/base/src/protocol/rational.rs) u
 
 Medians over 48 matched inputs of $2^{20}$ elements per field on one Tokyo Xeon 6982P-C VM, four physical cores and eight threads. Total is the median of commit, open and one verification summed per process. WHIR verifies in memory. Rational Switch verifies from bytes. WHIR-C2 assumes a capacity conjecture. The implementations use different security assumptions.
 
-[Table 2 data](benchmarks/tokyo/summary.csv) also cover Hybrid and both linear heads. Taylor–RAA minimizes proving time. Including one verification favors v4 over Taylor–RAA on 90 of the 96 paired inputs.
+[Table 2](paper/Rational_Switch.pdf#page=17) separates commit and open for all six methods. On BabyBear, v4 reduces the median opening time from Hybrid’s 12.02 ms to 5.49 ms while increasing the commitment time from 7.66 ms to 13.01 ms. Taylor–RAA minimizes proving time. Including one verification favors v4 over Taylor–RAA on 90 of the 96 paired inputs.
 
 ## Reproduce
 
@@ -43,7 +43,9 @@ Run from the repository root. Python 3.12 uses only the standard library.
 python3 -B reproduce.py
 ```
 
-This checks the frozen inputs, [parameter certificates](benchmarks/certificates/), all [576 observations](benchmarks/tokyo/raw.csv) and the paired summaries. To rebuild the [Lean 4.36.0 audit](https://github.com/ECUsam/column-switch/actions/runs/51507062251) with elan and Git installed, run
+To regenerate the full Table 2 body, run `python3 -B benchmarks/tokyo/audit.py --tex`.
+
+The replay checks the frozen inputs, [parameter certificates](benchmarks/certificates/), all [576 observations](benchmarks/tokyo/raw.csv) and the paired summaries. To rebuild the [Lean 4.36.0 audit](https://github.com/ECUsam/column-switch/actions/runs/51511005255) with elan and Git installed, run
 
 ```sh
 (cd formal/rational && lake exe cache get)

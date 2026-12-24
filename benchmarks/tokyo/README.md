@@ -11,7 +11,8 @@ This is one machine configuration. Both rounds ran on that configuration.
 ## Recompute
 
 Run in this directory with Python 3.9 or newer. Only the standard library is
-needed. The second command prints selected columns of Table 2 as LaTeX.
+needed. The second command prints the complete Table 2 body as LaTeX,
+including separate commit and open medians.
 The third command regenerates the six interval rows for Figure 3 from the same
 48 paired differences per field. The sign is Taylor–RAA minus rational v4.
 Each row lists its vertical position, label, field, v4 win count, minimum,
