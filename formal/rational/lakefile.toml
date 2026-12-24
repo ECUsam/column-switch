@@ -1,0 +1,236 @@
+name = "RationalSwitch"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Anchor"
+
+[[lean_lib]]
+name = "Bind"
+
+[[lean_lib]]
+name = "Chart"
+
+[[lean_lib]]
+name = "ChooseFee"
+
+[[lean_lib]]
+name = "Compose"
+
+[[lean_lib]]
+name = "ComposeAlgebra"
+
+[[lean_lib]]
+name = "ComposeBase"
+
+[[lean_lib]]
+name = "ComposeCharge"
+
+[[lean_lib]]
+name = "ComposeDirect"
+
+[[lean_lib]]
+name = "ComposeEvidence"
+
+[[lean_lib]]
+name = "ComposeGated"
+
+[[lean_lib]]
+name = "ComposeRead"
+
+[[lean_lib]]
+name = "ComposeSampling"
+
+[[lean_lib]]
+name = "ComposeSum"
+
+[[lean_lib]]
+name = "ComposeTrace"
+
+[[lean_lib]]
+name = "ComposeTruth"
+
+[[lean_lib]]
+name = "Corollary43"
+
+[[lean_lib]]
+name = "DrawFee"
+
+[[lean_lib]]
+name = "Extraction"
+
+[[lean_lib]]
+name = "Fees"
+
+[[lean_lib]]
+name = "GateLaw"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Good"
+
+[[lean_lib]]
+name = "GoodCommon"
+
+[[lean_lib]]
+name = "GoodCount"
+
+[[lean_lib]]
+name = "GoodDistance"
+
+[[lean_lib]]
+name = "GoodDual"
+
+[[lean_lib]]
+name = "GoodMinimal"
+
+[[lean_lib]]
+name = "GoodPower"
+
+[[lean_lib]]
+name = "GoodRS"
+
+[[lean_lib]]
+name = "GoodSelection"
+
+[[lean_lib]]
+name = "GoodSlope"
+
+[[lean_lib]]
+name = "GoodUnique"
+
+[[lean_lib]]
+name = "HeadRatio"
+
+[[lean_lib]]
+name = "HeadRead"
+
+[[lean_lib]]
+name = "Incidence"
+
+[[lean_lib]]
+name = "Joint"
+
+[[lean_lib]]
+name = "JointCoordinates"
+
+[[lean_lib]]
+name = "JointCoupling"
+
+[[lean_lib]]
+name = "JointFreeze"
+
+[[lean_lib]]
+name = "JointHistory"
+
+[[lean_lib]]
+name = "JointPermutation"
+
+[[lean_lib]]
+name = "JointProgram"
+
+[[lean_lib]]
+name = "JointReplay"
+
+[[lean_lib]]
+name = "JointReplayBase"
+
+[[lean_lib]]
+name = "JointRetry"
+
+[[lean_lib]]
+name = "JointSource"
+
+[[lean_lib]]
+name = "Lemma42"
+
+[[lean_lib]]
+name = "Lift"
+
+[[lean_lib]]
+name = "LiftCore"
+
+[[lean_lib]]
+name = "LiftTest"
+
+[[lean_lib]]
+name = "LocalRates"
+
+[[lean_lib]]
+name = "MotherAnchor"
+
+[[lean_lib]]
+name = "MotherProjection"
+
+[[lean_lib]]
+name = "MotherSample"
+
+[[lean_lib]]
+name = "MotherTable"
+
+[[lean_lib]]
+name = "Nominal"
+
+[[lean_lib]]
+name = "Numeric"
+
+[[lean_lib]]
+name = "ParentBudget"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "RationalLink"
+
+[[lean_lib]]
+name = "RecordGeometry"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "Sampling"
+
+[[lean_lib]]
+name = "Seed"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
+name = "SwitchBatch"
+
+[[lean_lib]]
+name = "SwitchHead"
+
+[[lean_lib]]
+name = "SwitchRound"
+
+[[lean_lib]]
+name = "TailBinding"
+
+[[lean_lib]]
+name = "TailDirect"
+
+[[lean_lib]]
+name = "TailSections"
+
+[[lean_lib]]
+name = "Tensor"
+
+[[lean_lib]]
+name = "WorkLedger"
+
+[[lean_lib]]
+name = "Audit"
