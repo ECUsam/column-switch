@@ -3,9 +3,10 @@ import WireOrder
 import JournalWire
 
 /-! Six concrete obligations of the bounded, typed experiment. The two
-remaining interpreter obligations are stated in WireRun.Corresponds:
-physical call order and the decoding of admitted openings on nonstopped
-runs. There is no premise about the probability of an event. -/
+interpreter conditions in RationalSwitch.Wire.Corresponds identify the
+physical call order and decoded openings on nonstopped runs. The theorem
+still takes a scalar list bound, a tape equivalence and a first-use decoder.
+The byte-level implementation must establish these identifications separately. -/
 noncomputable section
 open Finset
 open scoped Classical
@@ -35,7 +36,8 @@ theorem execution (lo : 1 ≤ t) (hi : t ≤ 2^128)
   have hv := Journal.stopped_valid spec t halt p ht
   refine ⟨hv, ?_, ?_, Journal.stopped_gates spec t halt p ht, ?_, ?_⟩
   · exact fun w _ => checks d e (booksAt view policy m.stop w) (m.stop w)
-  · exact m.parses _ c hc (fun _ => rfl) (fun _ _ => Iff.rfl)
+  · exact m.parses (experiment d e spec (Journal.stopped spec t halt p) view policy m)
+      c hc (fun _ => rfl) (fun _ _ => Iff.rfl)
   · exact reads d e spec _ (booksAt view policy m.stop) m.stop decode hb
       (logged d e spec _ view policy m decode h)
   · exact (common d e spec _ view policy m decode h).replay hv hi
@@ -63,7 +65,8 @@ open scoped RationalSwitch.Prefix.Tower
 abbrev Small (k : Bool) := ZMod (modulus k)
 
 theorem small_size (k : Bool) : (Fintype.card (Small k) : ℚ) = prime k := by
-  rw [ZMod.card, modulus_eq]
+  change (Fintype.card (ZMod (modulus k)) : ℚ) = Numeric.prime k
+  rw [ZMod.card, Prefix.modulus_eq]
 
 variable (k l c : Bool)
 
@@ -102,7 +105,7 @@ theorem bound (D : Fin (headLen l) → CST2.Tensor.Word Bool 14 → Base k)
       (machine l c aux program reject budget iv query roots) decoder) :
     (∑ x, flag (real (code k l D lists φ ξ) (canonicalLayout basis) strategy x).Bad) /
       Fintype.card (Prefix.World × Z) < 522 / 1000 * budget / 2^128 :=
-  theorem51 (code k l D lists φ ξ) (Journal.Wire.layout aux) program reject budget split
+  RationalSwitch.Wire.theorem51 (code k l D lists φ ξ) (Journal.Wire.layout aux) program reject budget split
     strategy (machine l c aux program reject budget iv query roots) decoder basis lo hi
     (small_size k) rfl h
 
