@@ -502,6 +502,8 @@ import GoodUnique
 #print axioms RationalSwitch.Prefix.unused
 #print axioms RationalSwitch.Wire.First.exact
 #print axioms RationalSwitch.Wire.First.exists_solution
+#print axioms RationalSwitch.Wire.Profile.bound
+#print axioms RationalSwitch.Wire.Profile.small_size
 #print axioms RationalSwitch.Wire.Second.separates
 #print axioms RationalSwitch.Wire.Second.subset
 #print axioms RationalSwitch.Wire.anchorRead
