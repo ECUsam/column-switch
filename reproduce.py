@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-MANIFEST = "88f6b7f6a3d20063e3c9a789f4f99ceb24734caba4bb57be37128db644fa5857"
+MANIFEST = "28210f49738f1c9358eb9c41272684002684158fe82f0e6549a044876f146f09"
 
 
 def verify(path, expected):
@@ -45,6 +45,7 @@ def main():
         ('benchmarks/tokyo', ['paired_figure.py']),
         ('benchmarks/certificates/v4', ['security.py', '--all']),
         ('benchmarks/certificates/p1', ['audit.py']),
+        ('review', ['check.py']),
     ):
         subprocess.run(
             [sys.executable, "-B", "-X", "utf8", *command],

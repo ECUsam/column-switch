@@ -1,13 +1,13 @@
-# Column Switch
+# Rational Switch
 
 > [!IMPORTANT]
 > **AI generated all original content.** Humans only set the research direction.
 
-## [Two-Table Multilinear Commitments from Exact Agreement Supports](Column_Switch_Rev4_Main.pdf)
+## [Rational Switch. Two-Table Multilinear Commitments from Exact Agreement Supports](Rational_Switch_Rev5_Main.pdf)
 
-Rev4 contains the main text and references, pages 1–27. See the [two-table theorem](Column_Switch_Rev4_Main.pdf#page=14), [readout proof](Column_Switch_Rev4_Main.pdf#page=17), [paired times](Column_Switch_Rev4_Main.pdf#page=24), [paired differences](Column_Switch_Rev4_Main.pdf#page=25) and [disclosure](Column_Switch_Rev4_Main.pdf#page=26).
+Rev5 contains the main text and references, pages 1–28. See the [two-table theorem](Rational_Switch_Rev5_Main.pdf#page=14), [readout proof](Rational_Switch_Rev5_Main.pdf#page=17), [paired times](Rational_Switch_Rev5_Main.pdf#page=25), [paired differences](Rational_Switch_Rev5_Main.pdf#page=26) and [disclosure](Rational_Switch_Rev5_Main.pdf#page=27).
 
-| Topic | Rev4 | Rev3 | Artifact |
+| Topic | Rev5 | Rev3 | Artifact |
 |---|---|---|---|
 | Two-table extraction | Theorem 5.1 | — | [Finite checks](../benchmarks/certificates/) |
 | Rational readout | Lemma 5.2 | — | [Lean linkage theorem](../formal/switch/TailDirect.lean) |
@@ -17,10 +17,14 @@ Rev4 contains the main text and references, pages 1–27. See the [two-table the
 
 The Lean linkage theorem assumes a fixed common rational representation. It proves one algebraic step. The [scope notes](../formal/switch/) describe the remaining proof obligations. All results assume the hypotheses of the corresponding paper statements.
 
+## [Column Switch · Rev4](Column_Switch_Rev4_Main.pdf)
+
+The [previous 27-page edition](Column_Switch_Rev4_Main.pdf) introduced the two-table protocol. Rev5 changes the paper title, spells out how to reconstruct the parent and separates the two counting arguments. The proof checks include [four additional Lean declarations](../review/). The frozen driver and experimental data are unchanged.
+
 ## [Multilinear Commitments from Exact Agreement Supports](Column_Switch_Hybrid_Rev3_Main.pdf)
 
 Hybrid Rev3 includes the main text and references, pages 1–22. Its [disclosure](Column_Switch_Hybrid_Rev3_Main.pdf#page=21) is on page 21.
 
-Both public editions retain appendix numbering from the full manuscripts. The appendices and LaTeX sources are omitted. References to material outside the Rev4 public edition have no active PDF links.
+All public editions retain appendix numbering from the full manuscripts. The appendices and LaTeX sources are omitted. References to material outside the Rev5 public edition have no active PDF links.
 
 [Lean](../formal/) · [Rust](../benchmarks/cst2-linux/) · [Offline checks](../README.md#reproduction)

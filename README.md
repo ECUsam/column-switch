@@ -1,19 +1,21 @@
-# Column Switch
+# Rational Switch
 
 > [!IMPORTANT]
-> **AI generated all original content.** Humans only set the research direction. This includes the mathematics, proofs, code, analysis, figures and text. [Disclosure](paper/Column_Switch_Rev4_Main.pdf#page=26)
+> **AI generated all original content.** Humans only set the research direction. This includes the mathematics, proofs, code, analysis, figures and text. [Disclosure](paper/Rational_Switch_Rev5_Main.pdf#page=27)
 
 ## Two-Table Multilinear Commitments from Exact Agreement Supports
 
-[**Paper · Rev4 · 27 pages**](paper/Column_Switch_Rev4_Main.pdf) · [Lean](formal/switch/) · [Rust](benchmarks/cst2-linux/) · [Tokyo data](benchmarks/tokyo/) · [Parameter checks](benchmarks/certificates/)
+[**Paper · Rev5 · 28 pages**](paper/Rational_Switch_Rev5_Main.pdf) · [Readout in Lean](formal/switch/) · [Proof checks](review/) · [Rust](benchmarks/cst2-linux/) · [Tokyo data](benchmarks/tokyo/) · [Parameter checks](benchmarks/certificates/)
+
+This paper was previously titled *Column Switch*. The implementation retains the original project name. No measurements or protocol parameters changed in Rev5.
 
 A verifier opens a few columns of an encoded matrix. After a change of code, several messages can explain the next table. **Which one do the samples test?** The first reply selects a message before the head queries. Those queries change the equation being checked. A second reply certifies the same message after nine folds. Both replies can be checked against the same authenticated tail columns.
 
-The proof combines a count over exact agreement sets and two anchors with the polynomial multiplier test of Anthropic, cited in §1. For the two-table construction see [Theorem 5.1](paper/Column_Switch_Rev4_Main.pdf#page=14) and [Lemma 5.2](paper/Column_Switch_Rev4_Main.pdf#page=17). The theorem assumes the stated scalar list bound and classical ideal-oracle model. Standard v4 has a worst-case cap of **80,901 bytes** including the commitment. The distinct Compact profile trades a larger tail for a **77,966-byte** cap. Only Standard represents v4 in Table 5.
+The proof combines a count over exact agreement sets and two anchors with the polynomial multiplier test of Anthropic, cited in §1. For the two-table construction see [Theorem 5.1](paper/Rational_Switch_Rev5_Main.pdf#page=14) and [Lemma 5.2](paper/Rational_Switch_Rev5_Main.pdf#page=17). The theorem assumes the stated scalar list bound and classical ideal-oracle model. Standard v4 has a worst-case cap of **80,901 bytes** including the commitment. The distinct Compact profile trades a larger tail for a **77,966-byte** cap. Only Standard represents v4 in Table 5.
 
 ### What changes when verification counts?
 
-On an eight-vCPU Linux VM, Taylor–RAA proved fastest in both fields. Including one verification put v4 first in 90 of the 96 matched workloads. Adding setup as well put v4 first in all 96. The following entries are medians over 48 inputs per field, with $2^{20}$ entries per input. Proving includes commitment, opening and work search. Size includes the commitment. [Table 5](paper/Column_Switch_Rev4_Main.pdf#page=24) and [Figure 6](paper/Column_Switch_Rev4_Main.pdf#page=25) give the full breakdown.
+On an eight-vCPU Linux VM, Taylor–RAA proved fastest in both fields. Including one verification put v4 first in 90 of the 96 matched workloads. Adding setup as well put v4 first in all 96. The following entries are medians over 48 inputs per field, with $2^{20}$ entries per input. Proving includes commitment, opening and work search. Size includes the commitment. [Table 5](paper/Rational_Switch_Rev5_Main.pdf#page=25) and [Figure 6](paper/Rational_Switch_Rev5_Main.pdf#page=26) give the full breakdown.
 
 | Method | BabyBear prove (ms) | Verify (ms) | KiB | KoalaBear prove (ms) | Verify (ms) | KiB |
 |---|---:|---:|---:|---:|---:|---:|
@@ -31,11 +33,12 @@ The paired proving ratios for WHIR-C2 over v4 are 2.007× and 1.982×. Each proc
 | Question | Entry point |
 |---|---|
 | Does the second reply certify the same readout? | [Seven Lean modules and 42 audited declarations](formal/switch/) · [Direct linkage](formal/switch/TailDirect.lean) |
+| How do the local costs give 0.522? | [Four Lean inequalities](review/WorkLedger.lean) and [eight independent parameter checks](review/bounds.csv). The probability law and local charges are inputs. |
 | What remains outside Lean? | The common rational representation is an input. The multiplier event, complete probability accounting and Rust execution remain outside the new development. The earlier Hybrid proof has its own scope. |
 | Can I rebuild the table and figure? | [576 numerical records and replay](benchmarks/tokyo/) · [Windows replication](benchmarks/windows/) · [Full Linux run](benchmarks/cst2-linux/) |
 | Which version produced the measurements? | [Frozen driver at 1356c13](https://github.com/ECUsam/column-switch/tree/1356c139f365606f1c19e99744ee4de0c98e765d/benchmarks/cst2-linux) · [Offline checks](#reproduction) |
 
-The public PDFs include the main text and references. [Edition notes](paper/) map the theorem numbers between releases. The papers retain references to the private appendices. The Rev4 data release contains numerical measurements only.
+The public PDFs include the main text and references. [Edition notes](paper/) map the theorem numbers between releases. The papers retain references to the private appendices. The Tokyo release contains numerical measurements only.
 
 ## Previous study · Hybrid Rev3
 
@@ -89,7 +92,7 @@ The median paired proving speedups were **5.96×** on BabyBear and **6.04×** on
 From the repository root, use Python 3.12 with the standard library.
 
 ```sh
-python -B benchmarks/tokyo/audit.py  # Rev4 Table 5, both rounds and the paired comparisons
+python -B benchmarks/tokyo/audit.py  # Rev5 Table 5, both rounds and the paired comparisons
 python -B benchmarks/replay.py       # Rev3 Table 4 from 112 Linux logs
 python -B reproduce.py --check       # Verify the distributed files
 python -B reproduce.py               # Replay the numerical checks and inspect recorded Lean audits
