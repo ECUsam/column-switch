@@ -4,6 +4,9 @@ defaultTargets = ["Audit"]
 
 [leanOptions]
 warningAsError = true
+# The public permutation rate uses Fin (2^1344). Keep Lean's evaluator
+# above this exponent, including when elaborating imports on Windows.
+exponentiation.threshold = 2048
 
 [[require]]
 name = "mathlib"
