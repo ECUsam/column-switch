@@ -1,5 +1,6 @@
-"""Replay the local bounds in section 4.2 and the paired comparisons in section 6.
+"""Replay the local bounds in section 4.2 and the historical automatic-rate comparisons.
 
+See rates/audit.py for the Rev. 11.2 automatic and fixed schedules.
 All inputs come from the public parameter certificates and timing panels.
 Ratios are formed per input before taking medians. Hosts are never pooled.
 """
@@ -75,7 +76,8 @@ def panel(tokyo):
         f"{rate}-{schedule}" for rate in ("J2", "J4", "J8", "C2") for schedule in ("53", "4")]
     data = read(path / "raw.csv")
     n = 48 if tokyo else 20
-    print("Tokyo, repeated mean" if tokyo else "Windows, first invocation")
+    print("Tokyo, automatic rates only, 48 seeds, repeated mean" if tokyo else
+          "Historical Windows study, automatic rates only, 20 seeds, first invocation")
     require(len(data) == (576 if tokyo else 400), "record count")
     total = [0, 0, 0]
     require({r["field"] for r in data} == {"baby", "koala"}, "field names")

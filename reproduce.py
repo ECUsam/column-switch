@@ -134,6 +134,8 @@ if __name__ == "__main__":
     replay()
     first_check()
     print(run(sys.executable, "-B", "-X", "utf8", "compare.py", cwd=BENCH).strip())
+    print("Rev. 11.2, Windows, automatic and fixed rates, 36 seeds per field")
+    print(run(sys.executable, "-B", "-X", "utf8", "audit.py", cwd=BENCH / "rates").strip())
     print("PASS", check_reports((PROOF / "axioms.txt").read_text(encoding="utf-8")),
           "archived axiom reports")
     if args.rust:

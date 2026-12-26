@@ -1,5 +1,10 @@
 # Tokyo Linux measurements
 
+**Table 2 · 48 seeds per field.** Both WHIR rows use automatic rates with
+folds 53. The ratios in this directory apply to J8-53-A and C2-53-A on
+the Tokyo host. See the [separate Rev. 11.2 study](../rates/) for the
+effect of retaining the initial rate on the same inputs within that study.
+
 The experiment uses the driver at revision
 `1356c139f365606f1c19e99744ee4de0c98e765d`. The guest exposed an Intel Xeon
 6982P-C with eight logical CPUs, four cores and two hardware threads per core.

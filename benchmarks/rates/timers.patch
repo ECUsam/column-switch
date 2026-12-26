@@ -1,0 +1,111 @@
+--- a/base/src/bin/rational.rs
++++ b/base/src/bin/rational.rs
+@@ -82,16 +82,22 @@
+     let start = Instant::now();
+     let proof = pp.open(&mut cm, &point, value, &mut tm).expect("claim");
+     let open = start.elapsed().as_nanos();
+-    let verify = affinity::serial(|| {
++    let (first_verify_ns, all_verify_ns) = affinity::serial(|| {
++        let mut first_verify_ns = 0;
+         let start = Instant::now();
+-        for _ in 0..reps {
++        for j in 0..reps {
+             assert!(
+                 pp.verify(cm.bytes(), &point, value, std::hint::black_box(&proof)),
+                 "honest opening"
+-            )
++            );
++            if j == 0 {
++                first_verify_ns = start.elapsed().as_nanos();
++            }
+         }
+-        start.elapsed().as_nanos() / reps as u128
++        (first_verify_ns, start.elapsed().as_nanos())
+     });
++    let verify = all_verify_ns / reps as u128;
++    println!("first_verify_ns={first_verify_ns} all_verify_ns={all_verify_ns}");
+     #[cfg(feature = "profile-verify")]
+     {
+         use column_switch31::rational::{take_profile, STAGES};
+--- a/p1/src/bin/p1.rs
++++ b/p1/src/bin/p1.rs
+@@ -86,16 +86,22 @@
+     let start = Instant::now();
+     let proof = pp.open(&cm, &point, value, &mut tm).expect("claim");
+     let open = start.elapsed().as_nanos();
+-    let verify = affinity::serial(|| {
++    let (first_verify_ns, all_verify_ns) = affinity::serial(|| {
++        let mut first_verify_ns = 0;
+         let start = Instant::now();
+-        for _ in 0..reps {
++        for j in 0..reps {
+             assert!(
+                 pp.verify(cm.bytes(), &point, value, std::hint::black_box(&proof)),
+                 "honest opening"
+-            )
++            );
++            if j == 0 {
++                first_verify_ns = start.elapsed().as_nanos();
++            }
+         }
+-        start.elapsed().as_nanos() / reps as u128
++        (first_verify_ns, start.elapsed().as_nanos())
+     });
++    let verify = all_verify_ns / reps as u128;
++    println!("first_verify_ns={first_verify_ns} all_verify_ns={all_verify_ns}");
+     let mut corrupt = proof.clone();
+     let j = corrupt.len() / 2;
+     corrupt[j] ^= 1;
+--- a/p3sha/src/field_run.rs
++++ b/p3sha/src/field_run.rs
+@@ -55,12 +55,17 @@
+         _ => panic!("Expected DUEL_FOLD=4 or 53"),
+     };
+     println!("hash=SHA256 folding={fold} point=base");
++    let flat = match std::env::var("DUEL_RATES").unwrap().as_str() {
++        "auto" => false, "flat" => true, _ => panic!("rate schedule")
++    };
+     let init = Instant::now();
+     let mmcs = M::new(SerializingHasher::new(Sha256), Sha256Compress, 0);
+     let params = ProtocolParameters {
+         security_level: target,
+         pow_bits,
+-        round_log_inv_rates: vec![],
++        round_log_inv_rates: if flat {
++            vec![start; folding_factor.compute_folding_schedule(LOG_N).unwrap().len() - 1]
++        } else { vec![] },
+         folding_factor,
+         soundness_type: regime,
+         starting_log_inv_rate: start,
+@@ -83,6 +88,8 @@
+     )]);
+     let empty = Ch::from_hasher(Vec::new(), Sha256);
+     let setup_ns = init.elapsed().as_nanos();
++    let rates: Vec<_> = pcs.round_parameters().iter().map(|r| r.log_inv_rate).collect();
++    println!("flat={flat} rates={rates:?}");
+     let evidence = pcs
+         .prescribed_security(&protocol)
+         .expect("upstream report unavailable");
+@@ -157,7 +164,7 @@
+     assert_eq!(proof.evals.len(), 1);
+     assert_eq!(proof.evals[0].current(), &[expected]);
+     assert!(proof.evals[0].next().is_empty());
+-    let (first_verify_ns, verify_ns) = crate::affinity::serial(|| {
++    let (first_verify_ns, all_verify_ns) = crate::affinity::serial(|| {
+         let mut first_verify_ns = 0;
+         let start_verify = Instant::now();
+         for j in 0..REPS {
+@@ -172,9 +179,11 @@
+                 first_verify_ns = start_verify.elapsed().as_nanos();
+             }
+         }
+-        let verify_ns = start_verify.elapsed().as_nanos() / REPS;
+-        (first_verify_ns, verify_ns)
++        let all_verify_ns = start_verify.elapsed().as_nanos();
++        (first_verify_ns, all_verify_ns)
+     });
++    let verify_ns = all_verify_ns / REPS;
++    println!("all_verify_ns={all_verify_ns}");
+     let cm_bytes = postcard::to_allocvec(&commitment).unwrap().len();
+     let whir_bytes = postcard::to_allocvec(&proof.whir).unwrap().len();
+     let pcs_bytes = postcard::to_allocvec(&proof).unwrap().len();

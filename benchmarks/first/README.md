@@ -1,5 +1,10 @@
 # First verification and WHIR parameters
 
+**Historical study · 20 seeds per field.** All eight WHIR choices below use
+automatic rates. The Rev. 11.2 [16-setting comparison](../rates/) measures
+automatic and fixed rates on 36 seeds per field in a separate run.
+The methods called J2-53 and C2-53 here correspond to J2-53-A and C2-53-A.
+
 [Summary](summary.csv) · [Paired differences](paired.csv) · [WHIR parameters](profiles.csv) · [Timings](local/raw.csv) · [Environment](local/environment.json)
 
 How much does the first verification cost just after proving? Each process produced one proof, timed the first verification, then verified that proof twenty more times. The experiment ran on a Windows 11 Core Ultra 5 125H. Startup time is excluded and caches were left in their post-proving state. The [Tokyo study](../tokyo/) used a different host and reports a mean over 21 checks per process. Analyze the two studies separately.
@@ -33,7 +38,7 @@ J2-53 has the lowest median proving time of the six Johnson settings in both fie
 
 | WHIR proving time divided by v4 proving time | BabyBear | KoalaBear |
 | --- | ---: | ---: |
-| Fixed J2-53 | 2.412 | 2.352 |
+| J2-53 on every input (automatic rates) | 2.412 | 2.352 |
 | Fastest of eight on each input | 2.248 | 2.266 |
 
 The second row allows hindsight. It uses 40 paired inputs in total. On all 40, v4 spent less time proving and sent fewer bytes than every measured WHIR configuration. Its first verification was faster than all eight on 18 of 20 BabyBear inputs and 20 of 20 KoalaBear inputs. The [Tokyo study](../tokyo/) measured only J8-53 and C2-53. Keep the host comparisons separate.
